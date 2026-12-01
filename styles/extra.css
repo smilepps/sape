@@ -517,3 +517,20 @@ body.dark.theme-home.layout-v24 .site-footer{background:#020617;color:#e5e7eb}
 body.dark.theme-home.layout-v24 .site-footer a{color:#e5e7eb}
 body.dark a{color:#e5e7eb}
 body.dark a:hover{color:var(--ds-accent)}
+
+/* header icons */
+.header-icons{display:flex;gap:8px;align-items:center;margin-left:12px}
+.header-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--ds-line);background:var(--ds-paper);color:var(--ds-accent)}
+.header-icon svg{width:16px;height:16px}
+
+/* global dark mode fixes */
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark a{color:#e2e8f0}
+body.dark a:hover{color:#818cf8}
+body.dark{--ds-bg:#0f172a;--ds-paper:#111827;--ds-ink:#e2e8f0;--ds-muted:#94a3b8;--ds-line:#334155;--ds-accent:#818cf8;--ds-accent-soft:#1e293b}
+body.dark .site-header{background:#0f172a;border-color:#334155}
+body.dark .site-footer{background:#020617;color:#e2e8f0}
+body.dark .article-card,body.dark .tile,body.dark .toc,body.dark .article-content,body.dark .home-note,body.dark .field-note,body.dark .signal-console{background:#111827;border-color:#334155;color:#e2e8f0}
+body.dark .article-card p,body.dark .tile p,body.dark .hero-text{color:#9ca3af}
+body.dark .logo{filter:brightness(0) invert(1)}
+body.dark .lang-switch,body.dark .theme-toggle{background:#111827;color:#e2e8f0;border-color:#334155}

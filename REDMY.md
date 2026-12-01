@@ -9,12 +9,11 @@
 
 ```powershell
 node app.js    # сайты, http://127.0.0.1:3000 (или 80 через docker compose)
-node admin.js  # панель редактора, http://127.0.0.1:3001 (пароль из .env)
 ```
 
 - «Тихий дом»: `http://тихийуют-дом.рф/` (боевой Punnycode host: `xn----htbkafun0adjt5i.xn--p1ai`)
 - «Понятный сигнал»: `http://web-smile.ru/`, локально — `technology.localhost`
-- Состояние сервиса: `/healthz`; Sape: `/_sape/status`; панель: `http://127.0.0.1:3001/`
+- Состояние сервиса: `/healthz`; Sape: `/_sape/status`
 
 Для локальной проверки без DNS передавайте заголовок `Host`:
 
@@ -236,7 +235,7 @@ GET  /api/lowfreq?site=&limit=      брифы микро-НЧ + сколько 
 
 ## Проверки после изменений
 
-1. `node --check` для `app.js`, `admin.js`, `lib/common.js`, `lib/seo.js`, `admin-ui/panel.js`;
+1. `node --check` для `app.js`, `lib/common.js`, `lib/seo.js`;
    каждый JSON проекта парсится (`node scripts/validate-content.js`).
 2. Поднимите `node app.js` и проверьте оба сайта с правильным `Host`: главная, `/about`,
    `/author`, `/contacts`, `/privacy`, `/faq`, `/search?q=…`, `/topic/<slug>`, каждая статья,

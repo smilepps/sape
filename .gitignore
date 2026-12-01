@@ -6,6 +6,7 @@
 # Node dependencies and local data
 node_modules/
 *.log
+data/translation-cache.json
 
 sites/*/articles/tip-*.json
 sites/*/articles/review-*.json

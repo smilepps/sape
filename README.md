@@ -138,14 +138,14 @@ description, alt, объём, дата) + разделы «кандидаты н
 ## Проверки после изменений
 
 ```powershell
-node --check app.js; node --check admin.js; node --check lib\common.js; node --check lib\seo.js
+node --check app.js; node --check lib\common.js; node --check lib\seo.js
 node scripts/validate-content.js
 ```
 
-Живые проверки (поднятый сервер): все маршруты обоих сайтов с заголовком Host,
-`robots.txt`/`sitemap.xml`/`rss.xml`/`ads.txt`, JSON-LD валиден парсером, панель
-проходит `/api/login → /api/state → /api/audit → /api/lowfreq → /api/settings`.
-Подробный чек-лист: раздел «Проверки» в REDMY.md.
+Живые проверки (поднятый сервер): все маршруты сайтов с заголовком Host,
+`robots.txt`/`sitemap.xml`/`rss.xml`/`ads.txt`, языковые версии `.com`-сайтов
+(`/en/`, `/fr/`, `/zh/` и другие), страницы `/about`, `/author`, `/contacts`, `/privacy`, `/faq`
+и локализованная 404. Подробный чек-лист: раздел «Проверки» в REDMY.md.
 
 ## Ограничения и честные дисклеймеры
 
