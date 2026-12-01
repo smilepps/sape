@@ -370,42 +370,69 @@ function layout(site, pageTitle, body, section, meta) {
   }).join('');
   const cta = '';
   const isCom = String(site.domain || site.host || '').toLowerCase().endsWith('.com');
-  const langSwitcher = isCom ? `<select class="lang-switch" onchange="switchLang(this.value)">${["en","zh","fr","de","ja","pt","es","ur","hi"].map(function(l){ return "<option value=\"" + l + "\"" + (site.lang===l?" selected":"") + ">" + l.toUpperCase() + "</option>"; }).join("")}</select>` : '';
-  const themeToggle = `<button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Theme">🌙</button>`;
-  return `<!DOCTYPE html><html lang="${escapeHtml(site.lang || 'ru')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHtml(pageTitle)} — ${escapeHtml(site.brand || site.title)}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="${escapeHtml(site.brand || site.title)} — RSS" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${cssString(site, home)}</style><script>(function(){var m=document.cookie.match(/(?:^| )theme=([^;]+)/);if(m&&decodeURIComponent(m[1])==="dark")document.documentElement.classList.add("dark");})();</script></head><body class="theme-${escapeHtml(site.theme)} layout-${escapeHtml(site.layoutVariant || 'v1')}"><a class="skip-link" href="#main">К основному содержанию</a><header class="site-header"><div class="shell header-inner"><a class="logo-link" href="/" aria-label="${escapeHtml(site.brand || site.title)} — на главную"><img class="logo" src="/assets/logo.svg" alt="${escapeHtml(site.brand || site.title)}"></a><nav class="nav" aria-label="Основная навигация">${nav}</nav>${langSwitcher}${themeToggle}${cta}</div></header><main id="main">${body}</main><footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand"><img class="footer-logo" src="/assets/logo.svg" alt="${escapeHtml(site.brand || site.title)}"><div class="footer-text">${escapeHtml(site.tagline || site.description)}</div></div><nav class="footer-nav">${categories.map((g) => `<a href="/category/${encodeURIComponent(g.id || g.slug)}">${escapeHtml(g.label || g.title || g)}</a>`).join('')}<a href="/about">${home ? (String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"About":"О журнале") : (String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"About":"О редакции")}</a><a href="/author">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"Author":"Автор"}</a><a href="/faq">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"FAQ":"Вопросы и ответы"}</a><a href="/contacts">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"Contacts":"Контакты"}</a><a href="/privacy">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"Privacy":"Конфиденциальность"}</a><a href="/catalog">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"All articles":"Все материалы"}</a></nav><p class="footer-copy">${escapeHtml(site.footerNote || `© ${new Date().getFullYear()} ${site.brand || site.title}. Материалы носят информационный характер.`)}</p></div></footer></body><script>function getCookie(n){var m=document.cookie.match(new RegExp("(^| )"+n+"=([^;]+)"));return m?decodeURIComponent(m[2]):"";}function setCookie(n,v){document.cookie=n+"="+encodeURIComponent(v)+";path=/;max-age=31536000;SameSite=Lax";}function applyTheme(){if(getCookie("theme")==="dark")document.body.classList.add("dark");}function switchLang(lang){setCookie("lang",lang);var path=location.pathname.replace(new RegExp("^/(en|zh|fr|de|ja|pt|es|ur|hi)/"),"/"); if(lang==="en") location.href=path; else location.href="/"+lang+path;} function toggleTheme(){var b=document.body;b.classList.toggle("dark");setCookie("theme",b.classList.contains("dark")?"dark":"light");}applyTheme();</script></html>`;
+  const langSwitcher = isCom ? `<select class="lang-switch" aria-label="${escapeHtml(T(site.lang, 'language'))}" onchange="switchLang(this.value)">${["en","zh","fr","de","ja","pt","es","ur","hi"].map(function(l){ return "<option value=\"" + l + "\"" + (site.lang===l?" selected":"") + ">" + l.toUpperCase() + "</option>"; }).join("")}</select>` : '';
+  const themeToggle = home ? '' : (site.slug === 'technology' ? '🌙' : site.slug === 'dwsads' ? '🌓' : '☀️') ? `<button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="${escapeHtml(T(site.lang, 'theme'))}">${home ? '' : (site.slug === 'technology' ? '🌙' : site.slug === 'dwsads' ? '🌓' : '☀️')}</button>` : '';
+
+  const checkStatusTemplate = JSON.stringify(T(site.lang, 'checkStatus'));
+  const iconSet = home ? ['leaf','sun','paint'] : ['shield','signal','lock'];
+  const headerIcons = `<div class="header-icons">${iconSet.map((name) => `<span class="header-icon">${icon(name)}</span>`).join('')}</div>`;
+  return `<!DOCTYPE html><html lang="${escapeHtml(site.lang || 'ru')}" dir="${site.lang === 'ur' ? 'rtl' : 'ltr'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${escapeHtml(pageTitle)} — ${escapeHtml(site.brand || site.title)}</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="${escapeHtml(site.brand || site.title)} — RSS" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>${cssString(site, home)}</style><script>(function(){var m=document.cookie.match(/(?:^| )theme=([^;]+)/);if(m&&decodeURIComponent(m[1])==="dark")document.documentElement.classList.add("dark");})();</script></head><body class="theme-${escapeHtml(site.theme)} layout-${escapeHtml(site.layoutVariant || 'v1')}"><a class="skip-link" href="#main">${escapeHtml(T(site.lang, 'skipToContent'))}</a><header class="site-header"><div class="shell header-inner"><a class="logo-link" href="/" aria-label="${escapeHtml(site.brand || site.title)} ${escapeHtml(T(site.lang, 'toHomeAria'))}"><img class="logo" src="/assets/logo.svg" alt="${escapeHtml(site.brand || site.title)}"></a>${headerIcons}<nav class="nav" aria-label="${escapeHtml(T(site.lang, 'mainNav'))}">${nav}</nav>${langSwitcher}${themeToggle}${cta}</div></header><main id="main">${body}</main><footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand"><img class="footer-logo" src="/assets/logo.svg" alt="${escapeHtml(site.brand || site.title)}"><div class="footer-text">${escapeHtml(site.tagline || site.description)}</div></div><nav class="footer-nav">${categories.map((g) => `<a href="/category/${encodeURIComponent(g.id || g.slug)}">${escapeHtml(g.label || g.title || g)}</a>`).join('')}<a href="/about">${escapeHtml(T(site.lang, 'about'))}</a><a href="/author">${escapeHtml(T(site.lang, 'author'))}</a><a href="/faq">${escapeHtml(T(site.lang, 'faq'))}</a><a href="/contacts">${escapeHtml(T(site.lang, 'contacts'))}</a><a href="/privacy">${escapeHtml(T(site.lang, 'privacy'))}</a><a href="/catalog">${escapeHtml(T(site.lang, 'allArticles'))}</a></nav><p class="footer-copy">${escapeHtml(site.footerNote || `© ${new Date().getFullYear()} ${site.brand || site.title}. ${T(site.lang, 'footerNote')}`)}</p></div></footer></body><script>var CHECK_STATUS=${checkStatusTemplate};function getCookie(n){var m=document.cookie.match(new RegExp("(^| )"+n+"=([^;]+)"));return m?decodeURIComponent(m[2]):"";}function setCookie(n,v){document.cookie=n+"="+encodeURIComponent(v)+";path=/;max-age=31536000;SameSite=Lax";}function applyTheme(){if(getCookie("theme")==="dark")document.body.classList.add("dark");}function switchLang(lang){setCookie("lang",lang);var path=location.pathname.replace(new RegExp("^/(en|zh|fr|de|ja|pt|es|ur|hi)/"),"/");location.href=(lang==="en"?"":"/"+lang)+path+location.search;}function toggleCheck(el){var ev=window.event;var cb=el.querySelector("input");if(!cb)return;if(ev&&ev.target!==cb)cb.checked=!cb.checked;var items=document.querySelectorAll("#techChecklist .check-item");var done=0;items.forEach(function(item){var box=item.querySelector("input");if(box&&box.checked)done++;});var status=document.getElementById("checkStatus");if(status)status.textContent=CHECK_STATUS.replace("{done}",done).replace("{total}",items.length);var bar=document.getElementById("checkProgress");if(bar)bar.style.width=(items.length?Math.round(100*done/items.length):0)+"%";}function submitPoll(){var r=document.getElementById("pollResult");if(r)r.style.display="block";}function toggleTheme(){var b=document.body;b.classList.toggle("dark");setCookie("theme",b.classList.contains("dark")?"dark":"light");}applyTheme();</script></html>`;
+}
+
+function renderArticleCard(site, article, options = {}) {
+  const home = site.theme === 'home';
+  const category = options.meta || article.categoryLabel || article.category || site.category || '';
+  const badge = options.badge || articleBadge(site, article.type, home);
+  const metaIcon = home ? 'leaf' : 'signal';
+  return `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"><span class="card-art-badge">${home ? icon('sun') : icon('shield')}<span>${escapeHtml(badge)}</span></span></a><div class="article-meta"><span class="meta-icon">${icon(metaIcon)}</span>${escapeHtml(category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`;
 }
 
 function renderHome(site) {
   const home = site.theme === 'home';
-  const cards = site.articles.map((article) => `<article class="article-card"><a class="card-art-link" href="/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"><span class="card-art-badge">${home ? icon('sun') : icon('shield')}<span>${home ? 'ЗАМЕТКА' : 'РАЗБОР'}</span></span></a><div class="article-meta"><span class="meta-icon">${home ? icon('leaf') : icon('signal')}</span>${escapeHtml(article.categoryLabel || article.category || site.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('');
+  const lang = site.lang;
+  const cards = (site.articles || []).map((article) => renderArticleCard(site, article)).join('');
   const groups = site.groups || [];
   const categories = Array.isArray(site.categories) && site.categories.length ? site.categories : groups;
   const tiles = categories.map((section, index) => `<a class="tile" href="/category/${encodeURIComponent(section.id || section.slug)}"><div class="tile-top">${icon(section.icon || (home ? ['leaf', 'sun', 'leaf'][index % 3] : ['shield', 'signal', 'arrow'][index % 3]))}</div><h3>${escapeHtml(section.label || section.title)}</h3><p class="tile-note">${escapeHtml(section.description || '')}</p></a>`).join('');
   const stats = (site.stats || []).map((item) => `<div class="stat"><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></div>`).join('');
-  const homePoll = home ? `<section class="shell section" id="poll"><div class="section-heading"><span class="eyebrow">Голосование редакции</span><h2>Какой стиль вам ближе?</h2></div><div class="home-poll" id="homePoll"><div class="poll-options"><label class="poll-option"><input type="radio" name="style" value="scandi"> Скандинавский — светлый и функциональный</label><label class="poll-option"><input type="radio" name="style" value="japandi"> Джапанди — минимализм + тепло</label><label class="poll-option"><input type="radio" name="style" value="loft"> Лофт — бетон и металл</label><label class="poll-option"><input type="radio" name="style" value="wabi"> Ваби-саби — ручная работа и несовершенство</label></div><button class="button" onclick="submitPoll()" style="margin-top:8px">Проголосовать</button><div class="poll-result" id="pollResult"><p style="margin-bottom:8px">Спасибо за голос! Результаты:</p><div style="margin:6px 0"><span style="font-size:13px">Скандинавский</span><div class="poll-bar"><div class="poll-bar-fill" style="width:38%"></div></div></div><div style="margin:6px 0"><span style="font-size:13px">Джапанди</span><div class="poll-bar"><div class="poll-bar-fill" style="width:27%"></div></div></div><div style="margin:6px 0"><span style="font-size:13px">Лофт</span><div class="poll-bar"><div class="poll-bar-fill" style="width:21%"></div></div></div><div style="margin:6px 0"><span style="font-size:13px">Ваби-саби</span><div class="poll-bar"><div class="poll-bar-fill" style="width:14%"></div></div></div></div></div></section>` : '';
-const techChecklist = !home ? `<section class="shell section" id="checklist"><div class="section-heading"><span class="eyebrow">Интерактивный чек-лист</span><h2>Проверьте свою цифровую безопасность</h2></div><div class="tech-checklist" id="techChecklist"><div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>Уникальные пароли для каждого аккаунта</span></div><div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>Включена двухфакторная аутентификация</span></div><div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>Регулярные резервные копии данных</span></div><div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>Обновлена ОС и приложения</span></div><div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>Проверены настройки приватности</span></div><div class="progress"><div class="progress-fill" id="checkProgress" style="width:0%"></div></div><p id="checkStatus" style="font-size:13px;color:var(--muted)">Выполнено: 0 из 5</p></div><canvas id="threatChart" width="400" height="200" style="margin-top:16px"></canvas></section>` : '';
-  const feature = home
-    ? `<aside class="home-note shell"><span class="eyebrow">ЗАМЕТКА РЕДАКЦИИ · 01</span><div class="home-note-body"><span class="home-note-mark" aria-hidden="true">✳</span><div><h2>${escapeHtml(site.featureTitle)}</h2><p>${escapeHtml(site.featureText)}</p></div></div></aside>`
-    : `<section class="shell field-note"><div class="field-note-head"><span class="eyebrow">SIGNAL / EDITORIAL RULE</span><span class="field-note-index">01 — 03</span></div><h2>${escapeHtml(site.featureTitle)}</h2><p>${escapeHtml(site.featureText)}</p><div class="field-note-rule"><span></span><span>ПРОВЕРЯЙТЕ ИСТОЧНИКИ · УТОЧНЯЙТЕ ГРАНИЦЫ</span></div></section>`;
-  const homeHero = `<section class="shell home-hero"><div class="hero-copy"><span class="eyebrow">${escapeHtml(site.heroKicker)}</span><h1>${escapeHtml(site.heroTitle)}</h1><p class="hero-text">${escapeHtml(site.heroText)}</p><a class="button" href="#stories">${escapeHtml(site.heroButton)} ${icon('arrow')}</a></div><div class="hero-art home-art"><img src="${escapeHtml(site.heroImage)}" alt="${escapeHtml(site.heroImageAlt)}"><span class="hero-caption">УГОЛОК ДОМА · ЗАМЕТКА 01</span></div></section>`;
-  const techHero = `<section class="shell signal-hero"><div class="signal-hero-top"><span class="eyebrow">${escapeHtml(site.heroKicker)}</span><span class="signal-live"><i></i> РЕДАКЦИОННЫЙ СИГНАЛ · RU</span></div><h1>${escapeHtml(site.heroTitle)}</h1><div class="signal-hero-bottom"><p class="hero-text">${escapeHtml(site.heroText)}</p><a class="button" href="#stories">${icon('shield')}${escapeHtml(site.heroButton)} ${icon('arrow')}</a></div><div class="signal-brand-strip"><img src="/assets/editorial-brand-strip.svg" alt="${escapeHtml(site.brand || site.title)}: источник, проверка, понятный шаг"></div><div class="signal-art"><img src="${escapeHtml(site.heroImage)}" alt="${escapeHtml(site.heroImageAlt)}"><span class="signal-art-label">FIELD NOTE / 001</span><span class="signal-art-cross" aria-hidden="true">＋</span></div></section>`;
-  const topicSection = `<section class="shell section" id="topics"><div class="section-heading"><span class="eyebrow">${home ? 'Комнаты и привычки' : 'Карта цифровых тем'}</span><h2>${home ? 'С чего начнём сегодня?' : 'Выберите вектор проверки'}</h2></div><div class="home-tiles">${tiles}</div></section>`;
-  const storyCards = home
-    ? `<div class="magazine-grid">${(site.publishedArticles || []).slice(0, 1).map((a) => `<article class="magazine-hero"><a class="card-art-link" href="/article/${encodeURIComponent(a.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || a.title)}"></a><div class="magazine-body"><span class="eyebrow">${escapeHtml(a.categoryLabel || a.category)}</span><h2><a href="/article/${encodeURIComponent(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(a.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></div></article>`).join('')}<div class="magazine-side">${(site.publishedArticles || []).slice(1, 4).map((a) => `<article class="magazine-side-card"><a href="/article/${encodeURIComponent(a.slug)}"><img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || a.title)}" loading="lazy"><div><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.excerpt)}</p></div></a></article>`).join('')}</div></div><p style="text-align:center;margin-top:20px"><a class="button secondary" href="/catalog">Все материалы (${(site.publishedArticles || []).length}) ${icon('arrow')}</a></p>`
-    : `<div class="articles-grid">${(site.publishedArticles || []).slice(0, 6).map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"><span class="card-art-badge">${icon('shield')}<span>${article.type === 'review' ? 'ОБЗОР' : article.type === 'guide' ? 'ГАЙД' : 'СОВЕТ'}</span></span></a><div class="article-meta"><span class="meta-icon">${icon('signal')}</span>${escapeHtml(article.categoryLabel || article.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('')}</div><p style="text-align:center;margin-top:20px"><a class="button secondary" href="/catalog">Все материалы (${(site.publishedArticles || []).length}) ${icon('arrow')}</a></p>`;
-  const storySection = `<section class="shell section" id="stories"><div class="section-heading"><span class="eyebrow">${home ? 'Свежие заметки из дома' : 'Последние разборы'}</span><h2>${home ? 'Идеи для повседневного уюта.' : 'Разборы с понятными шагами.'}</h2></div>${storyCards}</section>`;
-  const homeSignature = `<section class="shell home-ritual"><span class="ritual-orbit" aria-hidden="true">${icon('sun')}</span><div><span class="eyebrow">МАЛЕНЬКИЙ РИТУАЛ</span><h2>${escapeHtml(site.noteTitle)}</h2><p>${escapeHtml(site.noteText)}</p></div><a class="button secondary" href="/about">Знакомство с журналом ${icon('arrow')}</a></section>`;
-  const signalSignature = `<section class="shell signal-console"><div class="console-head"><span>FIELD CONSOLE</span><span>NO. 01 / DAILY CHECK</span></div><div class="console-row"><b>01</b><span>Найдите первоисточник</span><i>VERIFY</i></div><div class="console-row"><b>02</b><span>Проверьте дату и затронутые версии</span><i>CHECK</i></div><div class="console-row"><b>03</b><span>Применяйте шаг только к своему устройству</span><i>APPLY</i></div></section>`;
-  const statsSection = stats ? `<section class="shell home-stats">${stats}</section>` : '';
-  const howSection = `<section class="shell how-we-help"><div class="section-heading"><span class="eyebrow">КАК МЫ МОЖЕМ ПОМОЧЬ</span><h2>Практические шаги без паники</h2></div><div class="how-grid"><div class="how-item"><span class="how-num">01</span><h4>Находим первоисточник</h4><p>Сверяем факты с документацией производителей.</p></div><div class="how-item"><span class="how-num">02</span><h4>Проверяем на себе</h4><p>Тестируем решения у себя дома.</p></div><div class="how-item"><span class="how-num">03</span><h4>Говорим о границах</h4><p>Ни одна настройка не даёт абсолютной защиты.</p></div></div></section>`;
-  const faqItems = (Array.isArray(site.faq) && site.faq.length) ? site.faq : [
-    { question: 'О чём этот журнал?', answer: site.description },
-    { question: 'Кто пишет материалы?', answer: `Редакция ${(site.author && site.author.name) || 'редакция'} и приглашённые авторы.` },
-    { question: 'Есть ли на сайте реклама?', answer: 'Рекламные блоки помечены словом «Реклама» и загружаются только после вашего согласия.' },
+  const pollOptions = [
+    { value: 'scandi', label: 'pollScandi', short: 'pollScandiShort', width: 38 },
+    { value: 'japandi', label: 'pollJapandi', short: 'pollJapandiShort', width: 27 },
+    { value: 'loft', label: 'pollLoft', short: 'pollLoftShort', width: 21 },
+    { value: 'wabi', label: 'pollWabi', short: 'pollWabiShort', width: 14 },
   ];
-  const faqSection = `<section class="shell faq"><div class="section-heading"><span class="eyebrow">${String(site.domain||site.host||"").toLowerCase().endsWith(".com")?"FAQ":"Вопросы и ответы"}</span><h2>Коротко о главном</h2></div><div class="faq-list">${faqItems.map((item) => `<details class="faq-item"><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join('')}</div></section>`;
-  const changesSection = `<section class="shell site-changes"><div class="changes-heading"><span class="eyebrow">ЖУРНАЛ ИЗМЕНЕНИЙ</span><h2>Что нового на сайте</h2></div><ol class="changes-list"></ol></section>`;
-  const homeSape = sapeClient.getLinksHtml(site, undefined, { label: T(site.lang, 'usefulLinks') });
+  const homePoll = home ? `<section class="shell section" id="poll"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, 'pollEyebrow'))}</span><h2>${escapeHtml(T(lang, 'pollTitle'))}</h2></div><div class="home-poll" id="homePoll"><div class="poll-options">${pollOptions.map((option) => `<label class="poll-option"><input type="radio" name="style" value="${option.value}"> ${escapeHtml(T(lang, option.label))}</label>`).join('')}</div><button class="button" onclick="submitPoll()" style="margin-top:8px">${escapeHtml(T(lang, 'vote'))}</button><div class="poll-result" id="pollResult"><p style="margin-bottom:8px">${escapeHtml(T(lang, 'pollThanks'))}</p>${pollOptions.map((option) => `<div style="margin:6px 0"><span style="font-size:13px">${escapeHtml(T(lang, option.short))}</span><div class="poll-bar"><div class="poll-bar-fill" style="width:${option.width}%"></div></div></div>`).join('')}</div></div></section>` : '';
+  const checklistItems = ['checkPassword', 'check2fa', 'checkBackup', 'checkUpdates', 'checkPrivacy'].map((key) => `<div class="check-item" onclick="toggleCheck(this)"><input type="checkbox"> <span>${escapeHtml(T(lang, key))}</span></div>`).join('');
+  const techChecklist = !home ? `<section class="shell section" id="checklist"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, 'checklistEyebrow'))}</span><h2>${escapeHtml(T(lang, 'checklistTitle'))}</h2></div><div class="tech-checklist" id="techChecklist">${checklistItems}<div class="progress"><div class="progress-fill" id="checkProgress" style="width:0%"></div></div><p id="checkStatus" style="font-size:13px;color:var(--muted)">${escapeHtml(T(lang, 'checkStatus', { done: 0, total: 5 }))}</p></div><canvas id="threatChart" width="400" height="200" style="margin-top:16px"></canvas></section>` : '';
+  const feature = home
+    ? `<aside class="home-note shell"><span class="eyebrow">${escapeHtml(T(lang, 'editorialNote'))}</span><div class="home-note-body"><span class="home-note-mark" aria-hidden="true">✳</span><div><h2>${escapeHtml(site.featureTitle)}</h2><p>${escapeHtml(site.featureText)}</p></div></div></aside>`
+    : `<section class="shell field-note"><div class="field-note-head"><span class="eyebrow">${escapeHtml(T(lang, 'editorialRule'))}</span><span class="field-note-index">01 — 03</span></div><h2>${escapeHtml(site.featureTitle)}</h2><p>${escapeHtml(site.featureText)}</p><div class="field-note-rule"><span></span><span>${escapeHtml(T(lang, 'verifySources'))}</span></div></section>`;
+  const homeHero = `<section class="shell home-hero"><div class="hero-copy"><span class="eyebrow">${escapeHtml(site.heroKicker)}</span><h1>${escapeHtml(site.heroTitle)}</h1><p class="hero-text">${escapeHtml(site.heroText)}</p><a class="button" href="#stories">${escapeHtml(site.heroButton)} ${icon('arrow')}</a></div><div class="hero-art home-art"><img src="${escapeHtml(site.heroImage)}" alt="${escapeHtml(site.heroImageAlt)}"><span class="hero-caption">${escapeHtml(T(lang, 'homeCaption'))}</span></div></section>`;
+  const techHero = `<section class="shell signal-hero"><div class="signal-hero-top"><span class="eyebrow">${escapeHtml(site.heroKicker)}</span><span class="signal-live"><i></i> ${escapeHtml(T(lang, 'editorialSignal', { lang: String(lang).toUpperCase() }))}</span></div><h1>${escapeHtml(site.heroTitle)}</h1><div class="signal-hero-bottom"><p class="hero-text">${escapeHtml(site.heroText)}</p><a class="button" href="#stories">${icon('shield')}${escapeHtml(site.heroButton)} ${icon('arrow')}</a></div><div class="signal-brand-strip"><img src="/assets/editorial-brand-strip.svg" alt="${escapeHtml(site.brand || site.title)}: ${escapeHtml(T(lang, 'signalAlt'))}"></div><div class="signal-art"><img src="${escapeHtml(site.heroImage)}" alt="${escapeHtml(site.heroImageAlt)}"><span class="signal-art-label">${escapeHtml(T(lang, 'fieldNote'))}</span><span class="signal-art-cross" aria-hidden="true">＋</span></div></section>`;
+  const topicSection = `<section class="shell section" id="topics"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, home ? 'topicsHomeEyebrow' : 'topicsTechEyebrow'))}</span><h2>${escapeHtml(T(lang, home ? 'topicsHomeTitle' : 'topicsTechTitle'))}</h2></div><div class="home-tiles">${tiles}</div></section>`;
+  const storyCards = home
+    ? `<div class="magazine-grid">${(site.publishedArticles || []).slice(0, 1).map((a) => `<article class="magazine-hero"><a class="card-art-link" href="/article/${encodeURIComponent(a.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || a.title)}"></a><div class="magazine-body"><span class="eyebrow">${escapeHtml(a.categoryLabel || a.category)}</span><h2><a href="/article/${encodeURIComponent(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(a.slug)}">${escapeHtml(T(lang, 'read'))} ${icon('arrow')}</a></div></article>`).join('')}<div class="magazine-side">${(site.publishedArticles || []).slice(1, 4).map((a) => `<article class="magazine-side-card"><a href="/article/${encodeURIComponent(a.slug)}"><img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || a.title)}" loading="lazy"><div><h3>${escapeHtml(a.title)}</h3><p>${escapeHtml(a.excerpt)}</p></div></a></article>`).join('')}</div></div><p style="text-align:center;margin-top:20px"><a class="button secondary" href="/catalog">${escapeHtml(T(lang, 'allMaterialsCount', { count: (site.publishedArticles || []).length }))} ${icon('arrow')}</a></p>`
+    : `<div class="articles-grid">${(site.publishedArticles || []).slice(0, 6).map((article) => renderArticleCard(site, article)).join('')}</div><p style="text-align:center;margin-top:20px"><a class="button secondary" href="/catalog">${escapeHtml(T(lang, 'allMaterialsCount', { count: (site.publishedArticles || []).length }))} ${icon('arrow')}</a></p>`;
+  const storySection = `<section class="shell section" id="stories"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, home ? 'storiesHomeEyebrow' : 'storiesTechEyebrow'))}</span><h2>${escapeHtml(T(lang, home ? 'storiesHomeTitle' : 'storiesTechTitle'))}</h2></div>${storyCards}</section>`;
+  const homeSignature = `<section class="shell home-ritual"><span class="ritual-orbit" aria-hidden="true">${icon('sun')}</span><div><span class="eyebrow">${escapeHtml(T(lang, 'ritualEyebrow'))}</span><h2>${escapeHtml(site.noteTitle)}</h2><p>${escapeHtml(site.noteText)}</p></div><a class="button secondary" href="/about">${escapeHtml(T(lang, 'meetJournal'))} ${icon('arrow')}</a></section>`;
+  const signalSignature = `<section class="shell signal-console"><div class="console-head"><span>${escapeHtml(T(lang, 'consoleHead'))}</span><span>${escapeHtml(T(lang, 'consoleIndex'))}</span></div><div class="console-row"><b>01</b><span>${escapeHtml(T(lang, 'consoleSources'))}</span><i>${escapeHtml(T(lang, 'consoleVerify'))}</i></div><div class="console-row"><b>02</b><span>${escapeHtml(T(lang, 'consoleDate'))}</span><i>${escapeHtml(T(lang, 'consoleCheck'))}</i></div><div class="console-row"><b>03</b><span>${escapeHtml(T(lang, 'consoleApply'))}</span><i>${escapeHtml(T(lang, 'consoleApplyLabel'))}</i></div></section>`;
+  const statsSection = stats ? `<section class="shell home-stats">${stats}</section>` : '';
+  const howItems = [
+    { title: 'how1Title', text: 'how1Text' },
+    { title: 'how2Title', text: 'how2Text' },
+    { title: 'how3Title', text: 'how3Text' },
+  ];
+  const howSection = `<section class="shell how-we-help"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, 'howEyebrow'))}</span><h2>${escapeHtml(T(lang, 'howTitle'))}</h2></div><div class="how-grid">${howItems.map((item, index) => `<div class="how-item"><span class="how-num">0${index + 1}</span><h4>${escapeHtml(T(lang, item.title))}</h4><p>${escapeHtml(T(lang, item.text))}</p></div>`).join('')}</div></section>`;
+  const authorName = typeof site.author === 'string' ? site.author : ((site.author && site.author.name) || T(lang, 'editor'));
+  const fallbackFaq = [
+    { question: T(lang, 'fallbackFaqQ1'), answer: site.description || '' },
+    { question: T(lang, 'fallbackFaqQ2'), answer: T(lang, 'fallbackFaqA2', { author: authorName }) },
+    { question: T(lang, 'fallbackFaqQ3'), answer: T(lang, 'fallbackFaqA3') },
+  ];
+  const faqItems = (Array.isArray(site.faq) && site.faq.length) ? site.faq : fallbackFaq;
+  const faqSection = `<section class="shell faq"><div class="section-heading"><span class="eyebrow">${escapeHtml(T(lang, 'faq'))}</span><h2>${escapeHtml(T(lang, 'faqTitle'))}</h2></div><div class="faq-list">${faqItems.map((item) => `<details class="faq-item"><summary>${escapeHtml(item.question || item.q)}</summary><p>${escapeHtml(item.answer || item.a)}</p></details>`).join('')}</div></section>`;
+  const changesSection = `<section class="shell site-changes"><div class="changes-heading"><span class="eyebrow">${escapeHtml(T(lang, 'changesEyebrow'))}</span><h2>${escapeHtml(T(lang, 'changesTitle'))}</h2></div><ol class="changes-list"></ol></section>`;
+  const homeSape = sapeClient.getLinksHtml(site, undefined, { label: T(lang, 'usefulLinks') });
   const rendererMap = {
     poll: homePoll,
     checklist: techChecklist,
@@ -426,37 +453,38 @@ const techChecklist = !home ? `<section class="shell section" id="checklist"><di
   const body = order.map((key) => rendererMap[key] || '').join('') + renderAdSlot(site, 'home-after-feature');
   return { status: 200, html: layout(site, site.title, body, 'home', { path: '/', title: `${site.title} · ${site.brand}` }) };
 }
-
 function renderCatalog(site, page) {
+  const lang = site.lang;
   const home = site.theme === 'home';
   const perPage = 12;
   const all = site.publishedArticles || [];
   const totalPages = Math.max(1, Math.ceil(all.length / perPage));
   const current = Math.min(Math.max(1, Number(page) || 1), totalPages);
   const slice = all.slice((current - 1) * perPage, current * perPage);
-  const cards = slice.map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"><span class="card-art-badge">${home ? icon('sun') : icon('shield')}<span>${escapeHtml(article.type === 'review' ? 'ОБЗОР' : article.type === 'guide' ? 'ГАЙД' : 'СОВЕТ')}</span></span></a><div class="article-meta"><span class="meta-icon">${home ? icon('leaf') : icon('signal')}</span>${escapeHtml(article.categoryLabel || article.category || site.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('');
-  const pager = totalPages > 1 ? `<nav class="pager" style="display:flex;gap:8px;justify-content:center;margin:24px 0">${Array.from({length: totalPages}, (_, i) => `<a href="/catalog?page=${i+1}" style="padding:6px 12px;border:1px solid var(--line);border-radius:8px;${i+1===current?'background:var(--accent);color:#fff;':''}">${i+1}</a>`).join('')}</nav>` : '';
-  const body = `<section class="shell inner-hero"><span class="eyebrow">Каталог</span><h1>${escapeHtml(T(site.lang, 'materials'))} ${escapeHtml(site.title || '')}</h1><p>Советы, обзоры и гайды по всем темам сайта.</p></section><section class="shell section"><div class="articles-grid">${cards}</div>${pager}</section>`;
-  return { status: 200, html: layout(site, T(site.lang, 'materials'), body, 'catalog', { path: '/catalog', title: `Каталог · ${site.brand}` }) };
+  const cards = slice.map((article) => renderArticleCard(site, article, { badge: articleBadge(site, article.type, home) })).join('');
+  const pager = totalPages > 1 ? `<nav class="pager" style="display:flex;gap:8px;justify-content:center;margin:24px 0">${Array.from({ length: totalPages }, (_, i) => `<a href="/catalog?page=${i + 1}" style="padding:6px 12px;border:1px solid var(--line);border-radius:8px;${i + 1 === current ? 'background:var(--accent);color:#fff;' : ''}">${i + 1}</a>`).join('')}</nav>` : '';
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'catalog'))}</span><h1>${escapeHtml(T(lang, 'materials'))} ${escapeHtml(site.title || '')}</h1><p>${escapeHtml(T(lang, 'catalogIntro'))}</p></section><section class="shell section"><div class="articles-grid">${cards}</div>${pager}</section>`;
+  return { status: 200, html: layout(site, T(lang, 'materials'), body, 'catalog', { path: '/catalog', title: `${T(lang, 'catalog')} · ${site.brand}` }) };
 }
 
 function renderCategory(site, catSlug, page, topic) {
-  const home = site.theme === 'home';
+  const lang = site.lang;
   const categories = Array.isArray(site.categories) && site.categories.length ? site.categories : (site.groups || []);
   const cat = categories.find((c) => (c.id || c.slug) === catSlug);
   const label = cat ? (cat.label || cat.title || catSlug) : catSlug;
+  const rawTopic = topic && cat && Array.isArray(cat.topics) ? cat.topics.find((t) => slugify(t) === topic) : '';
+  const heading = topic ? topicLabel(site, rawTopic || topic) : label;
   let articles = (site.publishedArticles || []).filter((a) => (a.category || a.group) === catSlug);
   if (topic) articles = articles.filter((a) => a.topic === topic || slugify(a.topicLabel || '') === topic);
   const perPage = 12;
   const totalPages = Math.max(1, Math.ceil(articles.length / perPage));
   const current = Math.min(Math.max(1, Number(page) || 1), totalPages);
   const slice = articles.slice((current - 1) * perPage, current * perPage);
-  const cards = slice.map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"><span class="card-art-badge">${home ? icon('sun') : icon('shield')}<span>${escapeHtml(article.type === 'review' ? 'ОБЗОР' : article.type === 'guide' ? 'ГАЙД' : 'СОВЕТ')}</span></span></a><div class="article-meta"><span class="meta-icon">${home ? icon('leaf') : icon('signal')}</span>${escapeHtml(article.topicLabel || article.topic || '')}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('');
-  const pager = totalPages > 1 ? `<nav class="pager" style="display:flex;gap:8px;justify-content:center;margin:24px 0">${Array.from({length: totalPages}, (_, i) => `<a href="/category/${encodeURIComponent(catSlug)}?${topic ? `topic=${encodeURIComponent(topic)}&` : ''}page=${i+1}" style="padding:6px 12px;border:1px solid var(--line);border-radius:8px;${i+1===current?'background:var(--accent);color:#fff;':''}">${i+1}</a>`).join('')}</nav>` : '';
-  const topicTabs = cat && Array.isArray(cat.topics) && cat.topics.length ? `<div class="topic-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0">${cat.topics.map((t) => { const ts = slugify(t); const active = topic === ts; return `<a href="/category/${encodeURIComponent(catSlug)}?topic=${encodeURIComponent(ts)}" style="padding:6px 14px;border:1px solid ${active ? 'var(--accent)' : 'var(--line)'};border-radius:999px;font-size:13px;text-decoration:none;color:${active ? 'var(--accent)' : 'var(--ink)'};background:${active ? 'var(--accent-soft)' : 'transparent'}">${escapeHtml(t)}</a>`; }).join('')}<a href="/category/${encodeURIComponent(catSlug)}" style="padding:6px 14px;border:1px solid ${!topic ? 'var(--accent)' : 'var(--line)'};border-radius:999px;font-size:13px;text-decoration:none;color:${!topic ? 'var(--accent)' : 'var(--ink)'};background:${!topic ? 'var(--accent-soft)' : 'transparent'}">Все</a></div>` : '';
-  const heading = topic ? (cat.topics.find((t) => slugify(t) === topic) || topic) : label;
-  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, "catalog"))}</span><h1>${escapeHtml(heading)}</h1><p>Материалы${topic ? ' по теме' : ' категории'} «${escapeHtml(topic ? (cat.topics.find((t) => slugify(t) === topic) || topic) : label)}».</p></section>${topicTabs}<section class="shell section"><div class="articles-grid">${cards || '<p>Материалов пока нет.</p>'}</div>${pager}</section>`;
-  return { status: 200, html: layout(site, label, body, 'category', { path: `/category/${encodeURIComponent(catSlug)}`, title: `${label} · ${site.brand}` }) };
+  const cards = slice.map((article) => renderArticleCard(site, article, { meta: article.topicLabel || article.categoryLabel || label })).join('');
+  const pager = totalPages > 1 ? `<nav class="pager" style="display:flex;gap:8px;justify-content:center;margin:24px 0">${Array.from({ length: totalPages }, (_, i) => `<a href="/category/${encodeURIComponent(catSlug)}?${topic ? `topic=${encodeURIComponent(topic)}&` : ''}page=${i + 1}" style="padding:6px 12px;border:1px solid var(--line);border-radius:8px;${i + 1 === current ? 'background:var(--accent);color:#fff;' : ''}">${i + 1}</a>`).join('')}</nav>` : '';
+  const topicTabs = cat && Array.isArray(cat.topics) && cat.topics.length ? `<div class="topic-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0">${cat.topics.map((t) => { const ts = slugify(t); const active = topic === ts; return `<a href="/category/${encodeURIComponent(catSlug)}?topic=${encodeURIComponent(ts)}" style="padding:6px 14px;border:1px solid ${active ? 'var(--accent)' : 'var(--line)'};border-radius:999px;font-size:13px;text-decoration:none;color:${active ? 'var(--accent)' : 'var(--ink)'};background:${active ? 'var(--accent-soft)' : 'transparent'}">${escapeHtml(topicLabel(site, t))}</a>`; }).join('')}<a href="/category/${encodeURIComponent(catSlug)}" style="padding:6px 14px;border:1px solid ${!topic ? 'var(--accent)' : 'var(--line)'};border-radius:999px;font-size:13px;text-decoration:none;color:${!topic ? 'var(--accent)' : 'var(--ink)'};background:${!topic ? 'var(--accent-soft)' : 'transparent'}">${escapeHtml(T(lang, 'all'))}</a></div>` : '';
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'catalog'))}</span><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(T(lang, topic ? 'categoryTopic' : 'categoryMaterials', { name: heading }))}</p></section>${topicTabs}<section class="shell section"><div class="articles-grid">${cards || `<p>${escapeHtml(T(lang, 'emptyCategory'))}</p>`}</div>${pager}</section>`;
+  return { status: 200, html: layout(site, heading, body, 'category', { path: `/category/${encodeURIComponent(catSlug)}`, title: `${heading} · ${site.brand}` }) };
 }
 
 function renderRelatedSlider(site, article) {
@@ -479,71 +507,346 @@ function renderRelatedSlider(site, article) {
 }
 
 function renderArticle(site, article) {
+  const lang = site.lang;
   const home = site.theme === 'home';
   const sectionHtml = article.sections.map((section, index) => {
     const paragraphs = (section.paragraphs || []).map((text) => `<p>${escapeHtml(text)}</p>`).join('');
     const list = section.list?.length ? `<ul>${section.list.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '';
-    const note = index === 2 ? `<aside class="callout"><strong>${home ? T(site.lang, 'note') : T(site.lang, 'important')}</strong><p>${home ? 'Впечатление зависит от освещения, планировки и ваших повседневных привычек.' : 'Пункты меню и условия работы зависят от модели устройства и актуальных настроек производителя.'}</p></aside>` : '';
+    let note = '';
+    if (typeof section.note === 'string' && section.note.trim()) {
+      note = `<aside class="callout"><strong>${escapeHtml(T(lang, 'note'))}</strong><p>${escapeHtml(section.note)}</p></aside>`;
+    } else if (index === 2) {
+      note = `<aside class="callout"><strong>${escapeHtml(home ? T(lang, 'note') : T(lang, 'important'))}</strong><p>${escapeHtml(T(lang, home ? 'calloutHomeText' : 'calloutTechText'))}</p></aside>`;
+    }
     return `<section id="section-${index + 1}"><h2>${escapeHtml(section.heading)}</h2>${paragraphs}${note}${list}</section>`;
   }).join('');
-  const articleSape = sapeClient.getLinksHtml(site, undefined, { label: T(site.lang, 'usefulLinks') });
+  const articleSape = sapeClient.getLinksHtml(site, undefined, { label: T(lang, 'usefulLinks') });
   const reactionStat = getStat(loadStats(), site, article.slug);
-  const reactionHtml = `<div class="article-reactions"><button type="button" onclick="reactArticle('${article.slug}','like')">👍 <span id="like-count">${reactionStat.likes}</span></button><button type="button" onclick="reactArticle('${article.slug}','dislike')">👎 <span id="dislike-count">${reactionStat.dislikes}</span></button><span class="view-count">Views: ${reactionStat.views}</span></div>`;
-  const tagsHtml = Array.isArray(article.tags) && article.tags.length ? `<div class="article-tags" style="margin:16px 0;display:flex;gap:8px;flex-wrap:wrap">${article.tags.map((t) => `<a href="/tag/${encodeURIComponent(t)}" style="padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);text-decoration:none">#${escapeHtml(t)}</a>`).join('')}</div>` : '';
-  const breadcrumb = [{ name: T(site.lang, 'home'), path: '/' }, { name: article.categoryLabel || article.category || site.category, path: `/category/${encodeURIComponent(article.category || '')}` }, { name: article.title }];
+  const reactionHtml = `<div class="article-reactions"><button type="button" onclick="reactArticle(${JSON.stringify(article.slug)},'like')">👍 <span id="like-count">${reactionStat.likes}</span></button><button type="button" onclick="reactArticle(${JSON.stringify(article.slug)},'dislike')">👎 <span id="dislike-count">${reactionStat.dislikes}</span></button><span class="view-count">${escapeHtml(T(lang, 'viewsLabel', { count: reactionStat.views }))}</span></div>`;
+  const tagsHtml = Array.isArray(article.tags) && article.tags.length ? `<div class="article-tags" style="margin:16px 0;display:flex;gap:8px;flex-wrap:wrap">${article.tags.map((tag, index) => `<a href="/tag/${encodeURIComponent(tag)}" style="padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);text-decoration:none">#${escapeHtml(article.tagLabels?.[index] || tagLabel(site, tag))}</a>`).join('')}</div>` : '';
+  const categoryName = article.categoryLabel || article.category || site.category || '';
+  const breadcrumb = [{ name: T(lang, 'home'), path: '/' }, { name: categoryName, path: `/category/${encodeURIComponent(article.category || '')}` }, { name: article.title }];
   const relatedSlider = renderRelatedSlider(site, article);
-  const body = `<div class="shell article-layout"><article class="article-content">${breadcrumbHtml(breadcrumb)}<span class="eyebrow">${escapeHtml(article.categoryLabel || article.category || site.category)}</span><h1>${escapeHtml(article.title)}</h1><p class="article-deck">${escapeHtml(article.excerpt)}</p><div class="article-meta"><span>${escapeHtml(T(site.lang, 'editor'))} ${escapeHtml(site.title)}</span><span>${escapeHtml(article.readingTime || '')}</span></div>${reactionHtml}${tagsHtml}${article.image ? `<figure class="article-cover-wrap"><img class="article-cover" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}" loading="eager">${article.imageAlt ? `<figcaption class="image-caption">${escapeHtml(article.imageAlt)}</figcaption>` : ''}</figure>` : ''}${sectionHtml}${articleSape}<p><a class="read-link" href="/catalog">${icon('arrow')} ${escapeHtml(T(site.lang, 'backToCatalog'))}</a></p></article><script>function reactArticle(slug,type){fetch('/api/react?slug='+encodeURIComponent(slug)+'&type='+encodeURIComponent(type)).then(function(r){return r.json();}).then(function(d){var l=document.getElementById('like-count');var dl=document.getElementById('dislike-count');if(l)l.textContent=d.likes;if(dl)dl.textContent=d.dislikes;});}</script><aside class="toc"><h2>${escapeHtml(T(site.lang, 'inThisArticle'))}</h2>${article.sections.map((s, i) => `<a href="#section-${i + 1}">${escapeHtml(s.heading)}</a>`).join('')}<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)"><h2 style="font-size:12px;margin-bottom:8px">${escapeHtml(T(site.lang, 'tags'))}</h2>${tagsHtml}</div><a href="/about">${escapeHtml(T(site.lang, 'editorialApproach'))}</a></aside></div>${relatedSlider}`;
-  return { status: 200, html: layout(site, article.title, body, 'article', { path: `/${encodeURIComponent(article.slug)}`, title: article.title }) };
+  const body = `<div class="shell article-layout"><article class="article-content">${breadcrumbHtml(breadcrumb)}<span class="eyebrow">${escapeHtml(categoryName)}</span><h1>${escapeHtml(article.title)}</h1><p class="article-deck">${escapeHtml(article.excerpt)}</p><div class="article-meta"><span>${escapeHtml(T(lang, 'editor'))} ${escapeHtml(site.title)}</span><span>${escapeHtml(article.readingTime || '')}</span></div>${reactionHtml}${tagsHtml}${article.image ? `<figure class="article-cover-wrap"><img class="article-cover" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}" loading="eager">${article.imageAlt ? `<figcaption class="image-caption">${escapeHtml(article.imageAlt)}</figcaption>` : ''}</figure>` : ''}${sectionHtml}${articleSape}<p><a class="read-link" href="/catalog">${icon('arrow')} ${escapeHtml(T(lang, 'backToCatalog'))}</a></p></article><script>function reactArticle(slug,type){fetch('/api/react?slug='+encodeURIComponent(slug)+'&type='+encodeURIComponent(type)).then(function(r){return r.json();}).then(function(d){var l=document.getElementById('like-count');var dl=document.getElementById('dislike-count');if(l)l.textContent=d.likes;if(dl)dl.textContent=d.dislikes;});}</script><aside class="toc"><h2>${escapeHtml(T(lang, 'inThisArticle'))}</h2>${article.sections.map((s, i) => `<a href="#section-${i + 1}">${escapeHtml(s.heading)}</a>`).join('')}<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)"><h2 style="font-size:12px;margin-bottom:8px">${escapeHtml(T(lang, 'tags'))}</h2>${tagsHtml}</div><a href="/about">${escapeHtml(T(lang, 'editorialApproach'))}</a></aside></div>${relatedSlider}`;
+  return { status: 200, html: layout(site, article.title, body, 'article', { path: `/article/${encodeURIComponent(article.slug)}`, title: article.title }) };
 }
 
 function renderGroup(site, groupSlug) {
-  const groups = site.groups || site.navSections || site.topics.map((t, i) => ({ id: t, label: t, slug: t, icon: site.theme === 'home' ? ['leaf', 'sun', 'leaf'][i % 3] : ['shield', 'signal', 'arrow'][i % 3] }));
+  const groups = site.groups || site.navSections || (site.topics || []).map((t, i) => ({ id: t, label: topicLabel(site, t), slug: t, icon: site.theme === 'home' ? ['leaf', 'sun', 'leaf'][i % 3] : ['shield', 'signal', 'arrow'][i % 3] }));
   const group = groups.find((g) => (g.id || g.slug || g.title) === groupSlug);
   const label = group ? (group.label || group.title || groupSlug) : groupSlug;
   const articles = group ? (site.publishedArticles || []).filter((a) => (a.group || groupSlug) === groupSlug) : (site.publishedArticles || []);
-  const cards = articles.map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"></a><div class="article-meta"><span class="meta-icon">${site.theme === 'home' ? icon('leaf') : icon('signal')}</span>${escapeHtml(article.categoryLabel || article.category || site.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('');
-  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, "group"))}</span><h1>${escapeHtml(label)}</h1><p>${escapeHtml(T(site.lang, 'allGroup'))} «${escapeHtml(label)}».</p></section><section class="shell section"><div class="articles-grid">${cards || `<p>${escapeHtml(T(site.lang, 'noMaterials'))}</p>`}</div></section>`;
+  const cards = articles.map((article) => renderArticleCard(site, article)).join('');
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, 'group'))}</span><h1>${escapeHtml(label)}</h1><p>${escapeHtml(T(site.lang, 'allGroup'))} «${escapeHtml(label)}».</p></section><section class="shell section"><div class="articles-grid">${cards || `<p>${escapeHtml(T(site.lang, 'noMaterials'))}</p>`}</div></section>`;
   return { status: 200, html: layout(site, label, body, 'group', { path: `/group/${encodeURIComponent(groupSlug)}`, title: `${label} · ${site.brand}` }) };
 }
 
 function renderTopic(site, topicSlug) {
   const wanted = String(topicSlug || '').toLocaleLowerCase('ru').replace(/-/g, ' ');
-  const groups = site.groups || site.navSections || site.topics;
-  const label = groups.find((g) => (g.id || g.slug || g.title) === topicSlug)?.label || wanted;
-  const cards = (site.publishedArticles || []).map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"></a><div class="article-meta"><span class="meta-icon">${site.theme === 'home' ? icon('leaf') : icon('signal')}</span>${escapeHtml(article.categoryLabel || article.category || site.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p><a class="read-link" href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(T(site.lang, 'read'))} ${icon('arrow')}</a></article>`).join('');
-  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, "topic"))}</span><h1>${escapeHtml(label)}</h1><p>${escapeHtml(T(site.lang, 'allTopic'))}</p></section><section class="shell section"><div class="articles-grid">${cards}</div></section>`;
+  const groups = site.groups || site.navSections || site.topics || [];
+  const match = groups.find((g) => (g.id || g.slug || g.title) === topicSlug);
+  const label = match?.label || topicLabel(site, wanted);
+  const cards = (site.publishedArticles || []).map((article) => renderArticleCard(site, article)).join('');
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, 'topic'))}</span><h1>${escapeHtml(label)}</h1><p>${escapeHtml(T(site.lang, 'allTopic'))}</p></section><section class="shell section"><div class="articles-grid">${cards}</div></section>`;
   return { status: 200, html: layout(site, label, body, 'topic', { path: `/topic/${encodeURIComponent(topicSlug)}`, title: `${label} · ${site.brand}` }) };
 }
 
-const I18N = {
-  ru: {
-    home: 'Главная', editor: 'Редакция', readingTime: '', backToCatalog: 'Вернуться ко всем материалам',
-    relatedTitle: 'Смотреть также', inThisArticle: 'В этом материале', tags: 'Теги',
-    editorialApproach: 'О редакционном подходе', important: 'Важно помнить', note: 'Обратите внимание',
-    readMore: 'Читать материал', read: 'Читать', notFound: 'Такой страницы нет', notFoundHint: 'Возможно, материал переехал или ссылка опечаталась',
-    toHome: 'На главную', materials: 'Все материалы', group: 'Группа статей', allGroup: 'Все материалы группы',
-    noMaterials: 'Материалов в этой группе пока нет.', topic: 'Тема', allTopic: 'Все материалы редакции по этой теме.',
-    tag: 'Тег', noTagMaterials: 'Материалов с этим тегом пока нет.', catalog: 'Все материалы',
-    reactions: { like: '👍', dislike: '👎' }, views: 'Просмотры',
-  },
-  en: {
-    home: 'Home', editor: 'Editorial', readingTime: '', backToCatalog: 'Back to all articles',
-    relatedTitle: 'See also', inThisArticle: 'In this article', tags: 'Tags',
-    editorialApproach: 'About editorial approach', important: 'Important to remember', note: 'Please note',
-    readMore: 'Read article', read: 'Read', notFound: 'Page not found', notFoundHint: 'The material may have moved or the link is misspelled',
-    toHome: 'Home', materials: 'All materials', group: 'Article group', allGroup: 'All materials in this group',
-    noMaterials: 'No materials in this group yet.', topic: 'Topic', allTopic: 'All editorial materials on this topic.',
-    tag: 'Tag', noTagMaterials: 'No materials with this tag yet.', catalog: 'All materials',
-    reactions: { like: '👍', dislike: '👎' }, views: 'Views',
-  },
-};
-function T(lang, key) {
-  const dict = I18N[lang] || I18N.ru;
-  const parts = key.split('.');
-  let v = dict;
-  for (const p of parts) { if (v && typeof v === 'object') v = v[p]; else { v = undefined; break; } }
-  if (v === undefined) { const ru = I18N.ru; let r = ru; for (const p of parts) { if (r && typeof r === 'object') r = r[p]; else { r = undefined; break; } } return r !== undefined ? r : key; }
-  return v;
+const I18N = (() => {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'i18n', 'ui.json'), 'utf8'));
+    if (data && typeof data === 'object') return data;
+  } catch {}
+  return {
+    ru: {
+      home: 'Главная', editor: 'Редакция', backToCatalog: 'Вернуться ко всем материалам',
+      relatedTitle: 'Смотреть также', inThisArticle: 'В этом материале', tags: 'Теги',
+      editorialApproach: 'О редакционном подходе', important: 'Важно помнить', note: 'Обратите внимание',
+      read: 'Читать', notFound: 'Такой страницы нет', notFoundHint: 'Возможно, материал переехал или ссылка опечаталась',
+      toHome: 'На главную', materials: 'Все материалы', group: 'Группа статей', allGroup: 'Все материалы группы',
+      noMaterials: 'Материалов в этой группе пока нет.', topic: 'Тема', allTopic: 'Все материалы редакции по этой теме.',
+      tag: 'Тег', noTagMaterials: 'Материалов с этим тегом пока нет.', catalog: 'Все материалы',
+      reactions: { like: '👍', dislike: '👎' }, views: 'Просмотры',
+    },
+    en: {
+      home: 'Home', editor: 'Editorial', backToCatalog: 'Back to all articles',
+      relatedTitle: 'See also', inThisArticle: 'In this article', tags: 'Tags',
+      editorialApproach: 'About editorial approach', important: 'Important to remember', note: 'Please note',
+      read: 'Read', notFound: 'Page not found', notFoundHint: 'The material may have moved or the link is misspelled',
+      toHome: 'Home', materials: 'All materials', group: 'Article group', allGroup: 'All materials in this group',
+      noMaterials: 'No materials in this group yet.', topic: 'Topic', allTopic: 'All editorial materials on this topic.',
+      tag: 'Tag', noTagMaterials: 'No materials with this tag yet.', catalog: 'All materials',
+      reactions: { like: '👍', dislike: '👎' }, views: 'Views',
+    },
+  };
+})();
+
+function T(lang, key, vars) {
+  const lookup = (dict) => {
+    if (!dict) return undefined;
+    let value = dict;
+    for (const part of String(key).split('.')) {
+      if (value && typeof value === 'object') value = value[part];
+      else return undefined;
+    }
+    return value;
+  };
+  let value = lookup(I18N[lang]);
+  if (value === undefined) value = lookup(I18N.ru);
+  if (value === undefined) value = lookup(I18N.en);
+  if (value === undefined) return key;
+  if (typeof value === 'string' && vars) {
+    value = value.replace(/\{(\w+)\}/g, (match, name) => (vars[name] !== undefined ? String(vars[name]) : match));
+  }
+  return value;
+}
+
+const overlayCache = new Map();
+function loadOverlay(site, lang) {
+  if (!lang || lang === 'ru') return null;
+  const file = path.join(site.directory, 'i18n', `${lang}.json`);
+  if (overlayCache.has(file)) return overlayCache.get(file);
+  let data = null;
+  try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { data = null; }
+  overlayCache.set(file, data);
+  return data;
+}
+
+const SITE_TEXT_FIELDS = [
+  'title', 'tagline', 'description', 'seoTitle', 'seoDescription', 'category', 'about',
+  'heroKicker', 'heroTitle', 'heroText', 'heroButton', 'heroImageAlt',
+  'featureTitle', 'featureText', 'noteTitle', 'noteText', 'footerNote',
+];
+
+function localizeArticle(article, overlay) {
+  const data = overlay && overlay.articles && overlay.articles[article.slug];
+  if (!data) return article;
+  const result = { ...article };
+  for (const key of ['title', 'seoTitle', 'seoDescription', 'excerpt', 'readingTime', 'imageAlt', 'categoryLabel', 'topicLabel']) {
+    if (typeof data[key] === 'string' && data[key].trim()) result[key] = data[key];
+  }
+  if (Array.isArray(article.sections)) {
+    result.sections = article.sections.map((section, index) => {
+      const translated = Array.isArray(data.sections) ? data.sections[index] : null;
+      if (!translated) return section;
+      const merged = { ...section };
+      if (translated.heading) merged.heading = translated.heading;
+      if (Array.isArray(translated.paragraphs)) merged.paragraphs = translated.paragraphs;
+      if (Array.isArray(translated.list)) merged.list = translated.list;
+      if (typeof translated.note === 'string') merged.note = translated.note;
+      return merged;
+    });
+  }
+  if (Array.isArray(article.faq)) {
+    result.faq = article.faq.map((item, index) => {
+      const translated = Array.isArray(data.faq) ? data.faq[index] : null;
+      if (!translated) return item;
+      return {
+        ...item,
+        question: translated.question ?? item.question ?? item.q,
+        answer: translated.answer ?? item.answer ?? item.a,
+        q: translated.q ?? item.q ?? item.question,
+        a: translated.a ?? item.a ?? item.answer,
+      };
+    });
+  }
+  if (Array.isArray(article.images)) {
+    result.images = article.images.map((image, index) => {
+      const translated = Array.isArray(data.images) ? data.images[index] : null;
+      return translated && translated.alt ? { ...image, alt: translated.alt } : image;
+    });
+  }
+  if (Array.isArray(article.tags)) {
+    const labels = overlay.tagLabels || {};
+    result.tagLabels = article.tags.map((tag) => labels[tag] || tag);
+  }
+  if (!result.topicLabel && result.topic && overlay.topicLabels && overlay.topicLabels[result.topic]) {
+    result.topicLabel = overlay.topicLabels[result.topic];
+  }
+  return result;
+}
+
+function localizeSite(baseSite, lang) {
+  const site = { ...baseSite, lang };
+  const overlay = loadOverlay(baseSite, lang);
+  if (!overlay) return site;
+  const data = overlay.site || {};
+  for (const key of SITE_TEXT_FIELDS) {
+    if (typeof data[key] === 'string' && data[key].trim()) site[key] = data[key];
+  }
+  if (site.author && typeof site.author === 'object') {
+    site.author = { ...site.author };
+    if (data.author) {
+      if (data.author.role) site.author.role = data.author.role;
+      if (Array.isArray(data.author.bio)) site.author.bio = data.author.bio;
+      if (Array.isArray(data.author.credentials)) site.author.credentials = data.author.credentials;
+    }
+  } else if (typeof site.author === 'string' && data.authorText) {
+    site.author = data.authorText;
+  }
+  if (site.contacts) {
+    site.contacts = { ...site.contacts };
+    for (const key of ['title', 'intro', 'note']) {
+      if (data.contacts && data.contacts[key]) site.contacts[key] = data.contacts[key];
+    }
+  }
+  if (site.privacy && data.privacy) {
+    site.privacy = { ...site.privacy };
+    if (data.privacy.title) site.privacy.title = data.privacy.title;
+    if (data.privacy.intro) site.privacy.intro = data.privacy.intro;
+    if (Array.isArray(data.privacy.sections) && Array.isArray(site.privacy.sections)) {
+      site.privacy.sections = site.privacy.sections.map((section, index) => {
+        const translated = data.privacy.sections[index];
+        if (!translated) return section;
+        return {
+          ...section,
+          heading: translated.heading || section.heading,
+          paragraphs: Array.isArray(translated.paragraphs) ? translated.paragraphs : section.paragraphs,
+        };
+      });
+    }
+  }
+  if (Array.isArray(site.categories) && Array.isArray(overlay.categories)) {
+    site.categories = site.categories.map((category, index) => ({ ...category, ...(overlay.categories[index] || {}) }));
+  }
+  if (Array.isArray(site.groups) && Array.isArray(overlay.groups)) {
+    site.groups = site.groups.map((group, index) => ({ ...group, ...(overlay.groups[index] || {}) }));
+  }
+  if (Array.isArray(site.stats) && Array.isArray(overlay.stats)) {
+    site.stats = site.stats.map((stat, index) => ({ ...stat, ...(overlay.stats[index] || {}) }));
+  }
+  if (Array.isArray(site.faq) && Array.isArray(overlay.faq)) {
+    site.faq = site.faq.map((item, index) => {
+      const translated = overlay.faq[index];
+      if (!translated) return item;
+      return {
+        ...item,
+        question: translated.question || item.question || item.q,
+        answer: translated.answer || item.answer || item.a,
+      };
+    });
+  }
+  site.tagLabels = overlay.tagLabels || {};
+  site.topicLabels = overlay.topicLabels || {};
+  site.publishedArticles = (baseSite.publishedArticles || []).map((article) => localizeArticle(article, overlay));
+  site.articles = (baseSite.articles || []).map((article) => localizeArticle(article, overlay));
+  return site;
+}
+
+function topicLabel(site, value) {
+  return (site.topicLabels && site.topicLabels[value]) || value;
+}
+
+function tagLabel(site, value) {
+  return (site.tagLabels && site.tagLabels[value]) || value;
+}
+
+function articleBadge(site, type, home) {
+  if (home) return T(site.lang, 'badgeNote');
+  if (type === 'review') return T(site.lang, 'articleTypeReview');
+  if (type === 'guide') return T(site.lang, 'articleTypeGuide');
+  return T(site.lang, 'articleTypeTip');
+}
+
+const pagesConfig = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'data', 'pages.json'), 'utf8')); }
+  catch { return { sites: {} }; }
+})();
+const faqConfig = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'data', 'faq.json'), 'utf8')); }
+  catch { return { sites: {} }; }
+})();
+
+function pageEntry(site, kind) {
+  const slug = site.slug || path.basename(site.directory);
+  return ((pagesConfig.sites || {})[slug] || {})[kind] || null;
+}
+
+function sectionsHtml(sections) {
+  return (sections || []).map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${(section.paragraphs || []).map((text) => `<p>${escapeHtml(text)}</p>`).join('')}</section>`).join('');
+}
+
+function staticPage(site, eyebrow, title, intro, sections, extra = '') {
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(eyebrow)}</span><h1>${escapeHtml(title)}</h1>${intro ? `<p>${escapeHtml(intro)}</p>` : ''}</section><section class="shell section"><article class="article-content">${extra}${sectionsHtml(sections)}</article></section>`;
+  return { status: 200, html: layout(site, title, body, 'static', { path: '/', title }) };
+}
+
+function renderAbout(site) {
+  const lang = site.lang;
+  const entry = pageEntry(site, 'about');
+  if (entry) {
+    return staticPage(site, T(lang, 'about'), entry.title || T(lang, 'aboutTitle'), entry.intro || '', entry.sections || []);
+  }
+  if (site.about) {
+    return staticPage(site, T(lang, 'about'), T(lang, 'aboutTitle'), site.about, [
+      { heading: T(lang, 'aboutTitle'), paragraphs: [T(lang, 'aboutP2'), T(lang, 'aboutP3')] },
+    ]);
+  }
+  return staticPage(site, T(lang, 'about'), T(lang, 'aboutTitle'), T(lang, 'aboutP1', { brand: site.brand || site.title }), [
+    { heading: T(lang, 'aboutTitle'), paragraphs: [T(lang, 'aboutP2'), T(lang, 'aboutP3')] },
+  ]);
+}
+
+function renderAuthorPage(site) {
+  const lang = site.lang;
+  const entry = pageEntry(site, 'author');
+  const author = entry || site.author || {};
+  const name = typeof author === 'string' ? author : (author.name || T(lang, 'author'));
+  const role = typeof author === 'object' && author.role ? author.role : T(lang, 'authorFallbackRole');
+  const bio = typeof author === 'object' && Array.isArray(author.bio) && author.bio.length
+    ? author.bio
+    : [T(lang, 'authorFallbackBio', { brand: site.brand || site.title })];
+  const credentials = typeof author === 'object' && Array.isArray(author.credentials) ? author.credentials : [];
+  const credentialsHtml = credentials.length ? `<section><h2>${escapeHtml(T(lang, 'editor'))}</h2><ul>${credentials.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>` : '';
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'author'))}</span><h1>${escapeHtml(name)}</h1><p>${escapeHtml(role)}</p></section><section class="shell section"><article class="article-content">${bio.map((text) => `<p>${escapeHtml(text)}</p>`).join('')}${credentialsHtml}</article></section>`;
+  return { status: 200, html: layout(site, name, body, 'static', { path: '/author', title: name }) };
+}
+
+function renderContacts(site) {
+  const lang = site.lang;
+  const entry = pageEntry(site, 'contacts') || site.contacts || {};
+  const title = entry.title || T(lang, 'contactsTitle');
+  const intro = entry.intro || T(lang, 'contactsP1');
+  const email = entry.email || (site.contacts && site.contacts.email) || '';
+  const note = entry.note || entry.disclosure || T(lang, 'contactsP2');
+  const address = entry.address ? `<p>${escapeHtml(entry.address)}</p>` : '';
+  const mail = email ? `<p><a class="button" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>` : '';
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'contacts'))}</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(intro)}</p></section><section class="shell section"><article class="article-content">${mail}${address}<p>${escapeHtml(note)}</p></article></section>`;
+  return { status: 200, html: layout(site, title, body, 'static', { path: '/contacts', title }) };
+}
+
+function renderPrivacy(site) {
+  const lang = site.lang;
+  const entry = pageEntry(site, 'privacy');
+  const source = entry || site.privacy || {};
+  const title = source.title || T(lang, 'privacyTitle');
+  const intro = source.intro || T(lang, 'privacyP1');
+  const sections = Array.isArray(source.sections) && source.sections.length
+    ? source.sections
+    : [{ heading: T(lang, 'privacyTitle'), paragraphs: [T(lang, 'privacyP1'), T(lang, 'privacyP2'), T(lang, 'privacyP3')] }];
+  const updated = source.updated ? `<p style="color:var(--muted);font-size:13px">${escapeHtml(T(lang, 'updated'))}: ${escapeHtml(source.updated)}</p>` : '';
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'privacy'))}</span><h1>${escapeHtml(title)}</h1><p>${escapeHtml(intro)}</p></section><section class="shell section"><article class="article-content">${updated}${sectionsHtml(sections)}</article></section>`;
+  return { status: 200, html: layout(site, title, body, 'static', { path: '/privacy', title }) };
+}
+
+function renderFaqPage(site) {
+  const lang = site.lang;
+  const slug = site.slug || path.basename(site.directory);
+  const configured = ((faqConfig.sites || {})[slug] || []).map((item) => ({ question: item.question || item.q, answer: item.answer || item.a }));
+  const fallback = [
+    { question: T(lang, 'fallbackFaqQ1'), answer: site.description || '' },
+    { question: T(lang, 'fallbackFaqQ2'), answer: T(lang, 'fallbackFaqA2', { author: typeof site.author === 'string' ? site.author : ((site.author && site.author.name) || T(lang, 'editor')) }) },
+    { question: T(lang, 'fallbackFaqQ3'), answer: T(lang, 'fallbackFaqA3') },
+  ];
+  const items = (Array.isArray(site.faq) && site.faq.length) ? site.faq : (configured.length ? configured : fallback);
+  const title = T(lang, 'faqTitle');
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'faq'))}</span><h1>${escapeHtml(title)}</h1></section><section class="shell section"><div class="faq-list">${items.map((item) => `<details class="faq-item"><summary>${escapeHtml(item.question || item.q)}</summary><p>${escapeHtml(item.answer || item.a)}</p></details>`).join('')}</div></section>`;
+  return { status: 200, html: layout(site, title, body, 'static', { path: '/faq', title }) };
+}
+
+function renderServerError(site) {
+  const lang = site.lang;
+  const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(lang, 'serverError'))}</span><h1>${escapeHtml(T(lang, 'serverError'))}</h1><p>${escapeHtml(T(lang, 'serverErrorHint'))}</p><p><a class="button" href="/">${escapeHtml(T(lang, 'toHome'))}${icon('arrow')}</a></p></section>`;
+  return { status: 500, html: layout(site, T(lang, 'serverError'), body, 'static', { path: '/500', title: T(lang, 'serverError') }) };
 }
 
 function renderNotFound(site) {
@@ -563,7 +866,7 @@ function readBody(req, limit = 64 * 1024) {
 
 function serveAssetFile(site, res, filePath) {
   fs.stat(filePath, (error, stat) => {
-    if (error || !stat.isFile()) return sendText(res, 404, '${escapeHtml(T(site.lang, 'fileNotFound'))}');
+    if (error || !stat.isFile()) return sendText(res, 404, T(site.lang, 'fileNotFound'));
     res.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream', 'Content-Length': stat.size, 'Cache-Control': 'public, max-age=86400' });
     fs.createReadStream(filePath).pipe(res);
   });
@@ -621,12 +924,13 @@ async function injectSape(html, site, req) {
 function renderAdSlot(site, slot) { return ''; }
 
 const server = http.createServer(async (req, res) => {
+  let fallbackSite = defaultSite;
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     let pathname = decodeURIComponent(url.pathname);
     const host = normalizeHost(req.headers.host);
     const cookieHeader = String(req.headers.cookie || '');
-    const cookieLangMatch = cookieHeader.match(/(?:^|;\\s*)lang=([^;]+)/);
+    const cookieLangMatch = cookieHeader.match(/(?:^|;\s*)lang=([^;]+)/);
     const cookieLang = cookieLangMatch ? decodeURIComponent(cookieLangMatch[1]) : '';
     const baseSite = findSiteByHost(host);
     const isCom = String(baseSite.domain || baseSite.host || '').toLowerCase().endsWith('.com');
@@ -643,13 +947,29 @@ const server = http.createServer(async (req, res) => {
     }
     else if (isCom) {
       const al = String(req.headers['accept-language'] || '');
-      const first = al.split(',')[0].trim().split(';')[0].toLowerCase().split('-')[0];
-      if (SUPPORTED_LANGS.has(first)) lang = first;
+      const preferred = al.split(',').map((part) => part.trim().split(';')[0].toLowerCase().split('-')[0]);
+      const match = preferred.find((code) => SUPPORTED_LANGS.has(code));
+      if (match) lang = match;
     }
     const segs = pathname.split('/').filter(Boolean);
-    if (segs.length && LANGS.has(segs[0].toLowerCase())) { lang = segs[0].toLowerCase(); pathname = '/' + segs.slice(1).join('/'); if (pathname === '/') pathname = '/'; }
-    else if (lang !== defaultLang && SUPPORTED_LANGS.has(lang)) { res.writeHead(302, { Location: '/' + lang + (pathname === '/' ? '/' : pathname), 'Set-Cookie': 'lang=' + encodeURIComponent(lang) + '; Path=/; Max-Age=31536000; SameSite=Lax' }); return res.end(); }
-    const site = Object.assign({}, baseSite, { lang });
+    const hasLangPrefix = segs.length > 0 && LANGS.has(segs[0].toLowerCase());
+    if (!isCom) {
+      // Русские сайты живут только на русском: языковой префикс снимаем редиректом.
+      lang = 'ru';
+      if (hasLangPrefix) {
+        const rest = '/' + segs.slice(1).join('/');
+        res.writeHead(301, { Location: rest + url.search });
+        return res.end();
+      }
+    } else if (hasLangPrefix) {
+      lang = segs[0].toLowerCase();
+      pathname = '/' + segs.slice(1).join('/');
+    } else if (lang !== defaultLang && SUPPORTED_LANGS.has(lang)) {
+      res.writeHead(302, { Location: '/' + lang + (pathname === '/' ? '/' : pathname) + url.search, 'Set-Cookie': 'lang=' + encodeURIComponent(lang) + '; Path=/; Max-Age=31536000; SameSite=Lax' });
+      return res.end();
+    }
+    const site = localizeSite(baseSite, lang);
+    fallbackSite = site;
     res.setHeader('Set-Cookie', 'lang=' + encodeURIComponent(lang) + '; Path=/; Max-Age=31536000; SameSite=Lax');
 
     if (pathname === '/api/react') {
@@ -664,20 +984,20 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/favicon.svg') {
       const candidates = [path.join(site.directory, 'favicon.svg'), path.join(site.directory, 'assets', 'favicon.svg')];
       const target = candidates.find((p) => fs.existsSync(p));
-      if (!target) return sendText(res, 404, '${escapeHtml(T(site.lang, 'fileNotFound'))}');
+      if (!target) return sendText(res, 404, T(site.lang, 'fileNotFound'));
       return serveAssetFile(site, res, target);
     }
     if (pathname.startsWith('/assets/')) {
       const relative = pathname.replace(/^\/+/, '');
       const target = path.resolve(site.directory, relative);
       const base = path.resolve(site.directory);
-      if (target !== base && !target.startsWith(`${base}${path.sep}`)) return sendText(res, 404, '${escapeHtml(T(site.lang, 'fileNotFound'))}');
+      if (target !== base && !target.startsWith(`${base}${path.sep}`)) return sendText(res, 404, T(site.lang, 'fileNotFound'));
       return serveAssetFile(site, res, target);
     }
 
     if (pathname === '/robots.txt' || pathname === '/ads.txt') {
       const target = path.join(site.directory, pathname.slice(1));
-      if (!fs.existsSync(target)) return sendText(res, 404, '${escapeHtml(T(site.lang, 'fileNotFound'))}');
+      if (!fs.existsSync(target)) return sendText(res, 404, T(site.lang, 'fileNotFound'));
       return serveAssetFile(site, res, target);
     }
 
@@ -732,10 +1052,23 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname.startsWith('/tag/')) {
       const tag = pathname.slice('/tag/'.length);
+      const displayTag = tagLabel(site, tag);
       const articles = (site.publishedArticles || []).filter((a) => Array.isArray(a.tags) && a.tags.includes(tag));
-      const cards = articles.map((article) => `<article class="article-card"><a class="card-art-link" href="/article/${encodeURIComponent(article.slug)}"><img class="card-image" loading="lazy" src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt || article.title)}"></a><div class="article-meta">${escapeHtml(article.categoryLabel || article.category)}</div><h3><a href="/article/${encodeURIComponent(article.slug)}">${escapeHtml(article.title)}</a></h3><p>${escapeHtml(article.excerpt)}</p></article>`).join('');
-      const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, "tag"))}</span><h1>#${escapeHtml(tag)}</h1></section><section class="shell section"><div class="articles-grid">${cards || '<p>${escapeHtml(T(site.lang, 'noTagMaterials'))}</p>'}</div></section>`;
-      const result = { status: 200, html: layout(site, `#${tag}`, body, 'tag', { path: `/tag/${encodeURIComponent(tag)}`, title: `#${tag} · ${site.brand}` }) };
+      const cards = articles.map((article) => renderArticleCard(site, article)).join('');
+      const body = `<section class="shell inner-hero"><span class="eyebrow">${escapeHtml(T(site.lang, "tag"))}</span><h1>#${escapeHtml(displayTag)}</h1></section><section class="shell section"><div class="articles-grid">${cards || `<p>${escapeHtml(T(site.lang, 'noTagMaterials'))}</p>`}</div></section>`;
+      const result = { status: 200, html: layout(site, `#${displayTag}`, body, 'tag', { path: `/tag/${encodeURIComponent(tag)}`, title: `#${displayTag} · ${site.brand}` }) };
+      return sendHtml(res, result.status, await injectSape(result.html, site, req));
+    }
+
+    const staticRenderers = {
+      '/about': renderAbout,
+      '/author': renderAuthorPage,
+      '/contacts': renderContacts,
+      '/privacy': renderPrivacy,
+      '/faq': renderFaqPage,
+    };
+    if (staticRenderers[pathname]) {
+      const result = staticRenderers[pathname](site);
       return sendHtml(res, result.status, await injectSape(result.html, site, req));
     }
 
@@ -759,8 +1092,12 @@ const server = http.createServer(async (req, res) => {
     const result = renderNotFound(site);
     return sendHtml(res, result.status, result.html);
   } catch (error) {
-    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end(String(error.message || error));
+    console.error(error);
+    const errorSite = fallbackSite && fallbackSite.lang
+      ? fallbackSite
+      : localizeSite(fallbackSite || defaultSite, String((fallbackSite || defaultSite).domain || (fallbackSite || defaultSite).host || '').toLowerCase().endsWith('.com') ? 'en' : 'ru');
+    const result = renderServerError(errorSite);
+    return sendHtml(res, result.status, result.html);
   }
 });
 

@@ -10,5 +10,24 @@
       "dislikes": 0,
       "views": 1
     }
+  },
+  "dwsads": {
+    "workshop-tools-beginners-guide": {
+      "likes": 0,
+      "dislikes": 0,
+      "views": 2
+    },
+    "beginner-woodworking-jig": {
+      "likes": 0,
+      "dislikes": 0,
+      "views": 1
+    }
+  },
+  "finance-loans": {
+    "review-finance-loans-1": {
+      "likes": 0,
+      "dislikes": 0,
+      "views": 2
+    }
   }
 }
