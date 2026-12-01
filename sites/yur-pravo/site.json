@@ -1,0 +1,208 @@
+{
+  "domain": "yur-pravo.ru",
+  "canonicalUrl": "https://yur-pravo.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Мария Орлова, юрист",
+    "role": "юрист",
+    "photo": ""
+  },
+  "slug": "yur-pravo",
+  "theme": "home",
+  "title": "Юридическая помощь: права, законы, налоги",
+  "brand": "ЮР ПРАВО",
+  "tagline": "Практические советы юриста по гражданским и трудовым спорам",
+  "description": "Юридический журнал: защита прав потребителей, трудовые споры, налоги, оформление документов и судебная практика.",
+  "seoTitle": "Юридическая помощь онлайн: права, законы и налоги",
+  "seoDescription": "Советы юриста по гражданскому праву, трудовым спорам и налогам. Разборы судебной практики и шаблоны документов.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Юридическая помощь: права, законы, налоги",
+  "heroKicker": "Практические советы юриста по гражданским и трудовым спорам",
+  "heroTitle": "Юридическая помощь: права, законы, налоги",
+  "heroText": "Юридический журнал: защита прав потребителей, трудовые споры, налоги, оформление документов и судебная практика.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Практические советы юриста по гражданским и трудовым спорам"
+    }
+  ],
+  "topics": [
+    "Гражданское право",
+    "Трудовые споры",
+    "Налоги",
+    "Защита потребителей"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v4",
+  "designTokens": {
+    "bg": "#f5f3ee",
+    "paper": "#ffffff",
+    "ink": "#1a1a1a",
+    "muted": "#6b7280",
+    "line": "#dcd7ca",
+    "accent": "#84562c",
+    "accentSoft": "#efe4d4",
+    "display": "\"DM Serif Display\",Georgia,serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "8px",
+    "radiusLg": "18px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Гражданское право"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Трудовые споры"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Налоги"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Защита потребителей"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "note",
+    "changes",
+    "sape",
+    "stats",
+    "how"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Гражданское право"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Трудовые споры"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Налоги"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Защита потребителей"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="t"><title id="t">Параметры тарифа VPS</title>
+<rect width="1000" height="680" fill="#f1f5f9"/>
+<rect x="60" y="40" width="880" height="600" rx="10" fill="#ffffff"/>
+<rect x="90" y="80" width="820" height="70" rx="8" fill="#f1f5f9"/>
+<rect x="120" y="105" width="360" height="18" rx="9" fill="#0ea5e9"/>
+<g>
+<rect x="120" y="190" width="240" height="150" rx="10" fill="#f1f5f9"/>
+<rect x="140" y="215" width="60" height="60" rx="8" fill="#0ea5e9"/>
+<rect x="215" y="220" width="120" height="14" rx="7" fill="#94a3b8"/>
+<rect x="215" y="245" width="90" height="14" rx="7" fill="#cbd5e1"/>
+<rect x="140" y="295" width="200" height="12" rx="6" fill="#e2e8f0"/>
+<rect x="660" y="190" width="240" height="150" rx="10" fill="#f1f5f9"/>
+<rect x="680" y="215" width="60" height="60" rx="8" fill="#0ea5e9"/>
+<rect x="755" y="220" width="120" height="14" rx="7" fill="#94a3b8"/>
+<rect x="755" y="245" width="90" height="14" rx="7" fill="#cbd5e1"/>
+<rect x="680" y="295" width="200" height="12" rx="6" fill="#e2e8f0"/>
+</g>
+<g>
+<rect x="120" y="370" width="240" height="150" rx="10" fill="#f1f5f9"/>
+<rect x="140" y="395" width="60" height="60" rx="8" fill="#0ea5e9"/>
+<rect x="215" y="400" width="120" height="14" rx="7" fill="#94a3b8"/>
+<rect x="215" y="425" width="90" height="14" rx="7" fill="#cbd5e1"/>
+<rect x="140" y="475" width="200" height="12" rx="6" fill="#e2e8f0"/>
+<rect x="660" y="370" width="240" height="150" rx="10" fill="#f1f5f9"/>
+<rect x="680" y="395" width="60" height="60" rx="8" fill="#0ea5e9"/>
+<rect x="755" y="400" width="120" height="14" rx="7" fill="#94a3b8"/>
+<rect x="755" y="425" width="90" height="14" rx="7" fill="#cbd5e1"/>
+<rect x="680" y="475" width="200" height="12" rx="6" fill="#e2e8f0"/>
+</g>
+<rect x="120" y="560" width="780" height="40" rx="8" fill="#e0f2fe"/>
+<rect x="140" y="575" width="300" height="12" rx="6" fill="#0ea5e9"/>
+</svg>

@@ -1,0 +1,205 @@
+{
+  "domain": "puti-putevki.ru",
+  "canonicalUrl": "https://puti-putevki.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Ольга Фёдорова, эксперт по туризму",
+    "role": "эксперт по туризму",
+    "photo": ""
+  },
+  "slug": "puti-putevki",
+  "theme": "home",
+  "title": "Путеводитель: туры, отели, билеты, отдых",
+  "brand": "ПУТИ ПУТЕВКИ",
+  "tagline": "Где отдохнуть: выбор туров, отелей и билетов без переплат",
+  "description": "Туристический журнал: подбор туров, отели, авиабилеты, экскурсии и советы по отдыху в России и за рубежом.",
+  "seoTitle": "Путеводитель: туры, отели и авиабилеты",
+  "seoDescription": "Подбор туров, отелей и билетов, советы по отдыху и выбору направления без переплат.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Путеводитель: туры, отели, билеты, отдых",
+  "heroKicker": "Где отдохнуть: выбор туров, отелей и билетов без переплат",
+  "heroTitle": "Путеводитель: туры, отели, билеты, отдых",
+  "heroText": "Туристический журнал: подбор туров, отели, авиабилеты, экскурсии и советы по отдыху в России и за рубежом.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Где отдохнуть: выбор туров, отелей и билетов без переплат"
+    }
+  ],
+  "topics": [
+    "Туры",
+    "Отели",
+    "Билеты",
+    "Экскурсии"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v9",
+  "designTokens": {
+    "bg": "#fff7ed",
+    "paper": "#ffffff",
+    "ink": "#7c2d12",
+    "muted": "#9a3412",
+    "line": "#fed7aa",
+    "accent": "#ea580c",
+    "accentSoft": "#ffedd5",
+    "display": "\"DM Serif Display\",Georgia,serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "16px",
+    "radiusLg": "32px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Туры"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Отели"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Билеты"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Экскурсии"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "faq",
+    "note"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Туры"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Отели"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Билеты"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Экскурсии"
+      ]
+    }
+  ]
+}

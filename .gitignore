@@ -1,0 +1,14 @@
+# Credentials and local overrides
+.env
+.env.*
+!.env.example
+
+# Node dependencies and local data
+node_modules/
+*.log
+
+sites/*/articles/tip-*.json
+sites/*/articles/review-*.json
+data/generated/
+
+sites/*/440*

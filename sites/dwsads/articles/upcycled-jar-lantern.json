@@ -1,0 +1,53 @@
+{
+  "slug": "upcycled-jar-lantern",
+  "category": "upcycling",
+  "categoryLabel": "Upcycling",
+  "type": "guide",
+  "title": "Upcycled Jar Lantern for Garden or Balcony",
+  "seoTitle": "Upcycled Jar Lantern DIY Guide",
+  "seoDescription": "Turn glass jars into safe, stylish lanterns with simple materials.",
+  "excerpt": "A low-cost upcycling project with a warm ambient result.",
+  "readingTime": "6 minutes",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "image": "/assets/hero.svg",
+  "imageAlt": "Upcycled jar lantern",
+  "tags": ["upcycling", "lantern", "garden", "craft"],
+  "sections": [
+    {
+      "heading": "Materials",
+      "paragraphs": [
+        "Use clean glass jars, wire, and LED tealights.",
+        "Avoid open flames in sealed jars."
+      ],
+      "list": [
+        "Glass jars",
+        "Flexible wire",
+        "LED tealights"
+      ]
+    },
+    {
+      "heading": "Assembly",
+      "paragraphs": [
+        "Wrap wire around the jar neck to form a handle.",
+        "Place the LED inside and test stability."
+      ]
+    },
+    {
+      "heading": "Finishing touches",
+      "paragraphs": [
+        "Frost the glass with spray for softer light.",
+        "Hang at different heights for a layered look."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use real candles?",
+      "a": "Only in open, heat-safe containers and never unattended."
+    }
+  ],
+  "sources": [
+    "Craft safety best practices"
+  ]
+}

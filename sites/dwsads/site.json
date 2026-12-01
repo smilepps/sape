@@ -1,0 +1,296 @@
+{
+  "domain": "dwsads.com",
+  "canonicalUrl": "https://dwsads.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Michael Torres, contractor",
+    "role": "contractor",
+    "photo": ""
+  },
+  "slug": "dwsads",
+  "theme": "home",
+  "title": "DWSADS: General DIY Projects & Making",
+  "brand": "DWSADS",
+  "tagline": "Build, fix, craft and create across every DIY niche",
+  "description": "A modern DIY journal for woodworking, electronics, crafts, gardening, 3D printing, upcycling and everyday making.",
+  "seoTitle": "DWSADS: DIY guides, renovation and home projects",
+  "seoDescription": "Modern DIY and home repair guides: tools, materials, furniture builds, decor and smart home with clear steps.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "DWSADS modern DIY workshop and home projects",
+  "heroKicker": "MAKE · FIX · CREATE",
+  "heroTitle": "Practical DIY projects for every maker.",
+  "heroText": "Clear steps, honest limits and real-world tips for woodworking, electronics, crafts, gardening and more.",
+  "heroButton": "Start a project",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Step-by-step renovation guides: finishing, plumbing, electrical"
+    }
+  ],
+  "topics": [
+    "Woodworking",
+    "Electronics",
+    "Crafts",
+    "Gardening",
+    "3D Printing",
+    "Upcycling",
+    "Tools",
+    "Repair"
+  ],
+  "featureTitle": "Editorial principle",
+  "featureText": "We test ideas in real homes, show limits and avoid unsafe shortcuts.",
+  "noteTitle": "Safety first",
+  "noteText": "DIY can be risky. Follow local codes and consult a pro for structural, gas or electrical work.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v24",
+  "designTokens": {
+    "bg": "#f6f7fb",
+    "paper": "#ffffff",
+    "ink": "#0f172a",
+    "muted": "#64748b",
+    "line": "#e2e8f0",
+    "accent": "#6366f1",
+    "accentSoft": "#eef2ff",
+    "display": "\"Space Grotesk\",Inter,Arial,sans-serif",
+    "body": "\"Inter\",Arial,sans-serif",
+    "mono": "\"JetBrains Mono\",monospace",
+    "radius": "18px",
+    "radiusLg": "28px",
+    "shadow": "0 12px 30px rgba(15,23,42,.08)",
+    "shadowLg": "0 24px 60px rgba(15,23,42,.12)"
+  },
+  "groups": [
+    {
+      "id": "woodworking",
+      "label": "Woodworking",
+      "description": "Woodworking",
+      "icon": "leaf"
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics",
+      "description": "Electronics",
+      "icon": "leaf"
+    },
+    {
+      "id": "crafts",
+      "label": "Crafts",
+      "description": "Crafts",
+      "icon": "leaf"
+    },
+    {
+      "id": "gardening",
+      "label": "Gardening",
+      "description": "Gardening",
+      "icon": "leaf"
+    },
+    {
+      "id": "3d-printing",
+      "label": "3D Printing",
+      "description": "3D Printing",
+      "icon": "leaf"
+    },
+    {
+      "id": "upcycling",
+      "label": "Upcycling",
+      "description": "Upcycling",
+      "icon": "leaf"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "description": "Tools",
+      "icon": "leaf"
+    },
+    {
+      "id": "repair",
+      "label": "Repair",
+      "description": "Repair",
+      "icon": "leaf"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "how",
+    "faq",
+    "note"
+  ],
+  "categories": [
+    {
+      "id": "woodworking",
+      "label": "Woodworking",
+      "topics": [
+        "Woodworking"
+      ]
+    },
+    {
+      "id": "electronics",
+      "label": "Electronics",
+      "topics": [
+        "Electronics"
+      ]
+    },
+    {
+      "id": "crafts",
+      "label": "Crafts",
+      "topics": [
+        "Crafts"
+      ]
+    },
+    {
+      "id": "gardening",
+      "label": "Gardening",
+      "topics": [
+        "Gardening"
+      ]
+    },
+    {
+      "id": "3d-printing",
+      "label": "3D Printing",
+      "topics": [
+        "3D Printing"
+      ]
+    },
+    {
+      "id": "upcycling",
+      "label": "Upcycling",
+      "topics": [
+        "Upcycling"
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "topics": [
+        "Tools"
+      ]
+    },
+    {
+      "id": "repair",
+      "label": "Repair",
+      "topics": [
+        "Repair"
+      ]
+    }
+  ],
+  "navSections": [
+    {
+      "id": "woodworking",
+      "label": "Woodworking",
+      "description": "Woodworking",
+      "icon": "leaf"
+    },
+    {
+      "id": "painting",
+      "label": "Painting",
+      "description": "Painting",
+      "icon": "leaf"
+    },
+    {
+      "id": "smart-home",
+      "label": "Smart Home",
+      "description": "Smart Home",
+      "icon": "leaf"
+    },
+    {
+      "id": "furniture",
+      "label": "Furniture",
+      "description": "Furniture",
+      "icon": "leaf"
+    },
+    {
+      "id": "decor",
+      "label": "Decor",
+      "description": "Decor",
+      "icon": "leaf"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "description": "Tools",
+      "icon": "leaf"
+    },
+    {
+      "id": "plumbing",
+      "label": "Plumbing",
+      "description": "Plumbing",
+      "icon": "leaf"
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical",
+      "description": "Electrical",
+      "icon": "leaf"
+    }
+  ]
+}

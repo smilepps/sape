@@ -1,0 +1,18 @@
+{
+  "note": "SEO-план «белых» работ по каждому сайту. Панель и редактор отмечают status: done/in-progress/skipped. Задачи рассчитаны на рост ТИЦ/DR/ИКС без фильтров: только белые методы.",
+  "updated": "2026-11-29",
+  "tasks": [
+    { "id": "svc-pages", "site": "both", "title": "Сервисные страницы: О проекте, Автор, Контакты, Политика, FAQ", "status": "done", "why": "E-E-A-T: поисковик и биржи видят реального автора и контакты. Тексты — data/pages.json." },
+    { "id": "author-real", "site": "both", "title": "Профиль автора с регалиями и фото", "status": "done", "why": "Страница /author с Person-разметкой; фото добавить в sites/*/assets и указать author.photo в pages.json." },
+    { "id": "lowfreq", "site": "both", "title": "30–50 микро-НЧ статей из пула keywords", "status": "in-progress", "why": "Микро-НЧ даёт трафик без конкуренции. Брифы: панель → «Брифы микро-НЧ». Пул: data/keywords/<slug>.json, использованные — used-keywords.json." },
+    { "id": "refresh", "site": "both", "title": "Освежать старые статьи каждые 2–3 месяца", "status": "in-progress", "why": "Панель → SEO-аудит покажет кандидатов (staleAfterDays=120). Обновлённой статье ставится dateModified." },
+    { "id": "internal", "site": "both", "title": "Внутренние ссылки: 1 коммерческая на 3–5 инфостатей, ≤1–2 ссылок на страницу", "status": "in-progress", "why": "commercialLink у статьи + хлебные крошки + темы. Пул ссылок: data/commercial-links.json." },
+    { "id": "ads-txt", "site": "both", "title": "Заполнить ads.txt после одобрения рекламных площадок", "status": "skipped", "why": "Биржи (Рекламная система, AdSense) проверяют ads.txt; без строк монетизация не считается подключённой." },
+    { "id": "consent", "site": "both", "title": " Consent-баннер + privacyReviewed после чтения политики юристом", "status": "in-progress", "why": "Баннер готов; рекламу включит флаг advertising.privacyReviewed в site.json." },
+    { "id": "webmaster", "site": "both", "title": "Яндекс Вебмастер + Google Search Console: sitemap, robots, приоритетные страницы", "status": "skipped", "why": "Sitemap.xml, sitemap-images, RSS и robots уже отдаются; осталось подтвердить права и отправить карты." },
+    { "id": "iks", "site": "both", "title": "ИКС: зеркала в Дзен/VC/Telegram и живые упоминания", "status": "skipped", "why": "Для молодых доменов ИКС дают ссылки с проверенных площадок, а не закупки." },
+    { "id": "crowd", "site": "both", "title": "Crowd/DR: биржи с DR 10–15, не менее 30% анкорного разнообразия", "status": "skipped", "why": "Sape API-статус в панели; покупать только на сайтах с живым трафиком." },
+    { "id": "cloudflare", "site": "both", "title": "Cloudflare перед сервером (прокси-IP)", "status": "skipped", "why": "Скрыть IP сервера от бирж и crawler'ов; включать после проверки Caddy-сертификатов." },
+    { "id": "hygiene", "site": "both", "title": "robots/sitemap/noindex для служебных разделов", "status": "done", "why": "Поиск noindex,follow; превью-домен закрыт Disallow: /; sitemap только с canonically-страницами." }
+  ]
+}

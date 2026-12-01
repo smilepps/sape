@@ -1,0 +1,53 @@
+{
+  "slug": "beginner-woodworking-jig",
+  "category": "woodworking",
+  "categoryLabel": "Woodworking",
+  "type": "guide",
+  "title": "Beginner Woodworking Jig: Build a Crosscut Sled",
+  "seoTitle": "Beginner Woodworking Jig: Crosscut Sled Guide",
+  "seoDescription": "Build a safe crosscut sled for your table saw with simple materials and clear measurements.",
+  "excerpt": "A beginner-friendly jig project that improves accuracy and safety.",
+  "readingTime": "8 minutes",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "image": "/assets/hero.svg",
+  "imageAlt": "Woodworking crosscut sled jig",
+  "tags": ["woodworking", "jig", "table-saw", "safety"],
+  "sections": [
+    {
+      "heading": "Why a crosscut sled matters",
+      "paragraphs": [
+        "A crosscut sled keeps workpieces stable and your hands away from the blade.",
+        "It also improves repeatability for small parts."
+      ],
+      "list": [
+        "Use flat plywood",
+        "Keep runners snug, not tight",
+        "Check square before glue-up"
+      ]
+    },
+    {
+      "heading": "Materials and tools",
+      "paragraphs": [
+        "You need plywood, hardwood runners, screws and wood glue.",
+        "A square and clamps are essential for alignment."
+      ]
+    },
+    {
+      "heading": "Build and tune",
+      "paragraphs": [
+        "Attach runners, then trim the sled edge with the blade for perfect alignment.",
+        "Add a stop block for repeat cuts."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use MDF?",
+      "a": "Yes, but seal edges and avoid moisture. Plywood is more durable."
+    }
+  ],
+  "sources": [
+    "Workshop safety guidelines"
+  ]
+}

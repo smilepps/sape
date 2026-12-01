@@ -1,0 +1,195 @@
+{
+  "domain": "home-repair.com",
+  "canonicalUrl": "https://home-repair.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Michael Torres, contractor",
+    "role": "contractor",
+    "photo": ""
+  },
+  "slug": "home-repair",
+  "theme": "home",
+  "title": "Home Repair: renovation, materials, DIY guides",
+  "brand": "HOME REPAIR",
+  "tagline": "Step-by-step renovation guides: finishing, plumbing, electrical",
+  "description": "A home repair journal: material selection, finishing technologies, plumbing and electrical work with honest limitations.",
+  "seoTitle": "Home repair: guides, materials and technologies",
+  "seoDescription": "How to renovate an apartment without mistakes: finishing, plumbing, electrical, material selection and budget calculation.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Home Repair: renovation, materials, DIY guides",
+  "heroKicker": "Step-by-step renovation guides: finishing, plumbing, electrical",
+  "heroTitle": "Home Repair: renovation, materials, DIY guides",
+  "heroText": "A home repair journal: material selection, finishing technologies, plumbing and electrical work with honest limitations.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Step-by-step renovation guides: finishing, plumbing, electrical"
+    }
+  ],
+  "topics": [
+    "Plumbing",
+    "Electrical",
+    "Painting",
+    "Flooring"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v15",
+  "designTokens": {
+    "bg": "#f8fafc",
+    "paper": "#ffffff",
+    "ink": "#0f172a",
+    "muted": "#64748b",
+    "line": "#e2e8f0",
+    "accent": "#1e40af",
+    "accentSoft": "#dbeafe",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "10px",
+    "radiusLg": "20px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "plumbing",
+      "slug": "plumbing",
+      "label": "Plumbing",
+      "title": "Plumbing",
+      "icon": "arrow"
+    },
+    {
+      "id": "electrical",
+      "slug": "electrical",
+      "label": "Electrical",
+      "title": "Electrical",
+      "icon": "leaf"
+    },
+    {
+      "id": "painting",
+      "slug": "painting",
+      "label": "Painting",
+      "title": "Painting",
+      "icon": "sun"
+    },
+    {
+      "id": "flooring",
+      "slug": "flooring",
+      "label": "Flooring",
+      "title": "Flooring",
+      "icon": "shield"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "faq",
+    "note",
+    "changes",
+    "sape"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Plumbing"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Electrical"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Painting"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Flooring"
+      ]
+    }
+  ]
+}

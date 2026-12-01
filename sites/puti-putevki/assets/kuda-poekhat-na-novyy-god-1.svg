@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="t"><title id="t">Направления для новогодней поездки</title>
+<rect width="1000" height="680" fill="#fff7ed"/>
+<rect x="60" y="40" width="880" height="600" rx="16" fill="#ffffff"/>
+<rect x="90" y="80" width="820" height="70" rx="12" fill="#fff7ed"/>
+<rect x="120" y="105" width="340" height="20" rx="10" fill="#ea580c"/>
+<g>
+<rect x="120" y="190" width="240" height="160" rx="12" fill="#fff7ed"/>
+<rect x="140" y="215" width="60" height="60" rx="10" fill="#ea580c"/>
+<rect x="215" y="220" width="120" height="14" rx="7" fill="#9a3412"/>
+<rect x="215" y="245" width="90" height="14" rx="7" fill="#fed7aa"/>
+<rect x="140" y="295" width="200" height="12" rx="6" fill="#fdba74"/>
+<rect x="660" y="190" width="240" height="160" rx="12" fill="#fff7ed"/>
+<rect x="680" y="215" width="60" height="60" rx="10" fill="#ea580c"/>
+<rect x="755" y="220" width="120" height="14" rx="7" fill="#9a3412"/>
+<rect x="755" y="245" width="90" height="14" rx="7" fill="#fed7aa"/>
+<rect x="680" y="295" width="200" height="12" rx="6" fill="#fdba74"/>
+</g>
+<g>
+<rect x="120" y="375" width="240" height="160" rx="12" fill="#fff7ed"/>
+<rect x="140" y="400" width="60" height="60" rx="10" fill="#ea580c"/>
+<rect x="215" y="405" width="120" height="14" rx="7" fill="#9a3412"/>
+<rect x="215" y="430" width="90" height="14" rx="7" fill="#fed7aa"/>
+<rect x="140" y="480" width="200" height="12" rx="6" fill="#fdba74"/>
+<rect x="660" y="375" width="240" height="160" rx="12" fill="#fff7ed"/>
+<rect x="680" y="400" width="60" height="60" rx="10" fill="#ea580c"/>
+<rect x="755" y="405" width="120" height="14" rx="7" fill="#9a3412"/>
+<rect x="755" y="430" width="90" height="14" rx="7" fill="#fed7aa"/>
+<rect x="680" y="480" width="200" height="12" rx="6" fill="#fdba74"/>
+</g>
+<rect x="120" y="560" width="780" height="40" rx="12" fill="#ffedd5"/>
+<rect x="140" y="575" width="300" height="12" rx="6" fill="#ea580c"/>
+</svg>

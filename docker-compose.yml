@@ -1,0 +1,84 @@
+services:
+  topical-sites:
+    build: .
+    expose:
+      - "3000"
+    volumes:
+      - ./app.js:/app/app.js
+      - ./lib:/app/lib
+      - ./config.json:/app/config.json
+      - ./sites:/app/sites
+      - ./data:/app/data
+      - ./styles:/app/styles:ro
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get('http://127.0.0.1:3000/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      topical-sites:
+        condition: service_healthy
+    restart: unless-stopped
+  # PHP-FPM для клиента Sape (папка 44021b5e...) внутри сайтов.
+  php-fpm:
+    image: php:8.3-fpm-alpine
+    volumes:
+      - ./app.js:/app/app.js
+      - ./lib:/app/lib
+      - ./config.json:/app/config.json
+      - ./sites:/app/sites
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "php -v >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ollama:
+    image: ollama/ollama
+    gpus: all
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list | grep -q qwen2.5:7b"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+  ollama-model-init:
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_started
+    volumes:
+      - ollama-data:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull qwen2.5:7b"]
+    restart: "no"
+
+volumes:
+  ollama-data:
+  caddy-data:
+  caddy-config:

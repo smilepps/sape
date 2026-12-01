@@ -1,0 +1,195 @@
+{
+  "domain": "travel-guide.com",
+  "canonicalUrl": "https://travel-guide.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Emma Clarke, travel writer",
+    "role": "travel writer",
+    "photo": ""
+  },
+  "slug": "travel-guide",
+  "theme": "home",
+  "title": "Travel Guide: tours, hotels, flights, vacations",
+  "brand": "TRAVEL GUIDE",
+  "tagline": "Where to rest: choosing tours, hotels and flights without overpaying",
+  "description": "A travel journal: tour selection, hotels, flights, excursions and vacation tips in Russia and abroad.",
+  "seoTitle": "Travel guide: tours, hotels and flights",
+  "seoDescription": "Tour, hotel and flight selection, vacation tips and destination choice without overpaying.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Travel Guide: tours, hotels, flights, vacations",
+  "heroKicker": "Where to rest: choosing tours, hotels and flights without overpaying",
+  "heroTitle": "Travel Guide: tours, hotels, flights, vacations",
+  "heroText": "A travel journal: tour selection, hotels, flights, excursions and vacation tips in Russia and abroad.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Where to rest: choosing tours, hotels and flights without overpaying"
+    }
+  ],
+  "topics": [
+    "Tours",
+    "Hotels",
+    "Flights",
+    "Vacation Packages"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v19",
+  "designTokens": {
+    "bg": "#f0fdf4",
+    "paper": "#ffffff",
+    "ink": "#14532d",
+    "muted": "#4d7c4f",
+    "line": "#bbf7d0",
+    "accent": "#15803d",
+    "accentSoft": "#dcfce7",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "12px",
+    "radiusLg": "24px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "tours",
+      "slug": "tours",
+      "label": "Tours",
+      "title": "Tours",
+      "icon": "signal"
+    },
+    {
+      "id": "hotels",
+      "slug": "hotels",
+      "label": "Hotels",
+      "title": "Hotels",
+      "icon": "arrow"
+    },
+    {
+      "id": "flights",
+      "slug": "flights",
+      "label": "Flights",
+      "title": "Flights",
+      "icon": "leaf"
+    },
+    {
+      "id": "vacation-packages",
+      "slug": "vacation-packages",
+      "label": "Vacation Packages",
+      "title": "Vacation Packages",
+      "icon": "sun"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "stats",
+    "how",
+    "faq",
+    "note"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Tours"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Hotels"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Flights"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Vacation Packages"
+      ]
+    }
+  ]
+}

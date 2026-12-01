@@ -1,0 +1,194 @@
+{
+  "domain": "real-estate-rent.com",
+  "canonicalUrl": "https://real-estate-rent.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "David Thompson, realtor",
+    "role": "realtor",
+    "photo": ""
+  },
+  "slug": "real-estate-rent",
+  "theme": "home",
+  "title": "Real Estate Rent: apartments, houses, leasing, mortgage",
+  "brand": "REAL ESTATE RENT",
+  "tagline": "Real estate market: how to rent, buy or get a mortgage",
+  "description": "A real estate journal: apartment rental and leasing, buying an apartment, mortgage, deal formalization and rental income taxes.",
+  "seoTitle": "Real estate: rent, buying and mortgage",
+  "seoDescription": "Apartment rental and buying, mortgage, deal formalization, rental income taxes and realtor tips.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Real Estate Rent: apartments, houses, leasing, mortgage",
+  "heroKicker": "Real estate market: how to rent, buy or get a mortgage",
+  "heroTitle": "Real Estate Rent: apartments, houses, leasing, mortgage",
+  "heroText": "A real estate journal: apartment rental and leasing, buying an apartment, mortgage, deal formalization and rental income taxes.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Real estate market: how to rent, buy or get a mortgage"
+    }
+  ],
+  "topics": [
+    "Apartments",
+    "Houses",
+    "Leasing",
+    "Mortgage"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v18",
+  "designTokens": {
+    "bg": "#fbfbfb",
+    "paper": "#ffffff",
+    "ink": "#111827",
+    "muted": "#6b7280",
+    "line": "#e5e7eb",
+    "accent": "#dc2626",
+    "accentSoft": "#fee2e2",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "12px",
+    "radiusLg": "24px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "apartments",
+      "slug": "apartments",
+      "label": "Apartments",
+      "title": "Apartments",
+      "icon": "shield"
+    },
+    {
+      "id": "houses",
+      "slug": "houses",
+      "label": "Houses",
+      "title": "Houses",
+      "icon": "signal"
+    },
+    {
+      "id": "leasing",
+      "slug": "leasing",
+      "label": "Leasing",
+      "title": "Leasing",
+      "icon": "arrow"
+    },
+    {
+      "id": "mortgage",
+      "slug": "mortgage",
+      "label": "Mortgage",
+      "title": "Mortgage",
+      "icon": "leaf"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "sape",
+    "stats",
+    "how"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Apartments"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Houses"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Leasing"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Mortgage"
+      ]
+    }
+  ]
+}

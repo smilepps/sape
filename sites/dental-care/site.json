@@ -1,0 +1,193 @@
+{
+  "domain": "dental-care.com",
+  "canonicalUrl": "https://dental-care.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Dr. Lisa Wong, dentist",
+    "role": "dentist",
+    "photo": ""
+  },
+  "slug": "dental-care",
+  "theme": "home",
+  "title": "Dental Care: teeth whitening, implants, oral hygiene",
+  "brand": "DENTAL CARE",
+  "tagline": "Healthy teeth: treatment, implants, whitening and care",
+  "description": "A dental journal: tooth treatment, implantation, whitening, oral hygiene and pediatric dentistry.",
+  "seoTitle": "Dental care: tooth treatment and implantation",
+  "seoDescription": "How to treat teeth, get an implant, whitening and oral hygiene. Dentist tips and service prices.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Dental Care: teeth whitening, implants, oral hygiene",
+  "heroKicker": "Healthy teeth: treatment, implants, whitening and care",
+  "heroTitle": "Dental Care: teeth whitening, implants, oral hygiene",
+  "heroText": "A dental journal: tooth treatment, implantation, whitening, oral hygiene and pediatric dentistry.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Healthy teeth: treatment, implants, whitening and care"
+    }
+  ],
+  "topics": [
+    "Whitening",
+    "Implants",
+    "Cleaning",
+    "Orthodontics"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v17",
+  "designTokens": {
+    "bg": "#fdf7f1",
+    "paper": "#ffffff",
+    "ink": "#45342e",
+    "muted": "#8a6d5b",
+    "line": "#eaddd3",
+    "accent": "#c2410c",
+    "accentSoft": "#f3d9c2",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "14px",
+    "radiusLg": "28px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "whitening",
+      "slug": "whitening",
+      "label": "Whitening",
+      "title": "Whitening",
+      "icon": "sun"
+    },
+    {
+      "id": "implants",
+      "slug": "implants",
+      "label": "Implants",
+      "title": "Implants",
+      "icon": "shield"
+    },
+    {
+      "id": "cleaning",
+      "slug": "cleaning",
+      "label": "Cleaning",
+      "title": "Cleaning",
+      "icon": "signal"
+    },
+    {
+      "id": "orthodontics",
+      "slug": "orthodontics",
+      "label": "Orthodontics",
+      "title": "Orthodontics",
+      "icon": "arrow"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "changes",
+    "sape"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Whitening"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Implants"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Cleaning"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Orthodontics"
+      ]
+    }
+  ]
+}

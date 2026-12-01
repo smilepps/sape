@@ -1,0 +1,285 @@
+{
+	http_port 80
+	https_port 443
+	auto_https disable_redirects
+}
+
+web-smile.ru {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/technology{uri}
+				env DOCUMENT_ROOT /app/sites/technology
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host web-smile.ru
+		}
+	}
+}
+
+xn----htbkafun0adjt5i.xn--p1ai {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/home{uri}
+				env DOCUMENT_ROOT /app/sites/home
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host xn----htbkafun0adjt5i.xn--p1ai
+		}
+	}
+}
+
+web-smile.ru:80 {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/technology{uri}
+				env DOCUMENT_ROOT /app/sites/technology
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host web-smile.ru
+		}
+	}
+}
+
+xn----htbkafun0adjt5i.xn--p1ai:80 {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/home{uri}
+				env DOCUMENT_ROOT /app/sites/home
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host xn----htbkafun0adjt5i.xn--p1ai
+		}
+	}
+}
+web-hosting.ru {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/web-hosting{uri}
+				env DOCUMENT_ROOT /app/sites/web-hosting
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host web-hosting.ru
+		}
+	}
+}
+
+web-hosting.ru:80 {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	handle /{$SAPE_USER_CODE}/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/web-hosting{uri}
+				env DOCUMENT_ROOT /app/sites/web-hosting
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host web-hosting.ru
+		}
+	}
+}
+
+puti-putevki.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host puti-putevki.ru
+		}
+	}
+}
+
+puti-putevki.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host puti-putevki.ru
+		}
+	}
+}
+
+avto-blog.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host avto-blog.ru
+		}
+	}
+}
+
+avto-blog.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host avto-blog.ru
+		}
+	}
+}
+
+nedvizhimost-gid.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host nedvizhimost-gid.ru
+		}
+	}
+}
+
+nedvizhimost-gid.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host nedvizhimost-gid.ru
+		}
+	}
+}
+
+stomatologiya.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host stomatologiya.ru
+		}
+	}
+}
+
+stomatologiya.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host stomatologiya.ru
+		}
+	}
+}
+
+kripto-invest.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host kripto-invest.ru
+		}
+	}
+}
+
+kripto-invest.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host kripto-invest.ru
+		}
+	}
+}
+finans-kredit.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host finans-kredit.ru
+		}
+	}
+}
+
+finans-kredit.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host finans-kredit.ru
+		}
+	}
+}
+
+yur-pravo.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host yur-pravo.ru
+		}
+	}
+}
+
+yur-pravo.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host yur-pravo.ru
+		}
+	}
+}
+
+remont-kvartir.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host remont-kvartir.ru
+		}
+	}
+}
+
+remont-kvartir.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host remont-kvartir.ru
+		}
+	}
+}
+
+stroy-materialy.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host stroy-materialy.ru
+		}
+	}
+}
+
+stroy-materialy.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy topical-sites:3000 {
+			header_up Host stroy-materialy.ru
+		}
+	}
+}

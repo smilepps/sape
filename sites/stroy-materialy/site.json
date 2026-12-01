@@ -1,0 +1,208 @@
+{
+  "domain": "stroy-materialy.ru",
+  "canonicalUrl": "https://stroy-materialy.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Николай Воробьёв, технолог строительства",
+    "role": "технолог строительства",
+    "photo": ""
+  },
+  "slug": "stroy-materialy",
+  "theme": "home",
+  "title": "Строительные материалы: цены, характеристики, применение",
+  "brand": "СТРОЙ МАТЕРИАЛЫ",
+  "tagline": "Выбор цемента, кирпича, утеплителя и кровли для строительства",
+  "description": "Журнал о строительных материалах: цемент, кирпич, утеплитель, кровля — цены, характеристики и область применения.",
+  "seoTitle": "Строительные материалы: цены и характеристики",
+  "seoDescription": "Сравнение строительных материалов: цемент, кирпич, утеплитель и кровля — цены, свойства и применение.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Строительные материалы: цены, характеристики, применение",
+  "heroKicker": "Выбор цемента, кирпича, утеплителя и кровли для строительства",
+  "heroTitle": "Строительные материалы: цены, характеристики, применение",
+  "heroText": "Журнал о строительных материалах: цемент, кирпич, утеплитель, кровля — цены, характеристики и область применения.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Выбор цемента, кирпича, утеплителя и кровли для строительства"
+    }
+  ],
+  "topics": [
+    "Цемент",
+    "Кирпич",
+    "Утеплитель",
+    "Кровля"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v12",
+  "designTokens": {
+    "bg": "#fffbeb",
+    "paper": "#ffffff",
+    "ink": "#78350f",
+    "muted": "#92400e",
+    "line": "#fcd34d",
+    "accent": "#b45309",
+    "accentSoft": "#fef3c7",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "10px",
+    "radiusLg": "20px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Цемент"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Кирпич"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Утеплитель"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Кровля"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "sape",
+    "stats",
+    "how",
+    "faq",
+    "note"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Цемент"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Кирпич"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Утеплитель"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Кровля"
+      ]
+    }
+  ]
+}

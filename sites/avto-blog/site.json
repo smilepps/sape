@@ -1,0 +1,206 @@
+{
+  "domain": "avto-blog.ru",
+  "canonicalUrl": "https://avto-blog.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Дмитрий Кузнецов, автоэксперт",
+    "role": "автоэксперт",
+    "photo": ""
+  },
+  "slug": "avto-blog",
+  "theme": "home",
+  "title": "Автоблог: выбор машины, обслуживание, страхование",
+  "brand": "АВТО БЛОГ",
+  "tagline": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
+  "description": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
+  "seoTitle": "Автоблог: выбор авто, обслуживание и страхование",
+  "seoDescription": "Обзоры машин, расходы на обслуживание, выбор автостраховки и советы покупателям б/у и новых авто.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Автоблог: выбор машины, обслуживание, страхование",
+  "heroKicker": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
+  "heroTitle": "Автоблог: выбор машины, обслуживание, страхование",
+  "heroText": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Честные обзоры авто, расходы на обслуживание и выбор страховки"
+    }
+  ],
+  "topics": [
+    "Выбор авто",
+    "Обслуживание",
+    "Страхование",
+    "Запчасти"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v6",
+  "designTokens": {
+    "bg": "#fbfbfb",
+    "paper": "#ffffff",
+    "ink": "#111827",
+    "muted": "#6b7280",
+    "line": "#e5e7eb",
+    "accent": "#dc2626",
+    "accentSoft": "#fee2e2",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "12px",
+    "radiusLg": "24px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Выбор авто"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Обслуживание"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Страхование"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Запчасти"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "sape",
+    "stats",
+    "how"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Выбор авто"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Обслуживание"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Страхование"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Запчасти"
+      ]
+    }
+  ]
+}

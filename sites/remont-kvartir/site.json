@@ -1,0 +1,205 @@
+{
+  "domain": "remont-kvartir.ru",
+  "canonicalUrl": "https://remont-kvartir.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Алексей Петров, прораб",
+    "role": "прораб",
+    "photo": ""
+  },
+  "slug": "remont-kvartir",
+  "theme": "home",
+  "title": "Ремонт квартиры без ошибок: материалы и технологии",
+  "brand": "РЕМОНТ КВАРТИР",
+  "tagline": "Пошаговые инструкции по ремонту: отделка, сантехника, электрика",
+  "description": "Журнал о ремонте квартир: выбор материалов, технологии отделки, сантехника и электрика своими руками с честными ограничениями.",
+  "seoTitle": "Ремонт квартиры: инструкции, материалы и технологии",
+  "seoDescription": "Как отремонтировать квартиру без ошибок: отделка, сантехника, электрика, подбор материалов и расчёт бюджета.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Ремонт квартиры без ошибок: материалы и технологии",
+  "heroKicker": "Пошаговые инструкции по ремонту: отделка, сантехника, электрика",
+  "heroTitle": "Ремонт квартиры без ошибок: материалы и технологии",
+  "heroText": "Журнал о ремонте квартир: выбор материалов, технологии отделки, сантехника и электрика своими руками с честными ограничениями.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Пошаговые инструкции по ремонту: отделка, сантехника, электрика"
+    }
+  ],
+  "topics": [
+    "Отделка",
+    "Сантехника",
+    "Электрика",
+    "Материалы"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v5",
+  "designTokens": {
+    "bg": "#fdf7f1",
+    "paper": "#ffffff",
+    "ink": "#45342e",
+    "muted": "#8a6d5b",
+    "line": "#eaddd3",
+    "accent": "#c2410c",
+    "accentSoft": "#f3d9c2",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "14px",
+    "radiusLg": "28px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Отделка"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Сантехника"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Электрика"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Материалы"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "changes",
+    "sape"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Отделка"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Сантехника"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Электрика"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Материалы"
+      ]
+    }
+  ]
+}
