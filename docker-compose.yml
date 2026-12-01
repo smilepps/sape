@@ -1,12 +1,10 @@
 services:
   topical-sites:
     build: .
+    command: ["node", "--watch", "--watch-path=/app/sites", "--watch-path=/app/lib", "--watch-path=/app/styles", "app.js"]
     expose:
       - "3000"
     volumes:
-      - ./app.js:/app/app.js
-      - ./lib:/app/lib
-      - ./config.json:/app/config.json
       - ./sites:/app/sites
       - ./data:/app/data
       - ./styles:/app/styles:ro
@@ -42,9 +40,6 @@ services:
   php-fpm:
     image: php:8.3-fpm-alpine
     volumes:
-      - ./app.js:/app/app.js
-      - ./lib:/app/lib
-      - ./config.json:/app/config.json
       - ./sites:/app/sites
     restart: unless-stopped
     healthcheck:
