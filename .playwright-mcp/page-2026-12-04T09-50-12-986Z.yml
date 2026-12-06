@@ -1,0 +1,223 @@
+- generic [ref=f7e3]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - link "BIO — Главная" [ref=f7e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f7e7]: BIO
+      - navigation "Основная навигация" [ref=f7e9]:
+        - link "Молекулярная биология" [ref=f7e10] [cursor=pointer]:
+          - /url: /category/molecular-biology
+        - link "Биотехнологии" [ref=f7e11] [cursor=pointer]:
+          - /url: /category/biotechnology
+        - link "Долголетие" [ref=f7e12] [cursor=pointer]:
+          - /url: /category/longevity
+        - link "Омоложение" [ref=f7e13] [cursor=pointer]:
+          - /url: /category/rejuvenation
+        - link "Регенерация" [ref=f7e14] [cursor=pointer]:
+          - /url: /category/regeneration
+        - link "Биоэтика" [ref=f7e15] [cursor=pointer]:
+          - /url: /category/bioethics
+      - generic [ref=f7e16]:
+        - button "Тема" [ref=f7e17] [cursor=pointer]
+        - group [ref=f7e21]:
+          - generic "Язык / Language" [ref=f7e22] [cursor=pointer]: RU
+  - main [ref=f7e23]:
+    - alert [ref=f7e24]: "BIO: bio.localhost — биология, биотехнологии и наука о долголетии"
+    - generic [ref=f7e25]:
+      - generic [ref=f7e27]:
+        - generic [ref=f7e28]:
+          - generic [ref=f7e29]:
+            - heading "Наука о жизни для более долгой и здоровой жизни." [level=1] [ref=f7e30]
+            - paragraph [ref=f7e31]: Доказательные руководства по биологии, биотехнологиям, продлению жизни, омоложению и регенерации. Честные границы, без сенсаций.
+            - generic [ref=f7e32]:
+              - link "Читать главный материал" [ref=f7e33] [cursor=pointer]:
+                - /url: /article/bioetika-voprosy
+              - link "Все статьи" [ref=f7e37] [cursor=pointer]:
+                - /url: /catalog
+          - 'figure "FIG. 01 Эукариотическая клетка: единица замещения" [ref=f7e38]':
+            - 'img "Эукариотическая клетка: единица замещения A labelled cross-section of a eukaryotic cell: membrane, cytoplasm, nucleus and mitochondria." [ref=f7e40]':
+              - generic [ref=f7e43]:
+                - generic [ref=f7e44]: FIG. 01
+                - generic [ref=f7e45]: CELL ANATOMY
+              - generic [ref=f7e83]:
+                - generic [ref=f7e84]: NUCLEUS
+                - generic [ref=f7e85]: CELL MEMBRANE
+                - generic [ref=f7e86]: MITOCHONDRION
+                - generic [ref=f7e87]: CYTOPLASM
+              - generic [ref=f7e89]:
+                - generic [ref=f7e90]: 10 µm
+                - generic [ref=f7e91]: BIO / PLATE 01
+            - generic [ref=f7e92]:
+              - generic [ref=f7e93]: FIG. 01
+              - generic [ref=f7e94]: "Эукариотическая клетка: единица замещения"
+        - generic [ref=f7e95]:
+          - generic [ref=f7e96]:
+            - heading "В этом выпуске" [level=2] [ref=f7e97]
+            - generic [ref=f7e98]: BIO / 04 · 2026
+          - list [ref=f7e99]:
+            - listitem [ref=f7e100]:
+              - 'link "01 Биоэтика Биоэтика: вопросы генной инженерии и медицины" [ref=f7e101] [cursor=pointer]':
+                - /url: /article/bioetika-voprosy
+                - generic [ref=f7e102]: "01"
+                - generic [ref=f7e103]:
+                  - generic [ref=f7e104]: Биоэтика
+                  - generic [ref=f7e105]: "Биоэтика: вопросы генной инженерии и медицины"
+            - listitem [ref=f7e108]:
+              - 'link "02 Биотехнологии Биотехнологии: применение в медицине и промышленности" [ref=f7e109] [cursor=pointer]':
+                - /url: /article/biotekhnologii-primenenie
+                - generic [ref=f7e110]: "02"
+                - generic [ref=f7e111]:
+                  - generic [ref=f7e112]: Биотехнологии
+                  - generic [ref=f7e113]: "Биотехнологии: применение в медицине и промышленности"
+            - listitem [ref=f7e116]:
+              - 'link "03 Долголетие Долголетие: наука о продлении жизни" [ref=f7e117] [cursor=pointer]':
+                - /url: /article/dolgoletie-nauka
+                - generic [ref=f7e118]: "03"
+                - generic [ref=f7e119]:
+                  - generic [ref=f7e120]: Долголетие
+                  - generic [ref=f7e121]: "Долголетие: наука о продлении жизни"
+      - generic [ref=f7e125]:
+        - generic [ref=f7e126]:
+          - heading "Темы" [level=2] [ref=f7e127]
+          - generic [ref=f7e128]: 6 областей
+        - generic [ref=f7e129]:
+          - link "Молекулярная биология — 0 статей" [ref=f7e130] [cursor=pointer]:
+            - /url: /category/molecular-biology
+            - generic [ref=f7e131]: Молекулярная биология
+            - generic [ref=f7e132]: —
+            - generic [ref=f7e133]: 0 статей
+          - link "Биотехнологии — 0 статей" [ref=f7e136] [cursor=pointer]:
+            - /url: /category/biotechnology
+            - generic [ref=f7e137]: Биотехнологии
+            - generic [ref=f7e138]: —
+            - generic [ref=f7e139]: 0 статей
+          - link "Долголетие — 0 статей" [ref=f7e142] [cursor=pointer]:
+            - /url: /category/longevity
+            - generic [ref=f7e143]: Долголетие
+            - generic [ref=f7e144]: —
+            - generic [ref=f7e145]: 0 статей
+          - link "Омоложение — 0 статей" [ref=f7e148] [cursor=pointer]:
+            - /url: /category/rejuvenation
+            - generic [ref=f7e149]: Омоложение
+            - generic [ref=f7e150]: —
+            - generic [ref=f7e151]: 0 статей
+          - link "Регенерация — 0 статей" [ref=f7e154] [cursor=pointer]:
+            - /url: /category/regeneration
+            - generic [ref=f7e155]: Регенерация
+            - generic [ref=f7e156]: —
+            - generic [ref=f7e157]: 0 статей
+          - link "Биоэтика — 0 статей" [ref=f7e160] [cursor=pointer]:
+            - /url: /category/bioethics
+            - generic [ref=f7e161]: Биоэтика
+            - generic [ref=f7e162]: —
+            - generic [ref=f7e163]: 0 статей
+      - blockquote [ref=f7e168]:
+        - paragraph [ref=f7e169]: Мы основываем каждую статью на рецензируемой науке, показываем границы и избегаем сенсационных упрощений.
+        - generic [ref=f7e170]: Редакционный принцип
+      - generic [ref=f7e174]:
+        - generic [ref=f7e175]:
+          - heading "Свежие статьи" [level=2] [ref=f7e176]
+          - link "Все статьи" [ref=f7e177] [cursor=pointer]:
+            - /url: /catalog
+            - text: Все статьи →
+        - generic [ref=f7e178]:
+          - article [ref=f7e179]:
+            - generic [ref=f7e180]: Молекулярная биология
+            - heading [level=3] [ref=f7e182]:
+              - 'link "Молекулярная биология: основы клеточной жизни" [ref=f7e183] [cursor=pointer]':
+                - /url: /article/molekulyarnaya-biologiya-osnovy
+            - paragraph [ref=f7e184]: ДНК, РНК, белки и центральная догма молекулярной биологии — полное руководство.
+            - link "Читать статью" [ref=f7e185] [cursor=pointer]:
+              - /url: /article/molekulyarnaya-biologiya-osnovy
+              - text: Читать статью
+              - generic [aria-hidden] [ref=f7e186]: →
+          - article [ref=f7e187]:
+            - generic [ref=f7e188]: Омоложение
+            - heading [level=3] [ref=f7e190]:
+              - 'link "Омоложение клеток: технология iPSC" [ref=f7e191] [cursor=pointer]':
+                - /url: /article/omolozhenie-iPSC
+            - paragraph [ref=f7e192]: "Технология iPSC: факторы Яманаки и омоложение клеток."
+            - link "Читать статью" [ref=f7e193] [cursor=pointer]:
+              - /url: /article/omolozhenie-iPSC
+              - text: Читать статью
+              - generic [aria-hidden] [ref=f7e194]: →
+          - article [ref=f7e195]:
+            - generic [ref=f7e196]: Регенерация
+            - heading [level=3] [ref=f7e198]:
+              - 'link "Регенерация тканей: как организм восстанавливается" [ref=f7e199] [cursor=pointer]':
+                - /url: /article/regeneraciya-tkaney
+            - paragraph [ref=f7e200]: "Регенерация: стволовые клетки, факторы роста и скаффолды."
+            - link "Читать статью" [ref=f7e201] [cursor=pointer]:
+              - /url: /article/regeneraciya-tkaney
+              - text: Читать статью
+              - generic [aria-hidden] [ref=f7e202]: →
+          - article [ref=f7e203]:
+            - generic [ref=f7e204]: Долголетие
+            - heading [level=3] [ref=f7e206]:
+              - 'link "Как наука заменяет старые клетки на молодые: от iPSC до клеточных трансформеров" [ref=f7e207] [cursor=pointer]':
+                - /url: /article/review-bio-cell-replacement
+            - paragraph [ref=f7e208]: "Обзор современных методов клеточной замены: репрограммирование через iPSC, гибридные клетки-трансформеры, вывод старых клеток из мозга и перспективы омоложения всего организма."
+            - link "Читать статью" [ref=f7e209] [cursor=pointer]:
+              - /url: /article/review-bio-cell-replacement
+              - text: Читать статью
+              - generic [aria-hidden] [ref=f7e210]: →
+      - generic [ref=f7e212]:
+        - generic [ref=f7e213]:
+          - heading "Частые вопросы" [level=2] [ref=f7e214]
+          - paragraph [ref=f7e215]: Короткие ответы на вопросы, которые чаще всего задают об этой области.
+        - generic [ref=f7e216]:
+          - group [ref=f7e217]:
+            - generic "Что такое биоэтика?" [ref=f7e218] [cursor=pointer]
+          - group [ref=f7e221]:
+            - generic "Почему важна информированная форма согласия?" [ref=f7e222] [cursor=pointer]
+          - group [ref=f7e225]:
+            - generic "Какие этические вопросы вызывает редактирование генома?" [ref=f7e226] [cursor=pointer]
+      - generic [ref=f7e231]:
+        - generic [ref=f7e232]:
+          - heading "Точность превыше всего" [level=2] [ref=f7e233]
+          - paragraph [ref=f7e234]: Продление жизни и омоложение — быстро развивающиеся области. Перед принятием решений о здоровье проконсультируйтесь со специалистом.
+        - generic [ref=f7e235]:
+          - generic [ref=f7e236]: Проверено
+          - generic [ref=f7e237]: биотехнолог
+  - contentinfo [ref=f7e238]:
+    - generic [ref=f7e239]:
+      - generic [ref=f7e240]:
+        - link "BIO — Главная" [ref=f7e241] [cursor=pointer]:
+          - /url: /
+          - text: BIO.
+        - paragraph [ref=f7e242]: Биология, биотехнологии, продление жизни и регенерация — bio.localhost
+        - paragraph [ref=f7e243]: Современный журнал о биологии, биотехнологиях, продлении жизни, омоложении и регенерации — доказательно, честно и на нескольких языках — bio.localhost.
+      - generic [ref=f7e244]:
+        - generic [ref=f7e245]:
+          - generic [ref=f7e246]: Темы
+          - link "Молекулярная биология" [ref=f7e247] [cursor=pointer]:
+            - /url: /category/molecular-biology
+          - link "Биотехнологии" [ref=f7e248] [cursor=pointer]:
+            - /url: /category/biotechnology
+          - link "Долголетие" [ref=f7e249] [cursor=pointer]:
+            - /url: /category/longevity
+          - link "Омоложение" [ref=f7e250] [cursor=pointer]:
+            - /url: /category/rejuvenation
+          - link "Регенерация" [ref=f7e251] [cursor=pointer]:
+            - /url: /category/regeneration
+          - link "Биоэтика" [ref=f7e252] [cursor=pointer]:
+            - /url: /category/bioethics
+        - generic [ref=f7e253]:
+          - generic [ref=f7e254]: О проекте
+          - link "О проекте" [ref=f7e255] [cursor=pointer]:
+            - /url: /about
+          - link "Автор" [ref=f7e256] [cursor=pointer]:
+            - /url: /author
+          - link "Вопросы" [ref=f7e257] [cursor=pointer]:
+            - /url: /faq
+          - link "Контакты" [ref=f7e258] [cursor=pointer]:
+            - /url: /contacts
+          - link "Конфиденциальность" [ref=f7e259] [cursor=pointer]:
+            - /url: /privacy
+          - link "Каталог" [ref=f7e260] [cursor=pointer]:
+            - /url: /catalog
+    - generic [ref=f7e261]:
+      - generic [ref=f7e262]: BIO © 2026
+      - generic [ref=f7e263]: Biology · Biotechnology · Longevity
+      - link "↑" [ref=f7e264] [cursor=pointer]:
+        - /url: "#main"

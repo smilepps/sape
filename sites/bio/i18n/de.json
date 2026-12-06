@@ -1,0 +1,153 @@
+{
+  "lang": "de",
+  "site": {
+    "title": "BIO: Biologie, Biotechnologie und Langlebigkeit",
+    "tagline": "Biologie, Biotechnologie, Lebensverlängerung und Regeneration",
+    "description": "Ein modernes Journal über Biologie, Biotechnologie, Lebensverlängerung, Verjüngung und Regeneration — evidenzbasiert, ehrlich und mehrsprachig.",
+    "seoTitle": "BIO: Biologie, Biotech und Langlebigkeitswissenschaft",
+    "seoDescription": "Biologie und Biotech: Lebensverlängerung, Verjüngung, Regeneration und Langlebigkeitswissenschaft einfach erklärt.",
+    "heroKicker": "BIOLOGIE · BIOTECH · LANGLEBIGKEIT",
+    "heroTitle": "Lebenswissenschaft für ein längeres, gesünderes Leben.",
+    "heroText": "Evidenzbasierte Anleitungen zu Biologie, Biotechnologie, Lebensverlängerung, Verjüngung und Regeneration. Ehrliche Grenzen, kein Sensationsjournalismus.",
+    "heroButton": "Jetzt entdecken",
+    "heroImageAlt": "BIO Journal für Biotechnologie und Langlebigkeit",
+    "featureTitle": "Redaktionelles Prinzip",
+    "featureText": "Wir stützen jeden Artikel auf geprüfte Wissenschaft, zeigen Grenzen auf und vermeiden sensationelle Abkürzungen.",
+    "noteTitle": "Genauigkeit an erster Stelle",
+    "noteText": "Langlebigkeit und Verjüngung sind schnelllebige Felder. Konsultieren Sie einen Spezialisten vor gesundheitlichen Entscheidungen.",
+    "author": {
+      "role": "Biotechnologe"
+    }
+  },
+  "categories": [
+    { "label": "Molekularbiologie" },
+    { "label": "Biotechnologie" },
+    { "label": "Langlebigkeit" },
+    { "label": "Verjüngung" },
+    { "label": "Regeneration" },
+    { "label": "Bioethik" }
+  ],
+  "groups": [
+    { "label": "Molekularbiologie", "description": "Molekularbiologie" },
+    { "label": "Biotechnologie", "description": "Biotechnologie" },
+    { "label": "Langlebigkeit", "description": "Langlebigkeit" },
+    { "label": "Verjüngung", "description": "Verjüngung" },
+    { "label": "Regeneration", "description": "Regeneration" },
+    { "label": "Bioethik", "description": "Bioethik" }
+  ],
+  "articles": {
+    "review-bio-cell-replacement": {
+      "title": "Wie die Wissenschaft alte Zellen durch junge ersetzt: von iPSC bis zu Zell-Transformern",
+      "seoTitle": "Alte Zellen durch junge ersetzen: iPSC, Zelltherapie und Regeneration",
+      "seoDescription": "Wie die iPSC-Technologie junge Zellen aus alten erschafft, warum man eine T-Zelle nicht einfach in ein Neuron verwandeln kann und ob alle Körperzellen auf einmal verjüngt werden können.",
+      "excerpt": "Überblick über moderne Zellersatzmethoden: Reprogrammierung mittels iPSC, hybride Zell-Transformer, Entfernung alter Zellen aus dem Gehirn und Aussichten zur Verjüngung des gesamten Organismus.",
+      "readingTime": "12 Minuten",
+      "imageAlt": "Zelltherapie und Regeneration: alte Zellen durch junge ersetzen",
+      "categoryLabel": "Langlebigkeit",
+      "topicLabel": "Langlebigkeit",
+      "faq": [
+        {
+          "question": "Was sind iPSC und wie funktionieren sie?",
+          "answer": "Eine induzierte pluripotente Stammzelle ist eine gewöhnliche adulte Körperzelle (Haut oder Blut), die im Labor mit Hilfe von vier Yamanaka-Faktoren in einen embryonalen Zustand zurückversetzt wird. In diesem Zustand verlängert die Zelle ihre Telomere und kann sich in jeden Zelltyp des Körpers verwandeln."
+        },
+        {
+          "question": "Können alle Körperzellen mit einer universellen Zelle auf einmal verjüngt werden?",
+          "answer": "Nein. Der Körper besteht aus 200 Zelltypen, jeder mit eigenen Alterungsmarkern, dichten Geweben und Funktionen. Es ist realistischer, 5–10 organspezifische Versionen der Zelltherapie zu schaffen als eine einzelne universelle Zelle."
+        },
+        {
+          "question": "Ist es sicher, eine Immunzelle in ein Neuron zu verwandeln?",
+          "answer": "Es gibt Risiken: Die Zelle kann mitten in der Transdifferenzierung stecken bleiben, ein Hybrid werden oder einen Tumor verursachen. Deshalb trennt die reale Bioengineering die Rollen — einige Zellen entfernen alte, andere werden zum Baumaterial."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "iPSC: Wie man aus einer alten Zelle eine junge erschafft",
+          "paragraphs": [
+            "Wenn die körpereigene Stammzellreserve im Gehirn erschöpft ist, wird heute die iPSC-Technologie verwendet — induzierte pluripotente Stammzellen. Sie werden aus einer gewöhnlichen adulten Körperzell des Menschen selbst gezüchtet, etwa Haut oder Blut.",
+            "Der Hauptvorteil des Verfahrens: das 'Rebooting' setzt das Alter der Zelle komplett zurück, inklusive der Telomerlänge. Der Nobelpreis wurde 2012 für die Entdeckung dieser Methode verliehen, und heute liegt iPSC im Kern der Zelltherapie der Zukunft."
+          ],
+          "list": []
+        },
+        {
+          "heading": "Vier Stufen der Verwandlung einer alten Zelle in eine junge",
+          "paragraphs": [
+            "Der Prozess besteht aus vier Schritten:"
+          ],
+          "list": [
+            "Materialentnahme. Dem Patienten wird eine winzige Hautprobe oder venöses Blut entnommen. Diese Zellen sind ebenfalls alt, mit kurzen Telomeren und angesammelten Alterungsmerkmalen.",
+            "'Zurückrollen' in den embryonalen Zustand. Im Labor werden den Zellen vier spezielle Proteine zugesetzt — die Yamanaka-Faktoren. Sie löschen die 'Erinnerung' der Zelle, dass sie eine Hautzelle war, und versetzen sie in den Zustand einer induzierten pluripotenten Stammzelle (iPSC).",
+            "Telomerverlängerung. Im embryonalen Zustand schaltet sich die eigene Telomerase der Zelle auf volle Leistung. Sie baut die Telomere neu auf maximale, 'säuglingsgleiche' Länge auf und reinigt die Zelle von alten Schäden.",
+            "Verwandlung in eine Gehirnzelle. In das Reagenzglas wird ein Wachstumsfaktor-Cocktail gegeben, und die 'zurückgesetzte' Stammzelle verwandelt sich in ein junges Neuron oder eine Gliazelle — mit 100% eigener Patienten-DNA, daher stößt das Immunsystem sie nicht ab."
+          ]
+        },
+        {
+          "heading": "Zwei Hauptschwierigkeiten auf dem Weg zur Massenmedizin",
+          "paragraphs": [
+            "Obwohl junge Gehirnzellen bereits im Labor gezüchtet werden, stehen zwei Barrieren der Einführung in die Massenpraxis im Weg."
+          ],
+          "list": [
+            "Lieferung an den richtigen Ort. Anders als Leber oder Blut kann man Zellen nicht einfach per Infusion ins Gehirn geben — die Blut-Hirn-Schranke lässt sie nicht durch. Es sind komplexe neurochirurgische Injektionen mit feinsten Nadeln in bestimmte Gehirnbereiche erforderlich.",
+            "Risiko 'nicht vollständig ausdifferenzierter' Zellen. Wenn auch nur eine von einer Million implantierten Zellen sich nicht vollständig in ein Neuron verwandelt und eine Stammzelle bleibt, kann sie unkontrolliert teilen und einen Tumor (Teratom) verursachen. Daher unterliegen die Zellen vor der Injektion einer strengen mehrstufigen Reinigung."
+          ]
+        },
+        {
+          "heading": "Wo es bereits angewendet wird",
+          "paragraphs": [
+            "Derzeit laufen weltweit klinische Studien, bei denen junge dopaminerge Neuronen auf diese Weise gezüchtet und in das Gehirn von Parkinson-Patienten transplantiert werden. Sie verwurzeln und beginnen erneut Dopamin zu produzieren, anstelle der toten alten Zellen."
+          ],
+          "list": []
+        },
+        {
+          "heading": "Der 'Killer-Ersatz'-Mechanismus: Eine Zelle frisst die alte und wird selbst jung",
+          "paragraphs": [
+            "Eine Idee der synthetischen Biologie ist es, eine hybride Zelle-Transformer zu schaffen, die eine alte Zelle findet, verschlingt, ihren Platz einnimmt und zu einer jungen Gehirnzelle wird. Keine Zelle in der Natur kann all dies auf einmal, daher bauen Ingenieure eine solche Zelle aus zwei Elementen zusammen."
+          ],
+          "list": [
+            "Schritt 1. Austausch des Chassis. Eine gewöhnliche T-Killer-Zelle ist zu klein und kann andere Zellen nicht phagozytieren (ganz verschlingen). Daher wird als Basis ein Makrophage genommen — eine große Zelle, die fähig zur Phagozytose ist — oder Phagozytose-Gene eines Makrophagen werden in die T-Killer-Zelle eingebaut.",
+            "Schritt 2. Navigation und Erfassung. Auf der Oberfläche der Hybridzelle wird ein künstlicher Rezeptor für Alterungsmarker installiert (z. B. das Protein uPAR). Sobald die Zelle eine alte entzündete Gehirnzelle berührt, löst der Rezeptor aus.",
+            "Schritt 3. Verschlingen und Verdauen. Das Signal aktiviert das Aktin-Skelett: Die Zelle umhüllt die alte Zelle buchstäblich, zieht sie innen ein (Phagozytose) und verdaut sie in Lysosomen zu basischen Aminosäuren und Lipiden. Der Platz im Gewebe wird frei, und der Abfall gelangt nicht nach außen.",
+            "Schritt 4. Reset und Berufswechsel. Die Abbauprodukte (oder ein spezieller Phagosom-Schließsensor) lösen einen genetischen Timer in der Hybridzelle aus. Reprogrammierungsfaktoren werden eingeschaltet (z. B. OSKM zur Telomerverjüngung und danach Ascl1 / NeuroD1, um ein Neuron oder Astrozyte zu werden).",
+            "Schritt 5. Teilungsstopp und Integration. Die Zelle schaltet alle Immun-Gene aus (sie frisst also niemanden mehr), bildet Axone und Dendriten aus und vernetzt sich mit benachbarten Gehirnzellen, indem sie die freie Nische besetzt."
+          ]
+        },
+        {
+          "heading": "Die alte Zelle herausstoßen und aus dem Gehirn entfernen",
+          "paragraphs": [
+            "Eine andere Idee ist es, die alte Zelle nicht an Ort und Stelle zu 'explodieren' — was toxische Entzündungen verursachen würde — sondern sie sorgfältig aus dem Gehirn zu entfernen. Hier greifen die Gesetze der Anatomie: Das Gehirn ist durch den Schädel und die Blut-Hirn-Schranke abgeschlossen, daher kann man eine Zelle nicht einfach herausdrücken."
+          ],
+          "list": [
+            "Der einzige reale Evakuierungsweg ist das Glymphatiksystem. Mikroskopische Kanäle mit Flüssigkeit (Liquor) verlaufen entlang der Blutgefäße des Gehirns, über die Abfälle in die meningealen Lymphgefäße und von dort in die Halslymphknoten und den allgemeinen Blutstrom ausgewaschen werden. Aber diese Kanäle sind zu eng für eine ganze Gehirnzelle (Neuron oder Astrozyt mit langen Fortsätzen). Die ganze Zelle würde einfach stecken bleiben und das Gefäß verstopfen, was einen Mikroschlag verursacht.",
+            "Wie die Natur die Aufgabe 'herausstoßen und zerstören' löst (Extrusion und Apoptose). In anderen Organen (z. B. Darm oder Haut) existiert der Mechanismus 'zuerst herausstoßen, dann zerstören' wirklich und nennt sich Zellextrusion: 1. Gesunde Nachbierzellen drücken die alte oder beschädigte Zelle physikalisch aus dem Gewebe ins Organlumen heraus (z. B. in den Darm). 2. Dort, außerhalb des lebenden Gewebes, verliert die Zelle den Halt und zerfällt selbst (Anoikis), ohne Nachbarn zu vergiften.",
+            "Wie Ihr Szenario im Gehirn umzusetzen (Bioengineering-Schema). Um ein solches Mechanismus im Gehirn ohne Gefäßverstopfung umzusetzen, müsste die T-Zelle in drei Stufen arbeiten: 1. Verpackung statt Explosion (apoptotische Körperchen). Anstatt die alte Zelle zu 'explodieren' (Nekrose, wenn toxischer Inhalt ins Gehirn ausgelaufen wird), zwingt die T-Zelle sie, sich von innen heraus ordentlich in mikroskopische versiegelte Bläschen zu zerlegen (apoptotische Körperchen). Kein toxischer Abfall tritt aus. 2. Transport zum 'Ausgang'. Diese winzigen versiegelten Pakete sind klein genug, damit der Glymphatikfluss während des Schlafs sie aus dem Gehirngewebe in Lymphe und Blut auswaschen kann. 3. Entsorgung außerhalb. Bereits außerhalb des Gehirns, in Leber oder Milz, verdauen lokale Immunzellen diese Pakete ruhig mit nicht dem geringsten Risiko, eine Hirnödem oder Entzündung zu verursachen.",
+            "Warum dies für Ihre vorherige Idee kritisch wichtig ist. Wenn die T-Zelle die alte Zelle nicht an Ort und Stelle explodiert, sondern ihre leise Verpackung und Entfernung mit der Gehirnflüssigkeit startet, dann bleibt der freigewordene Raum absolut sauber. In eine solche reine Nische kann man bereits sicher eine junge Zelle setzen — sie wird nicht an den Toxinen des verstorbenen Vorgängers sterben."
+          ]
+        },
+        {
+          "heading": "Können alle Körperzellen auf einmal verjüngt werden?",
+          "paragraphs": [
+            "Eine einzelne universelle 'Reparaturzelle' zu schaffen, die alle Gewebe des Körpers aktualisiert, ist in den nächsten 15–20 Jahren unrealistisch. Der Körper besteht aus 200 Zelltypen, die nach völlig unterschiedlichen Gesetzen leben."
+          ],
+          "list": [
+            "Alte Zellen haben keinen einzigen 'Pass'. Eine alternde Hautzelle, ein alterter Kardiomyozyt (Herzzelle) und ein alter Astrozyt des Gehirns zeigen unterschiedliche Oberflächen-Alterungsmarker-Proteine. Wenn man einen zu breiten Sensor 'für alle alten auf einmal' baut, beginnt die Reparaturzelle fälschlicherweise gesunde junge Zellen zu verschlingen (z. B. im Knochenmark oder Darm, wo Zellen sich ständig teilen und nach einigen Signalen alten ähneln).",
+            "Unterschiedlicher \"Beruf\" am Ausgang. Nachdem die Hybridzelle die alte Zelle verschlungen hat, muss sie genau verstehen, in was sie sich verwandeln soll: einen Osteozyt für Knochen, eine kontrahierende Muskelzelle für das Herz, einen Photorezeptor für die Netzhaut des Auges. 200 verschiedene Umwandlungsprogramme in eine DNA einzubauen und die Zelle zu lehren, die \"Organ-Adresse\" ohne Fehler zu lesen, ist derzeit unmöglich — sie verwirrt sich und wird zu einem Tumor (Teratom).",
+            "Unterschiedliche Gewebedichte (Problem des \"Durchschlüpfens\"). Einfach zu erreichen: Blut, Leber, Milz, Lunge — Immunzellen dringen dort frei über den Blutstrom ein. Schwierig zu erreichen: Gelenkknorpel, Hornhaut des Auges, dichte Bänder und Gehirn — dort gibt es fast keine Gefäße oder es stehen strikte Barrieren, und die Reparaturzelle gelangt ohne direkte Injektion einfach nicht dorthin.",
+            "Gefahr der 'Reparatur am laufenden Band' in lebenswichtigen Organen. Wenn im Herzen oder im Atemzentrum des Gehirns sogar 5–10% der Zellen gleichzeitig ersetzt werden, kann das Herz in den wenigen Tagen, in denen sich neue Zellen integrieren und lernen, elektrische Impulse zu leiten, durch Arrhythmie stillstehen."
+          ]
+        },
+        {
+          "heading": "Der realistische Weg: Organspezifische Therapie",
+          "paragraphs": [
+            "Statt einer Pille 'gegen alles' geht die Medizin den Weg organspezifischer Kurse:"
+          ],
+          "list": [
+            "Leber, Blut, Gefäße — hohe Realität (nächste 5–10 Jahre): Zellen können leicht durch Infusion geliefert werden, Gewebe sind einfach.",
+            "Haut, Muskeln, Gelenke — mittlere Realität (10–15 Jahre): kann lokal injiziert werden, direkt an die richtige Stelle, minimales Lebensrisiko im Fehlerfall.",
+            "Herz, Nieren, Lunge — schwierig (15–20+ Jahre): erfordert juwelengleiche Synchronisation neuer Zellen mit alten, um den Herzrhythmus oder die Filtration nicht zu stören.",
+            "Menschliches Gehirn — schwierigste Grenze (20+ Jahre): aufgrund der Blut-Hirn-Schranke und des Risikos, bei Neuronenersatz Erinnerung/Persönlichkeit zu verlieren."
+          ],
+          "note": "Was bereits heute funktioniert: Teilweise epigenetische Verjüngung. Anstatt eine alte Zelle zu fressen und eine neue an ihren Platz zu setzen, wird dem Körper ein kurzer Impuls von Yamanaka-Faktoren zugeführt (über virale Vektoren oder mRNA). Die alte Zelle stirbt nicht und verlässt nicht ihren Platz (erhält alle Verbindungen im Gehirn und den Herzrhythmus), aber ihre innere Uhr rollt zurück: Telomere verlängern sich, DNA wird repariert, und sie hört auf, Entzündungen freizusetzen."
+        }
+      ]
+    }
+  }
+}

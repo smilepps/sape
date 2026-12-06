@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">WebSmile technology illustration</title>
+  <desc id="desc">A stylized terminal window with code, network nodes and cloud infrastructure.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d4d"/>
+      <stop offset="0.55" stop-color="#12368f"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132a63"/>
+      <stop offset="1" stop-color="#0a1738"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" rx="36" fill="url(#bg)"/>
+  <rect width="1200" height="760" rx="36" fill="url(#grid)"/>
+
+  <circle cx="1000" cy="120" r="190" fill="#38bdf8" opacity="0.12"/>
+  <circle cx="150" cy="660" r="220" fill="#818cf8" opacity="0.10"/>
+
+  <g opacity="0.7" stroke="#7dd3fc" stroke-width="2" fill="none">
+    <path d="M880 170 L980 230 L980 340 L1080 400"/>
+    <path d="M880 170 L780 230 L780 340 L680 400"/>
+    <path d="M980 340 L880 410 L780 340"/>
+  </g>
+  <g fill="#7dd3fc">
+    <circle cx="880" cy="170" r="9"/>
+    <circle cx="980" cy="230" r="7"/>
+    <circle cx="1080" cy="400" r="8"/>
+    <circle cx="780" cy="230" r="7"/>
+    <circle cx="680" cy="400" r="8"/>
+    <circle cx="880" cy="410" r="7"/>
+  </g>
+
+  <rect x="90" y="120" width="680" height="470" rx="24" fill="url(#panel)" stroke="#2f4f9e" stroke-width="2"/>
+  <rect x="90" y="120" width="680" height="54" rx="24" fill="#173273"/>
+  <rect x="90" y="150" width="680" height="24" fill="#173273"/>
+  <circle cx="126" cy="147" r="7" fill="#f87171"/>
+  <circle cx="150" cy="147" r="7" fill="#fbbf24"/>
+  <circle cx="174" cy="147" r="7" fill="#34d399"/>
+  <rect x="208" y="140" width="240" height="14" rx="7" fill="#0f2557"/>
+
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="19">
+    <text x="126" y="226" fill="#7dd3fc">$</text>
+    <text x="152" y="226" fill="#e2e8f0">docker compose up -d --build</text>
+    <text x="126" y="266" fill="#94a3b8">[+] Building 12.4s</text>
+    <text x="126" y="306" fill="#34d399">✔ nuxt</text>
+    <text x="246" y="306" fill="#94a3b8">ready on :3000</text>
+    <text x="126" y="346" fill="#34d399">✔ caddy</text>
+    <text x="246" y="346" fill="#94a3b8">serving 17 sites</text>
+    <text x="126" y="386" fill="#34d399">✔ postgres</text>
+    <text x="260" y="386" fill="#94a3b8">healthy</text>
+    <text x="126" y="446" fill="#7dd3fc">$</text>
+    <text x="152" y="446" fill="#e2e8f0">curl -I https://web-smile.ru</text>
+    <text x="126" y="486" fill="#94a3b8">HTTP/2 200</text>
+    <rect x="126" y="510" width="190" height="12" rx="6" fill="url(#accent)"/>
+  </g>
+
+  <g transform="translate(760 480)">
+    <rect width="350" height="180" rx="20" fill="#0a1738" stroke="#2f4f9e" stroke-width="2"/>
+    <text x="26" y="42" fill="#7dd3fc" font-family="JetBrains Mono, Consolas, monospace" font-size="15" letter-spacing="2">DEPLOY STATUS</text>
+    <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#e2e8f0">
+      <text x="26" y="86">Build</text>
+      <text x="270" y="86" fill="#34d399">passed</text>
+      <text x="26" y="120">Tests</text>
+      <text x="252" y="120" fill="#34d399">128 / 128</text>
+      <text x="26" y="154">Security scan</text>
+      <text x="250" y="154" fill="#34d399">clean</text>
+    </g>
+    <g fill="#334f9e">
+      <rect x="26" y="66" width="298" height="1"/>
+      <rect x="26" y="100" width="298" height="1"/>
+      <rect x="26" y="134" width="298" height="1"/>
+    </g>
+  </g>
+
+  <g filter="url(#glow)" fill="#38bdf8">
+    <circle cx="1060" cy="560" r="6"/>
+    <circle cx="680" cy="640" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "lang": "ur",
+  "site": {
+    "title": "BIO: Biology, Biotech & Longevity",
+    "tagline": "Biology, biotechnology, life extension and regeneration",
+    "description": "A modern journal about biology, biotechnology, life extension, rejuvenation and regeneration — evidence-based, honest and multilingual.",
+    "seoTitle": "BIO: biology, biotech and longevity science",
+    "seoDescription": "Biology and biotech: life extension, rejuvenation, regeneration and longevity science explained for everyone.",
+    "heroKicker": "BIOLOGY · BIOTECH · LONGEVITY",
+    "heroTitle": "Life science for a longer, healthier life.",
+    "heroText": "Evidence-based guides to biology, biotechnology, life extension, rejuvenation and regeneration. Honest limits, no sensationalism.",
+    "heroButton": "Start exploring",
+    "heroImageAlt": "BIO biotechnology and longevity journal",
+    "featureTitle": "Editorial principle",
+    "featureText": "We base every article on peer-reviewed science, show limits and avoid sensational shortcuts.",
+    "noteTitle": "Accuracy first",
+    "noteText": "Longevity and rejuvenation are fast-moving fields. Consult a specialist before making health decisions.",
+    "author": {
+      "role": "biotechnologist"
+    }
+  },
+  "categories": [
+    { "label": "Molecular biology" },
+    { "label": "Biotechnology" },
+    { "label": "Longevity" },
+    { "label": "Rejuvenation" },
+    { "label": "Regeneration" },
+    { "label": "Bioethics" }
+  ],
+  "groups": [
+    { "label": "Molecular biology", "description": "Molecular biology" },
+    { "label": "Biotechnology", "description": "Biotechnology" },
+    { "label": "Longevity", "description": "Longevity" },
+    { "label": "Rejuvenation", "description": "Rejuvenation" },
+    { "label": "Regeneration", "description": "Regeneration" },
+    { "label": "Bioethics", "description": "Bioethics" }
+  ]
+}

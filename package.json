@@ -1,0 +1,25 @@
+{
+  "name": "sape-nuxt",
+  "version": "2.0.0",
+  "description": "Multilingual bio/longevity sites on Nuxt 3 SSR",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "^9.0.0",
+    "better-sqlite3": "^13.2.0",
+    "pg": "^8.23.1",
+    "vue": "^3.5.46",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "^1.0.0",
+    "nuxt": "^3.12.0"
+  }
+}

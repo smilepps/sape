@@ -1,0 +1,209 @@
+{
+  "domain": "nedvizhimost-gid.ru",
+  "canonicalUrl": "https://nedvizhimost-gid.ru",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Сергей Николаев, риэлтор",
+    "role": "риэлтор",
+    "photo": ""
+  },
+  "slug": "nedvizhimost-gid",
+  "theme": "home",
+  "title": "Недвижимость: аренда, покупка, ипотека, сдача",
+  "brand": "НЕДВИЖИМОСТЬ ГИД",
+  "tagline": "Рынок недвижимости: как сдать, купить или оформить ипотеку",
+  "description": "Журнал о недвижимости: аренда и сдача жилья, покупка квартиры, ипотека, оформление сделок и налоги с дохода от аренды.",
+  "seoTitle": "Недвижимость: аренда, покупка и ипотека",
+  "seoDescription": "Аренда и покупка недвижимости, ипотека, оформление сделок, налоги с аренды и советы риелторов.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Недвижимость: аренда, покупка, ипотека, сдача",
+  "heroKicker": "Рынок недвижимости: как сдать, купить или оформить ипотеку",
+  "heroTitle": "Недвижимость: аренда, покупка, ипотека, сдача",
+  "heroText": "Журнал о недвижимости: аренда и сдача жилья, покупка квартиры, ипотека, оформление сделок и налоги с дохода от аренды.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Рынок недвижимости: как сдать, купить или оформить ипотеку"
+    }
+  ],
+  "topics": [
+    "Аренда",
+    "Покупка",
+    "Ипотека",
+    "Сдача жилья"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "articles": [],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v8",
+  "designTokens": {
+    "bg": "#fdf7f2",
+    "paper": "#ffffff",
+    "ink": "#45342e",
+    "muted": "#8a6d5b",
+    "line": "#eaddd3",
+    "accent": "#c2410c",
+    "accentSoft": "#f3d9c2",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "14px",
+    "radiusLg": "28px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "svet",
+      "slug": "svet",
+      "label": "Свет и атмосфера",
+      "title": "Свет и атмосфера",
+      "icon": "leaf",
+      "topics": [
+        "Аренда"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "slug": "planirovka",
+      "label": "Планировка",
+      "title": "Планировка",
+      "icon": "sun",
+      "topics": [
+        "Покупка"
+      ]
+    },
+    {
+      "id": "materialy",
+      "slug": "materialy",
+      "label": "Материалы",
+      "title": "Материалы",
+      "icon": "shield",
+      "topics": [
+        "Ипотека"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "slug": "hranenie",
+      "label": "Хранение",
+      "title": "Хранение",
+      "icon": "signal",
+      "topics": [
+        "Сдача жилья"
+      ]
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "how",
+    "faq",
+    "note",
+    "changes",
+    "sape"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Аренда"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Покупка"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Ипотека"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Сдача жилья"
+      ]
+    }
+  ],
+  "topic": "nedvizhimost-gid.ru"
+}

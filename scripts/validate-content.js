@@ -8,10 +8,13 @@
  */
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 const errors = [];
 const warnings = [];
@@ -48,8 +51,19 @@ const words = (article) =>
     return sum + text.split(/\s+/).filter(Boolean).length;
   }, 0);
 
+function assetExists(src, siteDir) {
+  const relative = src.slice(1);
+  return fs.existsSync(path.join(siteDir, relative)) || fs.existsSync(path.join(root, 'public', relative));
+}
+
 const config = JSON.parse(fs.readFileSync(path.join(root, 'config.json'), 'utf8'));
-for (const siteEntry of config.sites || []) {
+const canonicalSitesDir = path.join(root, 'content', 'sites');
+const siteEntries = fs.existsSync(canonicalSitesDir)
+  ? fs.readdirSync(canonicalSitesDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => ({ directory: path.join('content', 'sites', entry.name) }))
+  : (config.sites || []);
+for (const siteEntry of siteEntries) {
   const dir = path.resolve(root, siteEntry.directory);
   const manifestFile = path.join(dir, 'site.json');
   if (!fs.existsSync(manifestFile)) {
@@ -62,7 +76,7 @@ for (const siteEntry of config.sites || []) {
 
   for (const field of ['logo', 'favicon', 'heroImage']) {
     if (typeof manifest[field] === 'string' && manifest[field].startsWith('/assets/')) {
-      if (!fs.existsSync(path.join(dir, manifest[field].slice(1)))) {
+      if (!assetExists(manifest[field], dir)) {
         errors.push(`${manifest.slug}: ${field} → ${manifest[field]} не найден`);
       }
     }
@@ -88,13 +102,129 @@ for (const siteEntry of config.sites || []) {
     else seen.add(article.slug);
     for (const field of ['image']) {
       if (typeof article[field] === 'string' && article[field].startsWith('/assets/') &&
-          !fs.existsSync(path.join(dir, article[field].slice(1)))) {
+          !assetExists(article[field], dir)) {
         errors.push(`${label}: ${field} → ${article[field]} не найден`);
       }
     }
     const sections = (article.sections || []).length;
     if (sections < minimumSections) warnings.push(`${label}: разделов ${sections} < ${minimumSections}`);
     const count = words(article);
+    if (count < minimumWords) warnings.push(`${label}: слов ${count} < ${minimumWords}`);
+  }
+}
+
+// 4. Уникальность параграфов и смешение языков
+const allParas = new Map();
+const enRatio = (text) => {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!words.length) return 0;
+  return words.filter((w) => /^[A-Za-z][A-Za-z'-]*$/.test(w)).length / words.length;
+};
+for (const siteEntry of siteEntries) {
+  const dir = path.resolve(root, siteEntry.directory);
+  const manifestFile = path.join(dir, 'site.json');
+  if (!fs.existsSync(manifestFile)) continue;
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  const articlesDir = path.join(dir, 'articles');
+  const list = [...(manifest.articles || [])];
+  if (fs.existsSync(articlesDir)) {
+    for (const file of fs.readdirSync(articlesDir).filter((f) => f.endsWith('.json'))) {
+      try { list.push(JSON.parse(fs.readFileSync(path.join(articlesDir, file), 'utf8'))); } catch (e) {}
+    }
+  }
+  for (const article of list) {
+    const paras = [];
+    for (const s of (article.sections || [])) {
+      for (const p of (s.paragraphs || [])) paras.push(p);
+      if (s.note) paras.push(s.note);
+    }
+    const text = paras.join(' ');
+    const er = enRatio(text);
+    const hasCyr = /[\u0400-\u04FF]/.test(text);
+    if (hasCyr && er > 0.15) warnings.push(`${manifest.slug}/${article.slug}: смешение языков (англ. слов ${Math.round(er*100)}%)`);
+    for (const p of paras) {
+      const key = String(p).trim().toLowerCase().replace(/\s+/g, ' ');
+      allParas.set(key, (allParas.get(key) || 0) + 1);
+    }
+  }
+}
+const dupParas = [...allParas.entries()].filter(([k, v]) => v > 3);
+if (dupParas.length) warnings.push(`Повторяющиеся параграфы (>3 раз): ${dupParas.length}`);
+
+// 5. Запрет CJK в канонических текстах ru/en (base-статьи и dict-записи)
+const cjkRe = /[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef\uac00-\ud7a3]/;
+const cjkFields = ['title', 'seoTitle', 'seoDescription', 'excerpt', 'imageAlt', 'categoryLabel', 'topicLabel'];
+function checkCjk(label, obj) {
+  for (const field of cjkFields) {
+    if (typeof obj[field] === 'string' && cjkRe.test(obj[field])) {
+      errors.push(`${label}: CJK в поле ${field}`);
+    }
+  }
+  for (const s of (obj.sections || [])) {
+    if (typeof s.heading === 'string' && cjkRe.test(s.heading)) errors.push(`${label}: CJK в heading раздела`);
+    if (typeof s.note === 'string' && cjkRe.test(s.note)) errors.push(`${label}: CJK в note раздела`);
+  }
+  for (const f of (obj.faq || [])) {
+    if (typeof f.question === 'string' && cjkRe.test(f.question)) errors.push(`${label}: CJK в вопросе FAQ`);
+    if (typeof f.answer === 'string' && cjkRe.test(f.answer)) errors.push(`${label}: CJK в ответе FAQ`);
+  }
+}
+const isRuHost = (h) => h.endsWith('.ru') || h.endsWith('.xn--p1ai');
+for (const siteEntry of siteEntries) {
+  const dir = path.resolve(root, siteEntry.directory);
+  const host = path.basename(dir);
+  const canonLang = isRuHost(host) || host === 'bio.localhost' || host === 'dwsads.localhost' ? 'ru' : 'en';
+  const articlesDir = path.join(dir, 'articles');
+  if (fs.existsSync(articlesDir)) {
+    for (const file of fs.readdirSync(articlesDir).filter((f) => f.endsWith('.json'))) {
+      try {
+        const a = JSON.parse(fs.readFileSync(path.join(articlesDir, file), 'utf8'));
+        if (a.slug && (a.lang || canonLang) === canonLang) checkCjk(`${host}/${a.slug}`, a);
+      } catch (e) {}
+    }
+  }
+  const dictPath = path.join(dir, 'i18n', `${canonLang}.json`);
+  if (fs.existsSync(dictPath)) {
+    try {
+      const dict = JSON.parse(fs.readFileSync(dictPath, 'utf8'));
+      for (const [slug, entry] of Object.entries(dict.articles || {})) {
+        checkCjk(`${host}/${canonLang}/${slug}`, entry);
+      }
+    } catch (e) {}
+  }
+}
+
+// 6. Проверка ОТОБРАЖАЕМОЙ канонической статьи (base + canonical-dict overlay, mergeArticle-семантика)
+for (const siteEntry of siteEntries) {
+  const dir = path.resolve(root, siteEntry.directory);
+  const host = path.basename(dir);
+  const canonLang = isRuHost(host) || host === 'bio.localhost' || host === 'dwsads.localhost' ? 'ru' : 'en';
+  const manifestFile = path.join(dir, 'site.json');
+  if (!fs.existsSync(manifestFile)) continue;
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  const minimumWords = (manifest.contentSettings || {}).minimumWords || 550;
+  const minimumSections = (manifest.contentSettings || {}).minimumSections || 7;
+
+  const dictPath = path.join(dir, 'i18n', `${canonLang}.json`);
+  let canonDict = {};
+  if (fs.existsSync(dictPath)) { try { canonDict = JSON.parse(fs.readFileSync(dictPath, 'utf8')).articles || {}; } catch (e) {} }
+
+  const articlesDir = path.join(dir, 'articles');
+  const list = [...(manifest.articles || [])];
+  if (fs.existsSync(articlesDir)) {
+    for (const file of fs.readdirSync(articlesDir).filter((f) => f.endsWith('.json'))) {
+      try { list.push(JSON.parse(fs.readFileSync(path.join(articlesDir, file), 'utf8'))); } catch (e) {}
+    }
+  }
+  for (const article of list) {
+    if (!article.slug) continue;
+    const tr = canonDict[article.slug] || null;
+    // legacy mergeArticle: sections = translation.sections?.length ? translation.sections : base.sections
+    const sections = (tr?.sections?.length ? tr.sections : article.sections) || [];
+    const normalized = sections.map((s) => ({ ...s, paragraphs: s.paragraphs || s.paragraphы || [] }));
+    const count = words({ sections: normalized });
+    const label = `${manifest.slug || host}/${article.slug} [отображается]`;
+    if (normalized.length < minimumSections) warnings.push(`${label}: разделов ${normalized.length} < ${minimumSections}`);
     if (count < minimumWords) warnings.push(`${label}: слов ${count} < ${minimumWords}`);
   }
 }

@@ -11,14 +11,14 @@ web-smile.ru {
 		reverse_proxy php-fpm:9000 {
 			transport fastcgi {
 				split .php
-				env SCRIPT_FILENAME /app/sites/technology{uri}
-				env DOCUMENT_ROOT /app/sites/technology
+				env SCRIPT_FILENAME /app/sites/tech{uri}
+				env DOCUMENT_ROOT /app/sites/tech
 				env SAPE_USER_CODE {$SAPE_USER_CODE}
 			}
 		}
 	}
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host web-smile.ru
 		}
 	}
@@ -31,14 +31,14 @@ xn----htbkafun0adjt5i.xn--p1ai {
 		reverse_proxy php-fpm:9000 {
 			transport fastcgi {
 				split .php
-				env SCRIPT_FILENAME /app/sites/home{uri}
-				env DOCUMENT_ROOT /app/sites/home
+				env SCRIPT_FILENAME /app/sites/interior{uri}
+				env DOCUMENT_ROOT /app/sites/interior
 				env SAPE_USER_CODE {$SAPE_USER_CODE}
 			}
 		}
 	}
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host xn----htbkafun0adjt5i.xn--p1ai
 		}
 	}
@@ -51,14 +51,14 @@ web-smile.ru:80 {
 		reverse_proxy php-fpm:9000 {
 			transport fastcgi {
 				split .php
-				env SCRIPT_FILENAME /app/sites/technology{uri}
-				env DOCUMENT_ROOT /app/sites/technology
+				env SCRIPT_FILENAME /app/sites/tech{uri}
+				env DOCUMENT_ROOT /app/sites/tech
 				env SAPE_USER_CODE {$SAPE_USER_CODE}
 			}
 		}
 	}
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host web-smile.ru
 		}
 	}
@@ -71,72 +71,54 @@ xn----htbkafun0adjt5i.xn--p1ai:80 {
 		reverse_proxy php-fpm:9000 {
 			transport fastcgi {
 				split .php
-				env SCRIPT_FILENAME /app/sites/home{uri}
-				env DOCUMENT_ROOT /app/sites/home
+				env SCRIPT_FILENAME /app/sites/interior{uri}
+				env DOCUMENT_ROOT /app/sites/interior
 				env SAPE_USER_CODE {$SAPE_USER_CODE}
 			}
 		}
 	}
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host xn----htbkafun0adjt5i.xn--p1ai
 		}
 	}
 }
-web-hosting.ru {
+bio.com {
 	encode zstd gzip
 	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-	handle /{$SAPE_USER_CODE}/* {
-		reverse_proxy php-fpm:9000 {
-			transport fastcgi {
-				split .php
-				env SCRIPT_FILENAME /app/sites/web-hosting{uri}
-				env DOCUMENT_ROOT /app/sites/web-hosting
-				env SAPE_USER_CODE {$SAPE_USER_CODE}
-			}
-		}
-	}
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host web-hosting.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host bio.com
 		}
 	}
 }
 
-web-hosting.ru:80 {
+bio.com:80 {
 	encode zstd gzip
 	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-	handle /{$SAPE_USER_CODE}/* {
-		reverse_proxy php-fpm:9000 {
-			transport fastcgi {
-				split .php
-				env SCRIPT_FILENAME /app/sites/web-hosting{uri}
-				env DOCUMENT_ROOT /app/sites/web-hosting
-				env SAPE_USER_CODE {$SAPE_USER_CODE}
-			}
-		}
-	}
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host web-hosting.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host bio.com
 		}
 	}
 }
 
-puti-putevki.ru {
+bio.localhost {
 	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host puti-putevki.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host bio.localhost
 		}
 	}
 }
 
-puti-putevki.ru:80 {
+bio.localhost:80 {
 	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host puti-putevki.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host bio.localhost
 		}
 	}
 }
@@ -144,7 +126,7 @@ puti-putevki.ru:80 {
 avto-blog.ru {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host avto-blog.ru
 		}
 	}
@@ -153,7 +135,7 @@ avto-blog.ru {
 avto-blog.ru:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host avto-blog.ru
 		}
 	}
@@ -162,7 +144,7 @@ avto-blog.ru:80 {
 nedvizhimost-gid.ru {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host nedvizhimost-gid.ru
 		}
 	}
@@ -171,115 +153,98 @@ nedvizhimost-gid.ru {
 nedvizhimost-gid.ru:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
+		reverse_proxy nuxt:3000 {
 			header_up Host nedvizhimost-gid.ru
 		}
 	}
 }
 
-stomatologiya.ru {
+home-repair.com {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host stomatologiya.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host home-repair.com
 		}
 	}
 }
 
-stomatologiya.ru:80 {
+home-repair.com:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host stomatologiya.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host home-repair.com
 		}
 	}
 }
 
-kripto-invest.ru {
+travel-guide.com {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host kripto-invest.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host travel-guide.com
 		}
 	}
 }
 
-kripto-invest.ru:80 {
+travel-guide.com:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host kripto-invest.ru
-		}
-	}
-}
-finans-kredit.ru {
-	encode zstd gzip
-	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host finans-kredit.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host travel-guide.com
 		}
 	}
 }
 
-finans-kredit.ru:80 {
+cloud-hosting.com {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host finans-kredit.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host cloud-hosting.com
 		}
 	}
 }
 
-yur-pravo.ru {
+cloud-hosting.com:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host yur-pravo.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host cloud-hosting.com
 		}
 	}
 }
 
-yur-pravo.ru:80 {
+building-supplies.com {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host yur-pravo.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host building-supplies.com
 		}
 	}
 }
 
-remont-kvartir.ru {
+building-supplies.com:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host remont-kvartir.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host building-supplies.com
 		}
 	}
 }
 
-remont-kvartir.ru:80 {
+dwsads.localhost {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host remont-kvartir.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host dwsads.localhost
 		}
 	}
 }
 
-stroy-materialy.ru {
+dwsads.localhost:80 {
 	encode zstd gzip
 	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host stroy-materialy.ru
-		}
-	}
-}
-
-stroy-materialy.ru:80 {
-	encode zstd gzip
-	handle {
-		reverse_proxy topical-sites:3000 {
-			header_up Host stroy-materialy.ru
+		reverse_proxy nuxt:3000 {
+			header_up Host dwsads.localhost
 		}
 	}
 }

@@ -1,24 +1,45 @@
 services:
-  topical-sites:
+  nuxt:
     build: .
-    command: ["node", "--watch", "--watch-path=/app/sites", "--watch-path=/app/lib", "--watch-path=/app/styles", "app.js"]
     expose:
       - "3000"
     volumes:
-      - ./sites:/app/sites
-      - ./data:/app/data
+      - ./public:/app/public:ro
+      - ./server:/app/server:ro
+      - ./composables:/app/composables:ro
+      - ./components:/app/components:ro
+      - ./layouts:/app/layouts:ro
+      - ./pages:/app/pages:ro
+      - ./plugins:/app/plugins:ro
+      - ./middleware:/app/middleware:ro
+      - ./assets:/app/assets:ro
       - ./styles:/app/styles:ro
+      - ./nuxt.config.ts:/app/nuxt.config.ts:ro
+      - ./app.vue:/app/app.vue:ro
     env_file:
       - path: .env
         required: false
     environment:
       PORT: "3000"
+      HOST: "0.0.0.0"
+      NODE_ENV: "development"
+      # Poll for file changes so edits inside mounted volumes are detected
+      # without restarting the container (Nuxt HMR applies them live).
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+      # Внутри контейнера БД доступна по имени сервиса на порту 5432
+      DATABASE_URL: "postgresql://sape:${POSTGRES_PASSWORD}@sape-postgres:5432/sape"
+    command: ["npm", "run", "dev"]
+    depends_on:
+      sape-postgres:
+        condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "node", "-e", "require('node:http').get('http://127.0.0.1:3000/healthz',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "import('node:http').then(h=>h.get('http://127.0.0.1:3000/api/_health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1)))"]
       interval: 30s
-      timeout: 3s
-      retries: 3
+      timeout: 5s
+      retries: 5
+      start_period: 15s
   caddy:
     image: caddy:2-alpine
     ports:
@@ -33,14 +54,34 @@ services:
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
-      topical-sites:
+      nuxt:
         condition: service_healthy
     restart: unless-stopped
-  # PHP-FPM для клиента Sape (папка 44021b5e...) внутри сайтов.
+  # PostgreSQL: нормализованное хранилище статей/сайтов/тем (вариант Б)
+  sape-postgres:
+    image: postgres:16-alpine
+    ports:
+      # Хостовый 5432 занят trading-postgres-1, поэтому наружу публикуем 5433
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: sape
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: sape
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sape -d sape"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+  # PHP-FPM для sape-bridge.php (Sape рекламные ссылки)
   php-fpm:
     image: php:8.3-fpm-alpine
     volumes:
-      - ./sites:/app/sites
+      - ./sape-bridge.php:/app/sape-bridge.php
+      - ./sites:/app/sites:ro
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "php -v >/dev/null 2>&1 || exit 1"]
@@ -48,32 +89,7 @@ services:
       timeout: 5s
       retries: 3
 
-  ollama:
-    image: ollama/ollama
-    gpus: all
-    volumes:
-      - ollama-data:/root/.ollama
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "ollama list | grep -q qwen2.5:7b"]
-      interval: 30s
-      timeout: 10s
-      retries: 10
-      start_period: 120s
-  ollama-model-init:
-    image: ollama/ollama
-    depends_on:
-      ollama:
-        condition: service_started
-    volumes:
-      - ollama-data:/root/.ollama
-    entrypoint: ["/bin/sh", "-c"]
-    environment:
-      OLLAMA_HOST: http://ollama:11434
-    command: ["until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull qwen2.5:7b"]
-    restart: "no"
-
 volumes:
-  ollama-data:
   caddy-data:
   caddy-config:
+  pg-data:

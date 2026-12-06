@@ -150,7 +150,6 @@ sites/<slug>/
 | OpenAI-совместимый (свой base_url) | `openai` | `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL` |
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` |
 | Google Gemini | `gemini` | `GEMINI_API_KEY`, `GEMINI_BASE_URL` |
-| Локальный Ollama | `ollama` | `OLLAMA_BASE_URL`, `OLLAMA_MODEL` |
 
 После генерации обязательны: ручная вычитка фактов, иллюстрация, даты, при необходимости
 перенос темы в рубрику. Черновик NN — не публикация: `requireHumanReview` в манифесте
@@ -215,21 +214,97 @@ GET  /api/audit?site=               SEO-аудит + кандидаты на о�
 GET  /api/lowfreq?site=&limit=      брифы микро-НЧ + сколько осталось
 ```
 
-## Изображения: локальный FLUX.3 Image Klein (stable-diffusion.cpp, GTX 1070 / 8 ГБ VRAM)
+## Изображения: локальный FLUX.3 Image Klein (CMP 90HX 10 ГБ + GTX 1070 8 ГБ + RAM)
 
 Генерация изображений выполняется локально через `sd-cli.exe` (stable-diffusion.cpp, C/C++, ggml).
 Модели уже скачаны в `F:\lm\flux3-cli\models\`:
-- Диффузия: `diffusion_models/flux-3-image-klein-UD-Q4_K_XL.gguf`
+- Диффузия: `diffusion_models/flux-3-image-klein-UD-Q4_K_XL.gguf` (3.66 ГБ; лучший баланс скорость/качество)
 - Текстовый энкодер: `text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf`
 - VAE: `vae/ae.safetensors`
 
-Команда (PowerShell):
+Рабочая обёртка (PowerShell, проверена):
 
 ```powershell
-"F:\lm\flux3-cli\stable-diffusion.cpp\build\bin\Release\sd-cli.exe" --diffusion-model "F:\lm\flux3-cli\models\diffusion_models\flux-3-image-klein-UD-Q4_K_XL.gguf" --llm "F:\lm\flux3-cli\models\text_encoders\Qwen3-VL-4B-Instruct-Q8_0.gguf" --vae "F:\lm\flux3-cli\models\vae\ae.safetensors" -p "Editorial illustration for a technology article: ..." --cfg-scale 1.0 --steps 16 --sampling-method euler --offload-to-cpu -o "C:\ml\sape\sites\<slug>\assets\<name>.webp"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" `
+  -Prompt "Editorial illustration for a technology article: ..." `
+  -Output "C:\ml\sape\sites\<slug>\assets\<name>.webp"
 ```
 
-Параметры для GTX 1070: `--offload-to-cpu` (веса на CPU, считает на GPU), `--steps 16`, `--cfg-scale 1.0`.
+Параметры: `-Steps 16` (по умолчанию), `-Seed 42` для повторяемости, `-Width/-Height 512`,
+`-Fast` — только CMP 90HX для диффузии (быстрее, но GTX 1070 не участвует в диффузии).
+Скрипт сам:
+- ставит `GGML_CUDA_CUBLAS_COMPUTE_TYPE=f32` — без этого CMP 90HX выдаёт полностью белый кадр;
+- делит слои диффузии между `cuda0` (CMP 90HX) и `cuda1` (GTX 1070), текст-энкодер отправляет на 1070;
+- включает `--offload-to-cpu` — веса живут в RAM и подгружаются в VRAM по мере надобности;
+- проверяет, что файл создан и не выглядит пустым (< 8 КБ).
+
+Тайминги 512×512, 16 шагов, после прогрева кэша: ~20 с сэмплинга, ~26 с всего.
+Первый запуск после перезагрузки читает ~8 ГБ моделей с HDD F: — около 3 минут.
+Если нужна максимальная скорость: `-Fast` — ~12 с сэмплинга, ~18 с всего.
+
+Для максимального качества можно скачать `flux-3-image-klein-Q8_0.gguf` (5.99 ГБ) и подставить
+путь в скрипт: по VRAM помещается, но с HDD грузится дольше; для 512×512 веб-иллюстраций
+разница с UD-Q4_K_XL минимальна. BF16 (11.1 ГБ) не стоит — не влезает с комфортом.
+
+FLUX.3 иногда добавляет псевдотекст, если в промпте есть «no text / no watermark». Для чистых
+иллюстраций лучше: `minimalist flat vector illustration, clean geometric shapes, simple composition, solid dark background` — без упоминания текста. Negative prompt при `--cfg-scale 1.0` не помогает (проверено).
+
+### Совместная работа со Strata
+
+По умолчанию Strata занимает обе видеокарты (≈16.5 ГБ VRAM) и почти не оставляет места FLUX.
+Для совместной работы она запускается в режиме эластичного expert cache только на CMP 90HX:
+
+```powershell
+& "C:\Users\memor\AppData\Local\Strata\terminal\current\bin\strata.cmd" launch `
+  --preset "UD-IQ4_XS-v31 128K coexist" --restart --no-tui --yes
+```
+
+Этот пресет создан из `UD-IQ4_XS-v31 128K (4)` с `--gpu 1 --set vram-elastic=true`
+(`--gpu` — индекс nvidia-smi: 1 = CMP 90HX; GTX 1070 остаётся свободной).
+В этом режиме Strata умеет отдавать VRAM по запросу `POST /v1/vram` и забирать её назад после генерации.
+Первый запуск после смены пресета читает модель с HDD и может занять несколько минут.
+Перед запуском закройте игры и другие программы, занимающие CMP: им тоже нужна VRAM.
+
+Вернуться к прежнему режиму (оба GPU, без совместной генерации):
+
+```powershell
+& "C:\Users\memor\AppData\Local\Strata\terminal\current\bin\strata.cmd" launch `
+  --preset "UD-IQ4_XS-v31 128K (4)" --restart --no-tui --yes
+```
+
+Генерация при запущенной Strata:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" `
+  -Prompt "..." -Output "C:\ml\sape\sites\<slug>\assets\<name>.webp" -Coexist
+```
+
+`-Coexist`:
+- проверяет `GET /v1/status`; если Strata не запущена — просто работает в быстром режиме;
+- просит у Strata 6144 МиБ через `POST /v1/vram` (запрос ждёт завершения текущего ответа, до 360 с);
+- запускает диффузию и VAE на CMP (`cuda0`), текст-энкодер на GTX 1070 (`cuda1`),
+  с `--max-vram cuda0=5,cuda1=7`;
+- в `finally` возвращает `reserve_mib: null` — Strata сама восстанавливает размер кэша.
+
+Если Strata запущена старым способом (оба GPU, layer split), её `vram.elastic=false`; скрипт
+остановится с подсказкой перезапустить пресет `... coexist`. Проверить режим можно так:
+
+```powershell
+(Invoke-RestMethod http://127.0.0.1:8080/v1/status).vram.elastic   # должно быть True
+```
+
+Пока идёт картинка, ответы Strata могут быть медленнее (кэш экспертов уменьшен), но движок
+не выгружается и диалог не теряется; после генерации кэш снова растёт.
+Размер запроса можно изменить: `-StrataReserveMiB 6144` (по умолчанию). Если Strata не может
+освободить столько VRAM, закройте другие программы на CMP.
+
+Вручную вернуть кэш, если скрипт был убит:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/v1/vram `
+  -ContentType application/json -Body '{"reserve_mib":null}'
+```
+
 Генератор кладёт готовый `.webp` в `sites/<slug>/assets/`. Только после ручного просмотра
 добавьте картинку к статье с информативным `imageAlt`. Docker-контейнер `image-generator` удалён.
 

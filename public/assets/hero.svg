@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract network illustration</title>
+  <desc id="desc">Connected nodes on a deep blue gradient background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d4d"/>
+      <stop offset="0.55" stop-color="#16368a"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.7" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="480" rx="28" fill="url(#bg)"/>
+  <rect width="800" height="480" rx="28" fill="url(#grid)"/>
+  <rect width="800" height="480" rx="28" fill="url(#halo)"/>
+
+  <g stroke="#93c5fd" stroke-width="1.6" fill="none" opacity="0.6">
+    <path d="M170 150 L300 90 L440 160 L560 110 L660 200"/>
+    <path d="M170 150 L250 280 L390 330 L520 270 L660 200"/>
+    <path d="M300 90 L390 330"/>
+    <path d="M440 160 L520 270"/>
+    <path d="M250 280 L560 110"/>
+    <path d="M390 330 L660 200"/>
+  </g>
+
+  <g fill="#dbeafe">
+    <circle cx="170" cy="150" r="9"/>
+    <circle cx="300" cy="90" r="6"/>
+    <circle cx="440" cy="160" r="11"/>
+    <circle cx="560" cy="110" r="6"/>
+    <circle cx="660" cy="200" r="8"/>
+    <circle cx="250" cy="280" r="7"/>
+    <circle cx="390" cy="330" r="12"/>
+    <circle cx="520" cy="270" r="7"/>
+  </g>
+
+  <g fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.9">
+    <circle cx="440" cy="160" r="24"/>
+    <circle cx="390" cy="330" r="26"/>
+  </g>
+
+  <g fill="#bfdbfe" opacity="0.6">
+    <circle cx="120" cy="370" r="3"/>
+    <circle cx="690" cy="330" r="3"/>
+    <circle cx="610" cy="60" r="3"/>
+    <circle cx="210" cy="60" r="3"/>
+  </g>
+</svg>

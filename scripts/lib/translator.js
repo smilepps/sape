@@ -1,8 +1,10 @@
 'use strict';
 
 // Translation helper for generated site content.
-// Uses the public Google Translate endpoint, caches every translated string
-// in data/translation-cache.json and never translates {placeholders}.
+// Uses the public Google Translate Chrome-extension endpoint, caches every
+// translated string in data/translation-cache.json and never translates
+// {placeholders}. Unlike the single-text gtx endpoint, this one accepts many
+// independent `q` fields, so batches need no separator and cannot drift.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,10 +12,11 @@ const crypto = require('node:crypto');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const CACHE_FILE = path.join(ROOT, 'data', 'translation-cache.json');
-const ENDPOINT = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t';
-const SEP = '\n[§§§]\n';
-const MAX_CHUNK = 4200;
-const MAX_ACTIVE = 3;
+const ENDPOINT = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex';
+const MAX_CHUNK = 3500;
+const MAX_ITEMS = 50;
+const MAX_ACTIVE = 2;
+const MIN_DELAY = 120;
 
 let cache = null;
 let dirty = false;
@@ -40,7 +43,7 @@ function loadCache() {
 
 function saveCache(force = false) {
   if (!dirty) return;
-  if (!force && requestsSinceSave < 20) return;
+  if (!force && requestsSinceSave < 10) return;
   fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
   fs.writeFileSync(CACHE_FILE, `${JSON.stringify(loadCache())}\n`, 'utf8');
   dirty = false;
@@ -71,36 +74,71 @@ function decodeEntities(text) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 
-async function requestTranslate(text, lang, source) {
+function unwrap(value) {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) {
+    if (typeof value[0] === 'string') return value[0];
+    return unwrap(value[0]);
+  }
+  return '';
+}
+
+async function requestBatch(batch, lang, source) {
   let lastError = null;
-  for (let attempt = 0; attempt < 6; attempt += 1) {
+  for (let attempt = 0; attempt < 7; attempt += 1) {
     await acquire();
     try {
-      if (attempt > 0) await sleep(1200 * attempt);
-      await sleep(80);
+      await sleep(MIN_DELAY);
+      const body = batch.map((text) => `q=${encodeURIComponent(text)}`).join('&');
       const response = await fetch(`${ENDPOINT}&sl=${encodeURIComponent(source)}&tl=${encodeURIComponent(lang)}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
         },
-        body: `q=${encodeURIComponent(text)}`,
+        body,
         signal: AbortSignal.timeout(45000),
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+        throw error;
+      }
       const payload = await response.json();
-      const parts = Array.isArray(payload && payload[0]) ? payload[0] : [];
-      const result = parts.map((part) => (Array.isArray(part) ? part[0] : '') || '').join('');
-      if (!result.trim() && text.trim()) throw new Error('empty translation');
-      return decodeEntities(result).trim();
+      if (!Array.isArray(payload) || payload.length !== batch.length) {
+        throw new Error(`unexpected payload shape (${Array.isArray(payload) ? payload.length : typeof payload} for ${batch.length})`);
+      }
+      const translated = payload.map((item) => decodeEntities(unwrap(item)).trim());
+      if (batch.some((text, index) => text.trim() && !translated[index])) {
+        throw new Error('empty translation');
+      }
+      return translated;
     } catch (error) {
       lastError = error;
-      if (attempt < 5) await sleep(300 + attempt * 500);
+      const status = Number(error.status) || 0;
+      if (status === 429) await sleep(8000 + attempt * 4000);
+      else if (attempt < 6) await sleep(600 + attempt * 800);
     } finally {
       release();
     }
   }
   throw new Error(`Translation failed (${lang}): ${lastError && lastError.message ? lastError.message : 'unknown error'}`);
+}
+
+async function translateBatch(batch, lang, source) {
+  try {
+    return await requestBatch(batch, lang, source);
+  } catch (error) {
+    if (batch.length <= 1) {
+      console.warn(`  ! string failed: ${error.message}`);
+      return [''];
+    }
+    console.warn(`  ! batch of ${batch.length} failed, splitting: ${error.message}`);
+    const middle = Math.ceil(batch.length / 2);
+    const left = await translateBatch(batch.slice(0, middle), lang, source);
+    const right = await translateBatch(batch.slice(middle), lang, source);
+    return left.concat(right);
+  }
 }
 
 async function translateTexts(texts, lang, { source = 'auto', chunkSize = MAX_CHUNK } = {}) {
@@ -111,8 +149,8 @@ async function translateTexts(texts, lang, { source = 'auto', chunkSize = MAX_CH
   let current = [];
   let size = 0;
   for (const text of missing) {
-    const cost = text.length + SEP.length;
-    if (current.length && size + cost > chunkSize) {
+    const cost = text.length + 8;
+    if (current.length && (size + cost > chunkSize || current.length >= MAX_ITEMS)) {
       chunks.push(current);
       current = [];
       size = 0;
@@ -123,29 +161,10 @@ async function translateTexts(texts, lang, { source = 'auto', chunkSize = MAX_CH
   if (current.length) chunks.push(current);
 
   for (const chunk of chunks) {
-    let translatedParts = null;
-    try {
-      const joined = chunk.join(SEP);
-      const translated = await requestTranslate(joined, lang, source);
-      const parts = translated.split(/\s*\[§§§\]\s*/);
-      if (parts.length === chunk.length) translatedParts = parts.map((part) => part.trim());
-    } catch (error) {
-      console.warn(`  ! batch failed: ${error.message}`);
-    }
-    if (!translatedParts) {
-      translatedParts = [];
-      for (const text of chunk) {
-        try {
-          translatedParts.push(await requestTranslate(text, lang, source));
-        } catch (error) {
-          console.warn(`  ! string failed: ${error.message}`);
-          translatedParts.push('');
-        }
-      }
-    }
+    const translated = await translateBatch(chunk, lang, source);
     chunk.forEach((text, index) => {
-      const translated = translatedParts[index];
-      if (translated && translated.trim()) data[cacheKey(lang, text)] = translated.trim();
+      const value = translated[index];
+      if (value && value.trim()) data[cacheKey(lang, text)] = value.trim();
     });
     dirty = true;
     requestsSinceSave += 1;

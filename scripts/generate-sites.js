@@ -37,41 +37,302 @@ function svgBrandStrip(brand, accent) {
 
 function articleTemplate(site, i) {
   const topics = site.topics;
+  const firstTopic = topics[0] || 'РУБРИКА';
+  const secondTopic = topics[1] || '';
+  const thirdTopic = topics[2] || '';
+  const fourthTopic = topics[3] || '';
+  const isRu = site.directory.startsWith('sites/') && !site.directory.endsWith('.com');
+  const brandName = site.brand;
+  const authorName = site.author;
+
+  const isHome = site.theme === 'home';
+  const isFinance = site.slug.includes('finans') || site.slug.includes('finance');
+  const isLegal = site.slug.includes('yur') || site.slug.includes('attorney');
+  const isMedical = site.slug.includes('stomat') || site.slug.includes('dental');
+  const isInsurance = site.slug.includes('auto-insurance') || site.slug.includes('auto_ins');
+  const isCrypto = site.slug.includes('kripto') || site.slug.includes('crypto');
+  const isRealEstate = site.slug.includes('nedvizh') || site.slug.includes('real-estate');
+  const isTravel = site.slug.includes('puti') || site.slug.includes('travel');
+  const isHosting = site.slug.includes('hosting') || site.slug.includes('cloud-hosting');
+  const isAuto = site.slug.includes('avto') || site.slug.includes('auto-');
+  const isRepair = site.slug.includes('remont') || site.slug.includes('home-repair');
+  const isBuilding = site.slug.includes('stroy') || site.slug.includes('building');
+
+  const ruIntro = {
+    home: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем ключевые вопросы, даём практические советы и честные ограничения.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны под аудиторию, которая ищет практические советы и честные ограничения.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте анонсы и переходите к разделам через навигацию.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.'] }
+      ]
+    },
+    finance: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем кредиты, вклады, ипотеку и другие финансовые инструменты с акцентом на реальные условия и риски.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые хотят разобраться в личных финансах без скрытых платежей и обмана.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте обзоры условий банков и МФО, сравнивайте ставки и комиссии.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются финансовыми рекомендациями. Перед заключением кредитного договора проконсультируйтесь с финансовым консультантом или представителем банка.'] }
+      ],
+      faqExtra: [
+        { question: 'Что такое эффективная процентная ставка?', answer: 'Это ставка с учётом всех комиссий и платежей по кредиту, которая показывает реальную переплату за год использования средств.' },
+        { question: 'Нужно ли страхование при оформлении кредита?', answer: 'Страхование может быть обязательным или опциональным в зависимости от условий банка и типа кредита. Уточняйте в договоре перед подписанием.' }
+      ]
+    },
+    legal: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем гражданские и трудовые споры, налоги, защиту прав потребителей и судебную практику.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые ищут практические советы по гражданскому и трудовому праву.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте разборы статей кодексов и шаблоны документов.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются юридическими рекомендациями. Перед важными решениями проконсультируйтесь с квалифицированным юристом.'] }
+      ],
+      faqExtra: [
+        { question: 'Нужен ли юрист для составления договора?', answer: 'Для простых сделок можно использовать шаблоны, но для сложных или с высокой стоимостью лучше проконсультироваться с квалифицированным юристом.' },
+        { question: 'Где найти судебную практику по спору?', answer: 'Решения судов публикуются на официальных сайтах судов общей юрисдикции и арбитражных судов в открытых реестрах судебных актов.' }
+      ]
+    },
+    medical: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем лечение зубов, имплантацию, гигиену полости рта и другие стоматологические вопросы.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые заботятся о здоровье зубов и полости рта.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте советы по лечению и профилактике заболеваний зубов.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются медицинскими рекомендациями. Перед лечением проконсультируйтесь со стоматологом или другим квалифицированным врачом.'] }
+      ],
+      faqExtra: [
+        { question: 'Как часто нужно посещать стоматолога?', answer: 'Профилактический осмотр рекомендуется проходить не реже одного раза в полгода, даже если нет явных жалоб.' },
+        { question: 'Нужен ли рентген перед лечением зуба?', answer: 'Рентген может потребоваться для диагностики скрытых заболеваний и планирования лечения, решение принимает врач после осмотра.' }
+      ]
+    },
+    insurance: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем автострахование, полисы, страховые случаи и способы wybor оптимального покрытия.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для водителей и владельцев автомобилей, которые ищут подходящую страховку.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте сравнения полисов и советы по оформлению страховки.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются страховыми рекомендациями. Перед оформлением полиса проконсультируйтесь с представителем страховой компании.'] }
+      ],
+      faqExtra: [
+        { question: 'Что такое франшиза в автостраховании?', answer: 'Франшиза — это часть ущерба, которую страхователь оплачивает самостоятельно перед выплатой страховой компанией.' },
+        { question: 'Можно ли оформить ОСАГО онлайн?', answer: 'Да, многие страховые компании предлагают оформление ОСАГО через официальный сайт с электронной подписью.' }
+      ]
+    },
+    crypto: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем биткоин, альткоины, трейдинг и инвестиционные риски без обещаний быстрой прибыли.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые хотят разобраться в криптовалютах и инвестициях без обещаний золотых гор.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте обзоры монет, кошельков и стратегий инвестирования.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются инвестиционными рекомендациями. Криптовалюты — высокорисковый актив, перед вложением проконсультируйтесь с финансовым консультантом.'] }
+      ],
+      faqExtra: [
+        { question: 'Что такое биткоин простыми словами?', answer: 'Биткоин — это децентрализованная цифровая валюта, которая работает без центрального банка или единственного администратора.' },
+        { question: 'Безопасно ли хранить криптовалюту на бирже?', answer: 'Хранение на бирже удобно для торговли, но для долгосрочного хранения рекомендуются личные кошельки с контролируемыми приватными ключами.' }
+      ]
+    },
+    realEstate: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем аренду, покупку, ипотеку и оформление сделок с недвижимостью.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые ищут жильё, планируют покупку или сдачу в аренду.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте сравнения условий ипотеки и советы по оформлению сделок.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются рекомендациями по недвижимости. Перед сделкой проконсультируйтесь с риелтором или юристом.'] }
+      ],
+      faqExtra: [
+        { question: 'Нужен ли риелтор для аренды квартиры?', answer: 'Можно арендовать напрямую у собственника, но риелтор помогает оформить договор и проверить документы собственника.' },
+        { question: 'Какие документы нужны для ипотеки?', answer: 'Обычно требуются паспорт, справка о доходах, трудовая книжка и документы на недвижимость, точный список уточняется в банке.' }
+      ]
+    },
+    travel: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем подбор туров, отели, авиабилеты и советы по отдыху.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые планируют поездки и ищут способы отдохнуть без переплат.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте обзоры отелей и советы по выбору направления.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются рекомендациями по путешествиям. Перед поездкой уточняйте актуальную информацию у перевозчиков и отелей.'] }
+      ],
+      faqExtra: [
+        { question: 'Нужен ли виза для поездки?', answer: 'Зависит от страны назначения и гражданства путешественника, уточняйте требования в консульстве или посольстве заранее.' },
+        { question: 'Как сэкономить на авиабилетах?', answer: 'Покупайте билеты заранее, сравнивайте цены на разных агрегаторах и будьте гибкими в датах вылета.' }
+      ]
+    },
+    hosting: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем выбор хостинга, настройку серверов и безопасность сайтов.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые ищут надёжный хостинг и способы защиты сайта.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте сравнения тарифов и инструкции по настройке сервера.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются техническими рекомендациями. Перед настройкой сервера проконсультируйтесь с системным администратором.'] }
+      ],
+      faqExtra: [
+        { question: 'Что такое VPS хостинг?', answer: 'VPS — виртуальный выделенный сервер, который даёт больше контроля и ресурсов, чем обычный_shared_ хостинг.' },
+        { question: 'Нужен ли SSL-сертификат для сайта?', answer: 'Да, SSL-сертификат шифрует соединение и необходим для безопасной передачи данных, особенно для интернет-магазинов и форм обратной связи.' }
+      ]
+    },
+    auto: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем выбор автомобиля, обслуживание и страхование.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для владельцев автомобилей и тех, кто планирует покупку машины.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте обзоры машин и советы по обслуживанию.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются автомобильными рекомендациями. Перед покупкой проконсультируйтесь с дилером или механиком.'] }
+      ],
+      faqExtra: [
+        { question: 'Как часто нужно менять масло в двигателе?', answer: 'Интервал замены масла зависит от производителя автомобиля и условий эксплуатации, обычно от 10 000 до 15 000 километров.' },
+        { question: 'Нужен ли техосмотр перед оформлением страховки?', answer: 'Для оформления ОСАГО диагностическая карта может потребоваться в зависимости от возраста автомобиля и правил страховой компании.' }
+      ]
+    },
+    repair: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем ремонт квартиры, выбор материалов и технологии отделки.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для тех, кто планирует ремонт и хочет избежать типичных ошибок.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте инструкции по отделочным работам и подбору материалов.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются строительными рекомендациями. Перед началом работ проконсультируйтесь с прорабом или специалистом.'] }
+      ],
+      faqExtra: [
+        { question: 'Нужен ли проект перед ремонтом квартиры?', answer: 'Для небольшого косметического ремонта проект не обязателен, но для перепланировки или замены инженерных систем требуется проект и согласование.' },
+        { question: 'Как выбрать надёжного прораба?', answer: 'Ищите рекомендации, смотрите портфолио завершённых объектов и заключайте официальный договор с чёткими сроками и стоимостью.' }
+      ]
+    },
+    building: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем строительные материалы, цены и область применения.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для тех, кто строит или ремонтирует и хочет подобрать подходящие материалы.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте сравнения материалов и советы по выбору.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются строительными рекомендациями. Перед покупкой уточняйте характеристики у производителя или поставщика.'] }
+      ],
+      faqExtra: [
+        { question: 'Какой цемент лучше для фундамента?', answer: 'Выбор цемента зависит от нагрузки, условий эксплуатации и марки бетона, уточняйте у инженера или технолога строительства.' },
+        { question: 'Нужен ли утеплитель для стены?', answer: 'Необходимость утепления зависит от климата, материала стен и требований к энергоэффективности здания.' }
+      ]
+    },
+    tech: {
+      title: `Введение: о чём журнал ${brandName}`,
+      seoTitle: `${site.title} — введение и обзор тем`,
+      excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем цифровую безопасность, выбор техники и настройку сетей.`,
+      sections: [
+        { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны для читателей, которые ищут практические советы по цифровой безопасности и технике.'] },
+        { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.slice(0, 4) },
+        { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте обзоры устройств и инструкции по настройке.'] },
+        { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
+        { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
+        { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
+        { heading: 'Ограничения', paragraphs: ['Материалы носят ознакомительный характер и не являются техническими рекомендациями. Перед изменением настроек проконсультируйтесь со специалистом.'] }
+      ],
+      faqExtra: [
+        { question: 'Нужен ли антивирус на смартфоне?', answer: 'Современные смартфоны имеют встроенную защиту, но дополнительное антивирусное приложение может быть полезно при установке приложений из неизвестных источников.' },
+        { question: 'Как выбрать надёжный пароль?', answer: 'Используйте комбинацию из букв, цифр и символов длиной не менее 12 знаков, не повторяйте пароли на разных сервисах.' }
+      ]
+    }
+  };
+
+  const template = isFinance ? ruIntro.finance
+    : isLegal ? ruIntro.legal
+    : isMedical ? ruIntro.medical
+    : isInsurance ? ruIntro.insurance
+    : isCrypto ? ruIntro.crypto
+    : isRealEstate ? ruIntro.realEstate
+    : isTravel ? ruIntro.travel
+    : isHosting ? ruIntro.hosting
+    : isAuto ? ruIntro.auto
+    : isRepair ? ruIntro.repair
+    : isBuilding ? ruIntro.building
+    : ruIntro.tech;
+
+  const faq = [
+    { question: 'О чём этот журнал?', answer: site.description },
+    { question: 'Кто пишет материалы?', answer: `Редактор ${authorName} и приглашённые авторы. Каждый текст проверяется перед публикацией.` },
+    { question: 'Есть ли на сайте реклама?', answer: 'Рекламные блоки помечены словом «Реклама» и загружаются только после вашего согласия.' }
+  ];
+  if (template.faqExtra) faq.push(...template.faqExtra);
+
   return {
     slug: `intro-${site.slug}`,
-    category: topics[0] || 'РУБРИКА',
-    title: `Введение: о чём этот журнал`,
-    seoTitle: `${site.title} — введение и обзор тем`,
+    category: firstTopic,
+    title: template.title,
+    seoTitle: template.seoTitle,
     seoDescription: site.seoDescription,
-    excerpt: `Краткое введение в тематику журнала ${site.title}. Разбираем ключевые вопросы, даём практические советы и честные ограничения.`,
+    excerpt: template.excerpt,
     readingTime: '6 минут',
-    datePublished: date,
-    dateModified: date,
+    datePublished: new Date().toISOString().slice(0, 10),
+    dateModified: new Date().toISOString().slice(0, 10),
     image: '/assets/hero.svg',
     imageAlt: `Обложка журнала ${site.title}`,
-    faq: [
-      { question: 'О чём этот журнал?', answer: site.description },
-      { question: 'Кто пишет материалы?', answer: `Редактор ${site.author.name} и приглашённые авторы. Каждый текст проверяется перед публикацией.` },
-      { question: 'Есть ли на сайте реклама?', answer: 'Рекламные блоки помечены словом «Реклама» и загружаются только после вашего согласия.' }
-    ],
-    sections: [
-      { heading: 'О журнале', paragraphs: [site.description, 'Материалы подобраны под аудиторию, которая ищет практические советы и честные ограничения.'] },
-      { heading: 'Рубрики', paragraphs: [topics.slice(0, 3).join(', ') + '.'], list: topics.map((t) => t) },
-      { heading: 'Как пользоваться сайтом', paragraphs: ['Открывайте статьи из главной страницы, читайте анонсы и переходите к разделам через навигацию.'] },
-      { heading: 'Реклама и партнёрство', paragraphs: ['Платные размещения маркируются согласно требованиям закона о рекламе. Партнёрские ссылки имеют rel="sponsored nofollow".'] },
-      { heading: 'Контакты', paragraphs: ['Пишите через форму на странице /contacts. Отвечаем в рабочие дни.'] },
-      { heading: 'Политика конфиденциальности', paragraphs: ['Мы не храним лишних персональных данных. Подробнее — на странице /privacy.'] },
-      { heading: 'Ограничения', paragraphs: ['Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.'] }
-    ]
+    faq,
+    sections: template.sections
   };
 }
 
 const variantMap = {
-  home: 'v1', technology: 'v2', 'finans-kredit': 'v3', 'yur-pravo': 'v4', 'remont-kvartir': 'v5',
-  'avto-blog': 'v6', stomatologiya: 'v7', 'nedvizhimost-gid': 'v8', 'puti-putevki': 'v9',
-  'web-hosting': 'v10', 'kripto-invest': 'v11', 'stroy-materialy': 'v12', 'finance-loans': 'v13',
-  'attorney-services': 'v14', 'home-repair': 'v15', 'auto-insurance': 'v16', 'dental-care': 'v17',
-  'real-estate-rent': 'v18', 'travel-guide': 'v19', 'cloud-hosting': 'v20', 'crypto-trading': 'v21',
+  home: 'v1', technology: 'v2', 'remont-kvartir': 'v5',
+  'avto-blog': 'v6', 'nedvizhimost-gid': 'v8', 'puti-putevki': 'v9',
+  'web-hosting': 'v10', 'stroy-materialy': 'v12', 'home-repair': 'v15',
+  'real-estate-rent': 'v18', 'travel-guide': 'v19', 'cloud-hosting': 'v20',
   'building-supplies': 'v22',
 };
 const tokenMap = {
@@ -104,26 +365,6 @@ function getVariant(slug, index) {
 }
 
 const sites = [
-  { host: 'finans-kredit.ru', directory: 'sites/finans-kredit', slug: 'finans-kredit', theme: 'home',
-    title: 'Финансы и кредиты: взять займ выгодно', brand: 'ФИНАНСЫ КРЕДИТ',
-    tagline: 'Честные обзоры кредитов, вкладов и ипотеки без скрытых платежей',
-    description: 'Журнал о личных финансах: как выбрать кредит, вклад или ипотеку, избежать переплаты и не попасть на мошенников.',
-    seoTitle: 'Финансы и кредиты: обзор условий банков и МФО',
-    seoDescription: 'Сравниваем кредиты, вклады и ипотеку: реальные ставки, скрытые комиссии, советы заёмщикам.',
-    topics: ['Кредиты', 'Вклады', 'Ипотека', 'Кредитные карты'],
-    author: 'Евгений Соколов, финансовый журналист', accent: '#1f6feb', letter: 'Ф',
-    accentColor: '#1f6feb',
-  },
-  { host: 'yur-pravo.ru', directory: 'sites/yur-pravo', slug: 'yur-pravo', theme: 'home',
-    title: 'Юридическая помощь: права, законы, налоги', brand: 'ЮР ПРАВО',
-    tagline: 'Практические советы юриста по гражданским и трудовым спорам',
-    description: 'Юридический журнал: защита прав потребителей, трудовые споры, налоги, оформление документов и судебная практика.',
-    seoTitle: 'Юридическая помощь онлайн: права, законы и налоги',
-    seoDescription: 'Советы юриста по гражданскому праву, трудовым спорам и налогам. Разборы судебной практики и шаблоны документов.',
-    topics: ['Гражданское право', 'Трудовые споры', 'Налоги', 'Защита потребителей'],
-    author: 'Мария Орлова, юрист', accent: '#0b5ed6', letter: 'Ю',
-    accentColor: '#0b5ed6',
-  },
   { host: 'remont-kvartir.ru', directory: 'sites/remont-kvartir', slug: 'remont-kvartir', theme: 'home',
     title: 'Ремонт квартиры без ошибок: материалы и технологии', brand: 'РЕМОНТ КВАРТИР',
     tagline: 'Пошаговые инструкции по ремонту: отделка, сантехника, электрика',
@@ -143,16 +384,6 @@ const sites = [
     topics: ['Выбор авто', 'Обслуживание', 'Страхование', 'Запчасти'],
     author: 'Дмитрий Кузнецов, автоэксперт', accent: '#1d4ed8', letter: 'А',
     accentColor: '#1d4ed8',
-  },
-  { host: 'stomatologiya.ru', directory: 'sites/stomatologiya', slug: 'stomatologiya', theme: 'home',
-    title: 'Стоматология: лечение зубов, имплантация, гигиена', brand: 'СТОМАТОЛОГИЯ',
-    tagline: 'Здоровые зубы: лечение, импланты, отбеливание и уход',
-    description: 'Стоматологический журнал: лечение зубов, имплантация, отбеливание, гигиена полости рта и стоматология для детей.',
-    seoTitle: 'Стоматология: лечение зубов и имплантация',
-    seoDescription: 'Как вылечить зубы, поставить имплант, отбеливание и гигиена полости рта. Советы стоматологов и цены на услуги.',
-    topics: ['Лечение зубов', 'Имплантация', 'Отбеливание', 'Детская стоматология'],
-    author: 'Елена Васильева, стоматолог', accent: '#059669', letter: 'С',
-    accentColor: '#059669',
   },
   { host: 'nedvizhimost-gid.ru', directory: 'sites/nedvizhimost-gid', slug: 'nedvizhimost-gid', theme: 'home',
     title: 'Недвижимость: аренда, покупка, ипотека, сдача', brand: 'НЕДВИЖИМОСТЬ ГИД',
@@ -184,16 +415,6 @@ const sites = [
     author: 'Игорь Морозов, системный администратор', accent: '#2563eb', letter: 'В',
     accentColor: '#2563eb',
   },
-  { host: 'kripto-invest.ru', directory: 'sites/kripto-invest', slug: 'kripto-invest', theme: 'technology',
-    title: 'Криптовалюты и инвестиции: биткоин, трейдинг, портфель', brand: 'КРИПТО ИНВЕСТ',
-    tagline: 'Биткоин, альткоины и инвестиции: разбор без обещаний золотых гор',
-    description: 'Журнал о криптовалютах и инвестициях: биткоин, трейдинг, инвестиционный портфель, кошельки и честные риски.',
-    seoTitle: 'Криптовалюты и инвестиции: биткоин и трейдинг',
-    seoDescription: 'Криптовалюты, биткоин, трейдинг и инвестиционный портфель: обзор рисков и инструментов без обещаний быстрой прибыли.',
-    topics: ['Биткоин', 'Трейдинг', 'Инвестиции', 'Кошельки'],
-    author: 'Артём Васильев, криптоаналитик', accent: '#f59e0b', letter: 'К',
-    accentColor: '#f59e0b',
-  },
   { host: 'stroy-materialy.ru', directory: 'sites/stroy-materialy', slug: 'stroy-materialy', theme: 'home',
     title: 'Строительные материалы: цены, характеристики, применение', brand: 'СТРОЙ МАТЕРИАЛЫ',
     tagline: 'Выбор цемента, кирпича, утеплителя и кровли для строительства',
@@ -205,26 +426,6 @@ const sites = [
     accentColor: '#b45309',
   },
   // --- .com (10) ---
-  { host: 'finance-loans.com', directory: 'sites/finance-loans', slug: 'finance-loans', theme: 'home',
-    title: 'Finance & Loans: credit, loans, personal finance guide', brand: 'FINANCE LOANS',
-    tagline: 'Honest reviews of loans, credit cards and mortgages without hidden fees',
-    description: 'A personal finance journal: how to choose a loan, deposit or mortgage, avoid overpayment and not fall for scams.',
-    seoTitle: 'Finance and loans: bank and lender terms review',
-    seoDescription: 'We compare loans, deposits and mortgages: real rates, hidden fees, borrower tips.',
-    topics: ['Personal Loans', 'Credit Cards', 'Mortgages', 'Savings'],
-    author: 'James Carter, financial editor', accent: '#1f6feb', letter: 'F',
-    accentColor: '#1f6feb',
-  },
-  { host: 'attorney-services.com', directory: 'sites/attorney-services', slug: 'attorney-services', theme: 'home',
-    title: 'Attorney Services: legal help, contracts, rights protection', brand: 'ATTORNEY SERVICES',
-    tagline: 'Practical lawyer advice for civil and labour disputes',
-    description: 'A legal journal: consumer rights protection, labour disputes, taxes, document drafting and case law reviews.',
-    seoTitle: 'Attorney services: legal help, laws and taxes',
-    seoDescription: 'Lawyer advice on civil law, labour disputes and taxes. Case law reviews and document templates.',
-    topics: ['Family Law', 'Business Law', 'Contracts', 'Consumer Rights'],
-    author: 'Sarah Mitchell, attorney', accent: '#0b5ed6', letter: 'A',
-    accentColor: '#0b5ed6',
-  },
   { host: 'home-repair.com', directory: 'sites/home-repair', slug: 'home-repair', theme: 'home',
     title: 'Home Repair: renovation, materials, DIY guides', brand: 'HOME REPAIR',
     tagline: 'Step-by-step renovation guides: finishing, plumbing, electrical',
@@ -234,26 +435,6 @@ const sites = [
     topics: ['Plumbing', 'Electrical', 'Painting', 'Flooring'],
     author: 'Michael Torres, contractor', accent: '#0ea5e9', letter: 'H',
     accentColor: '#0ea5e9',
-  },
-  { host: 'auto-insurance.com', directory: 'sites/auto-insurance', slug: 'auto-insurance', theme: 'home',
-    title: 'Auto Insurance: compare policies, claims, car coverage', brand: 'AUTO INSURANCE',
-    tagline: 'Honest car reviews, maintenance costs and insurance choice',
-    description: 'A car journal: how to choose a car, maintenance costs, how to arrange insurance and not overpay when buying.',
-    seoTitle: 'Auto insurance: policies, claims and car coverage',
-    seoDescription: 'Car reviews, maintenance costs, auto insurance choice and advice for used and new car buyers.',
-    topics: ['Liability', 'Collision', 'Comprehensive', 'Claims'],
-    author: 'Robert Chen, insurance advisor', accent: '#1d4ed8', letter: 'A',
-    accentColor: '#1d4ed8',
-  },
-  { host: 'dental-care.com', directory: 'sites/dental-care', slug: 'dental-care', theme: 'home',
-    title: 'Dental Care: teeth whitening, implants, oral hygiene', brand: 'DENTAL CARE',
-    tagline: 'Healthy teeth: treatment, implants, whitening and care',
-    description: 'A dental journal: tooth treatment, implantation, whitening, oral hygiene and pediatric dentistry.',
-    seoTitle: 'Dental care: tooth treatment and implantation',
-    seoDescription: 'How to treat teeth, get an implant, whitening and oral hygiene. Dentist tips and service prices.',
-    topics: ['Whitening', 'Implants', 'Cleaning', 'Orthodontics'],
-    author: 'Dr. Lisa Wong, dentist', accent: '#059669', letter: 'D',
-    accentColor: '#059669',
   },
   { host: 'real-estate-rent.com', directory: 'sites/real-estate-rent', slug: 'real-estate-rent', theme: 'home',
     title: 'Real Estate Rent: apartments, houses, leasing, mortgage', brand: 'REAL ESTATE RENT',
