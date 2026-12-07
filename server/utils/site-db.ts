@@ -189,8 +189,8 @@ export async function loadSiteForHostDb(host: string): Promise<{ site: any; host
     }
   }
 
-  if (!site && topic) {
-    const base = readPerTopicSite(topic)
+  if (!site && resolvedTopicSite) {
+    const base = readPerTopicSite(resolvedTopicSite)
     if (base) {
       site = { ...base }
       site.pages = {}
