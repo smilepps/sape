@@ -137,6 +137,14 @@ export async function loadSiteForHostDb(host: string): Promise<{ site: any; host
   const registry = await readRegistry()
   const candidates = candidatesForHost(hostname, registry)
   const topic = registryTopicForHost(hostname, registry)
+  // Файловый режим: определить тему по существующему каталогу sites/<topic>, если реестр не знает хост.
+  let resolvedTopicSite = topic
+  if (!resolvedTopicSite) {
+    for (const c of candidates) {
+      const dirName = c.replace('.localhost', '')
+      if (fs.existsSync(path.join('/app/sites', dirName, 'site.json'))) { resolvedTopicSite = dirName; break }
+    }
+  }
 
   const cached = siteCache.get(hostname)
   if (cached && Date.now() - cached.at < SITE_CACHE_TTL_MS) {
