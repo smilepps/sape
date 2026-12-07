@@ -1,10 +1,12 @@
 <template>
   <div>
+    <div v-if="homeComponent">
     <Suspense>
     <template #default>
       <component :is="homeComponent" v-if="homeComponent" />
     </template>
   </Suspense>
+  </div>
   <div v-else class="home-page" :class="`variant-${site?.layoutVariant || 'default'}`">
     <!-- ============ HERO ============ -->
     <section v-if="blockOn('hero')" class="home-hero">

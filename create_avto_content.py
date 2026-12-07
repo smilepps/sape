@@ -666,7 +666,7 @@ for art in articles:
                 for p_idx, para in enumerate(paragraphs):
                     if para.strip():
                         cur.execute("""
-                            INSERT INTO article_paragraphs (section_id, content, sort_order)
+                            INSERT INTO article_paragraphs (section_id, text, position)
                             VALUES (%s, %s, %s)
                             ON CONFLICT DO NOTHING
                         """, (section_id, para.strip(), p_idx))
@@ -676,7 +676,7 @@ for art in articles:
                     list_items = [line.strip() for line in section["content"].split('\n') if line.strip().startswith(('- ', '• '))]
                     for li_idx, item in enumerate(list_items):
                         cur.execute("""
-                            INSERT INTO article_section_items (section_id, content, sort_order)
+                            INSERT INTO article_section_items (section_id, text, position)
                             VALUES (%s, %s, %s)
                             ON CONFLICT DO NOTHING
                         """, (section_id, item[2:].strip(), li_idx))
@@ -712,7 +712,7 @@ for slug, faqs in faq_data.items():
         article_id = article_ids[slug]
         for idx, (q, a) in enumerate(faqs):
             cur.execute("""
-                INSERT INTO article_faqs (article_id, question, answer, sort_order)
+                INSERT INTO article_faqs (article_id, question, answer, position)
                 VALUES (%s, %s, %s, %s)
                 ON CONFLICT DO NOTHING
             """, (article_id, q, a, idx))
@@ -724,12 +724,12 @@ conn.commit()
 # ============================================================
 for slug, art_id in article_ids.items():
     art = next(a for a in articles if a["slug"] == slug)
-    for tag in art["tags"]:
+    for idx, tag in enumerate(art["tags"]):
         cur.execute("""
-            INSERT INTO article_tags (article_id, tag)
-            VALUES (%s, %s)
+            INSERT INTO article_tags (article_id, tag, position)
+            VALUES (%s, %s, %s)
             ON CONFLICT DO NOTHING
-        """, (art_id, tag))
+        """, (art_id, tag, idx))
 
 conn.commit()
 

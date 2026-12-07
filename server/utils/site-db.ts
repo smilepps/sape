@@ -260,8 +260,20 @@ export async function loadArticleForHost(
   const registry = await readRegistry()
   const topic = registryTopicForHost(hostname, registry)
   const candidates = candidatesForHost(hostname, registry)
+  // Файловый режим: определить тему по существующему каталогу sites/<topic>, если реестр не знает хост.
+  let resolvedTopic = topic
+  if (!resolvedTopic) {
+    for (const c of candidates) {
+      const dirName = c.replace('.localhost', '')
+      if (fs.existsSync(path.join('/app/sites', dirName, 'site.json'))) { resolvedTopic = dirName; break }
+    }
+  }
 
-  if (!slug) return { base: null, translation: null, host: hostname, topic }
+  if (!slug) return { base: null, translation: null, host: hostname, topic: resolvedTopic: resolvedTopic }
+
+  // Файловый fallback для локальных тем без записи в БД (sites/<topic>/articles/<slug>.json).
+  const diskArticle = readArticleFromDisk(resolvedTopic, slug)
+  if (diskArticle) return diskArticle
 
   // Один запрос: статья + перевод + разделы с абзацами/элементами + FAQ.
   const row = await dbQueryOne(
@@ -294,7 +306,7 @@ export async function loadArticleForHost(
     [slug, candidates],
   )
 
-  if (!row) return { base: null, translation: null, host: hostname, topic }
+  if (!row) return { base: null, translation: null, host: hostname, topic: resolvedTopic }
 
   const base = {
     slug,
@@ -322,5 +334,39 @@ export async function loadArticleForHost(
     faq: Array.isArray(row.faq) ? row.faq : [],
   }
 
-  return { base, translation: null, host: hostname, topic }
+  return { base, translation: null, host: hostname, topic: resolvedTopic }
+}
+
+/** Читает статью с диска (файловый режим тем без БД): sites/<topic>/articles/<slug>.json. */
+function readArticleFromDisk(topic: string | null, slug: string): { base: any; translation: null; host: string; topic: string } | null {
+  if (!topic) return null
+  const filePath = path.join('/app/sites', topic, 'articles', slug + '.json')
+  try {
+    if (!fs.existsSync(filePath)) return null
+    const a = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+    const base = {
+      slug,
+      type: a.type || '',
+      category: a.category || '',
+      categoryLabel: a.categoryLabel || '',
+      topic: a.topic || '',
+      topicLabel: a.topicLabel || '',
+      group: a.group || '',
+      hidden: a.hidden === true,
+      title: a.title || slug,
+      seoTitle: a.seoTitle || undefined,
+      seoDescription: a.seoDescription || undefined,
+      excerpt: a.excerpt || '',
+      image: a.image || '',
+      imageAlt: a.imageAlt || '',
+      datePublished: a.datePublished || '',
+      dateModified: a.dateModified || '',
+      sections: Array.isArray(a.sections) ? a.sections : [],
+      faq: Array.isArray(a.faq) ? a.faq : [],
+    }
+    return { base, translation: null, host: topic, topic }
+  }
+  catch {
+    return null
+  }
 }
