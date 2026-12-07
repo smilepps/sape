@@ -1,4 +1,0 @@
-# Авторизованные продавцы рекламного инвентаря (IAB ads.txt).
-# Рекламная сеть Яндекса (РСЯ). Замените render-media-0000000 на ваш media_id
-# из кабинета partner.yandex.ru -> Настройки -> Общие -> кнопка ads.txt.
-yandex.ru, render-media-0000000, DIRECT

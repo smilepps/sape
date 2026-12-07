@@ -9,8 +9,8 @@ declare module "nitropack/types" {
     '/api/ads': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/ads').default>>>>
     }
-    '/api/content/**': {
-      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/content/[...]').default>>>>
+    '/api/article/:slug': {
+      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/article/[slug]').default>>>>
     }
     '/api/likes': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/api/likes').default>>>>

@@ -44,18 +44,11 @@ const slug = String(route.params.slug || '')
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
-const lang = computed(() => site.value?.lang || 'en')
 
 const UI = {
-  en: { backHome: 'Home', readMore: 'Read article', empty: 'There are no articles in this section yet.' },
-  ru: { backHome: 'На главную', readMore: 'Читать статью', empty: 'В этом разделе пока нет статей.' },
-  es: { backHome: 'Inicio', readMore: 'Leer artículo', empty: 'Todavía no hay artículos en esta sección.' },
-  de: { backHome: 'Startseite', readMore: 'Artikel lesen', empty: 'In diesem Bereich gibt es noch keine Artikel.' },
-  fr: { backHome: 'Accueil', readMore: 'Lire l’article', empty: 'Cette rubrique ne contient pas encore d’articles.' },
-  zh: { backHome: '首页', readMore: '阅读文章', empty: '此栏目暂无文章。' },
-  ja: { backHome: 'ホーム', readMore: '記事を読む', empty: 'このセクションにはまだ記事がありません。' },
+backHome: 'На главную', readMore: 'Читать статью', empty: 'В этом разделе пока нет статей.'
 }
-const ui = computed(() => UI[lang.value] || UI.en)
+const ui = computed(() => UI)
 
 const category = computed(() => {
   const categories = site.value?.categories || site.value?.groups || []

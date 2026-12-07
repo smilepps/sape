@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /_sape/
-Disallow: /868f5a0e9fb6547
-
-Sitemap: https://xn----htbkafun0adjt5i.xn--p1ai/sitemap.xml

@@ -9,8 +9,8 @@ description: Исследует тренды (с учётом языка и зо
 - Корень: C:\ml\sape. Сайты: C:\ml\sape\sites\<slug>\.
 - Манифест: sites\<slug>\site.json (domain, canonicalUrl, author.name, title, brand, topics, groups, imageSettings, seo).
 - Статьи: sites\<slug>\articles\*.json.
-- Домен: config.json -> sites[] (host, directory) и/или site.json -> domain.
-- Картинки: генерируй через sd-cli.exe (stable-diffusion.cpp, FLUX.3 Image Klein, локально, без Docker): "F:\lm\flux3-cli\stable-diffusion.cpp\build\bin\Release\sd-cli.exe" --diffusion-model "F:\lm\flux3-cli\models\diffusion_models\flux-3-image-klein-UD-Q4_K_XL.gguf" --llm "F:\lm\flux3-cli\models\text_encoders\Qwen3-VL-4B-Instruct-Q8_0.gguf" --vae "F:\lm\flux3-cli\models\vae\ae.safetensors" -p "<prompt>" --cfg-scale 1.0 --steps 16 --sampling-method euler --offload-to-cpu -o "sites\<slug>\assets\<name>.webp"
+- Домен и тематика: PostgreSQL `site_registry` (`domain=topic`); `domain=NULL` — сайт без домена на `<topic>.localhost`. Per-topic файлы: `components/topic/<topic>/`.
+- Картинки: генерируй через `C:\ml\sape\scripts\gen-image.ps1` (stable-diffusion.cpp, FLUX.3 Image Klein, автовыбор `flux3-image-klein-Q8_0.gguf` или `UD-Q4_K_XL`, локально, без Docker): `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" -Prompt "<prompt>" -Output "sites\<slug>\assets\<name>.webp" -Steps 16 -NoSvgFallback -CompressionQuality 100`.
 - Проверка: node scripts/validate-content.js.
 
 ШАГ 1. ЯЗЫК И ЗОНА САЙТА.
@@ -48,7 +48,7 @@ description: Исследует тренды (с учётом языка и зо
 ПРИОРИТЕТ ИСТОЧНИКОВ: 1) Вордстат/GTrends → «Похожие запросы» (главный, реальный спрос); 2) Вебмастер/GSC (расширение существующих показов); 3) Конкуренты в топе (структура и пробелы); 4) Вопросы людей (подсказки, «люди также спрашивают», форумы) → FAQ и подзаголовки. Остальные — вспомогательные.
 
 ШАГ 3. ВЫБОР САЙТА.
-- Только сайты с привязанным доменом (host непустой в config.json ИЛИ domain заполнен в site.json).
+- Только сайты с привязанным доменом (в `.env` `SITES` для тематики указан непустой домен).
 - Статья пишется и РАЗМЕЩАЕТСЯ (публикуется) ТОЛЬКО на сайте с привязанным доменом. На сайтах без домена не пишем и не публикуем.
 - Выбери сайт с НАИМЕНЬШИМ объёмом контента: число статей в sites\<slug>\articles\*.json; при равенстве — меньшее суммарное число слов.
 - Если сайт не подходит под тренд (язык/зона/тематика) — возьми следующий по объёму.
@@ -59,7 +59,7 @@ description: Исследует тренды (с учётом языка и зо
 
 ШАГ 5. КАРТИНКИ.
 - Сгенерируй 1 обложку + 2–4 внутренние иллюстрации:
-  python scripts/generate-images.py --site <slug> --name <slug>-cover --prompt "<конкретный оригинальный промпт>" (имена: нижний регистр, латиница/цифры/дефис). Проверь наличие .webp в assets.
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" -Prompt "<конкретный оригинальный промпт>" -Output "C:\ml\sape\sites\<slug>\assets\<slug>-cover.webp" -Steps 16 -NoSvgFallback -CompressionQuality 100 (имена: нижний регистр, латиница/цифры/дефис). Проверь наличие .webp в assets.
 
 ШАГ 6. НАПИСАНИЕ СТАТЬИ (JSON) + SEO-ОПТИМИЗАЦИЯ.
 - Создай sites\<slug>\articles\<slug>.json строго по схеме существующих статей:
@@ -101,6 +101,6 @@ description: Исследует тренды (с учётом языка и зо
 
 ОГРАНИЧЕНИЯ:
 - Не трогай другие статьи и не ломай контент.
-- Не выдумывай домен — бери реальный из site.json/config.json.
+- Не выдумывай домен — бери реальный домен из PostgreSQL `site_registry`.
 - Не публикуй статьи на сайты без привязанного домена.
 - Если статья по тренду уже есть — сообщи и предложи следующий вариант, без дублей.

@@ -47,35 +47,6 @@
           </span>
         </button>
 
-        <!-- Language switcher button with dropdown (skipped for technology site) -->
-        <button
-          v-if="!isTechnologySite"
-          ref="langBtnRef"
-          class="lang-switch-btn"
-          type="button"
-          :aria-label="ui.langSwitcher || 'Язык / Language'"
-          @click="toggleLangMenu"
-        >
-          <span class="lang-current">{{ currentLang.toUpperCase() }}</span>
-          <span class="lang-arrow">▾</span>
-        </button>
-        <div
-          v-if="!isTechnologySite && langMenuOpen"
-          ref="langMenuRef"
-          class="lang-menu flyout"
-        >
-          <button
-            v-for="lang in supportedLangs"
-            :key="lang.code"
-            class="lang-menu-item"
-            :class="{ active: lang.code === currentLang }"
-            @click="selectLang(lang.code)"
-          >
-            <span class="lang-item-label">{{ lang.label }}</span>
-            <span v-if="lang.code === currentLang" class="lang-item-check">✓</span>
-          </button>
-        </div>
-
         <!-- Support button with flyout -->
         <button
           ref="supportBtnRef"
@@ -91,8 +62,8 @@
           v-if="supportMenuOpen"
           class="support-menu flyout"
         >
-          <a href="/about" class="flyout-item">{{ ui.aboutTitle }}</a>
-          <a href="/contacts" class="flyout-item">{{ ui.contactsTitle }}</a>
+          <a v-if="sitePages.about" href="/about" class="flyout-item">О проекте</a>
+          <a v-if="sitePages.contacts" href="/contacts" class="flyout-item">Контакты</a>
         </div>
       </div>
     </div>
@@ -102,33 +73,21 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useUi } from '@/composables/useUi'
-import { useLang } from '@/composables/useLang'
 import { useTheme } from '@/composables/useTheme'
 
 const props = defineProps({
   site: { type: Object, default: null },
   dark: { type: Boolean, default: false },
-  currentLang: { type: String, default: 'en' },
 })
 
 const { ui } = useUi()
-const { supportedLangs } = useLang()
 const { isDark, toggleTheme } = useTheme()
 
 const localDark = computed(() => isDark.value)
-const isTechnologySite = computed(() => {
-  const slug = props.site?.slug || ''
-  const domain = props.site?.domain || ''
-  const zone = props.site?.zone || ''
-  const russianOnly = domain.endsWith('.ru') || domain.endsWith('.xn--p1ai') || zone === 'ru'
-  return slug === 'technology' || domain === 'web-smile.ru' || russianOnly
-})
 
-const langMenuOpen = ref(false)
 const supportMenuOpen = ref(false)
+const sitePages = computed(() => (props.site && props.site.pages) || {})
 
-const langBtnRef = ref(null)
-const langMenuRef = ref(null)
 const supportBtnRef = ref(null)
 const supportMenuRef = ref(null)
 const themeBtnRef = ref(null)
@@ -142,35 +101,13 @@ const navItems = computed(() => {
   }))
 })
 
-const toggleLangMenu = () => {
-  langMenuOpen.value = !langMenuOpen.value
-  if (langMenuOpen.value) supportMenuOpen.value = false
-}
-
-const closeLangMenu = () => { langMenuOpen.value = false }
-
-const selectLang = (lang) => {
-  document.cookie = `lang=${lang};path=/;max-age=31536000;SameSite=Lax`
-  window.location.reload()
-}
-
 const toggleSupportMenu = () => {
   supportMenuOpen.value = !supportMenuOpen.value
-  if (supportMenuOpen.value) langMenuOpen.value = false
 }
 
 const closeSupportMenu = () => { supportMenuOpen.value = false }
 
 const handleClickOutside = (event) => {
-  if (
-    langMenuOpen.value &&
-    langMenuRef.value &&
-    !langMenuRef.value.contains(event.target) &&
-    langBtnRef.value &&
-    !langBtnRef.value.contains(event.target)
-  ) {
-    langMenuOpen.value = false
-  }
   if (
     supportMenuOpen.value &&
     supportMenuRef.value &&
@@ -340,40 +277,6 @@ body.dark .switch-appearance-moon {
   opacity: 1;
 }
 
-/* Language switcher button */
-.lang-switch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: var(--ds-bg, #ffffff);
-  border: 1px solid var(--ds-line, #e5e7eb);
-  border-radius: 6px;
-  color: var(--ds-ink, #111827);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.lang-switch-btn:hover {
-  border-color: var(--ds-accent, #42b883);
-}
-
-.lang-switch-btn:focus {
-  outline: 2px solid var(--ds-accent, #42b883);
-  outline-offset: 2px;
-}
-
-.lang-current {
-  font-variant: small-caps;
-}
-
-.lang-arrow {
-  font-size: 10px;
-  line-height: 1;
-}
-
 /* Support button */
 .support-btn {
   display: inline-flex;
@@ -424,41 +327,8 @@ body.dark .switch-appearance-moon {
   }
 }
 
-.lang-menu {
-  min-width: 200px;
-}
-
 .support-menu {
   min-width: 150px;
-}
-
-.lang-menu-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 8px 16px;
-  background: none;
-  border: none;
-  color: var(--ds-ink, #111827);
-  font-size: 13px;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-}
-
-.lang-menu-item:hover {
-  background: var(--ds-accent-soft, #dcfce7);
-  color: var(--ds-accent, #42b883);
-}
-
-.lang-menu-item.active {
-  color: var(--ds-accent, #42b883);
-  font-weight: 600;
-}
-
-.lang-item-check {
-  font-size: 11px;
 }
 
 .flyout-item {

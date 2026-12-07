@@ -45,7 +45,7 @@ description: "Полный цикл работы с контентом SAPE: в�
 3. **Исследование (рекомендуемо, не обязательно).** По возможности прочитай `scripts/research-first.md`, найди актуальный тренд в интернете по тематике сайта, используй websearch/webfetch, проверь даты/версии, предпочитай 2 авторитетных источника. Составляй план до текста, если делаешь исследование. Если исследование не проведено, не называй статью research-backed и не утверждай неподтверждённые факты; обычный материал можно публиковать без research-first, но без выдумывания фактов, источников, дат, отзывов.
 4. **Изображения.** Сгенерируй обложку и внутренние изображения:
 
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" -Prompt "<prompt>" -Output "sites\<slug>\assets\<name>.webp" -Coexist
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\ml\sape\scripts\gen-image.ps1" -Prompt "<prompt>" -Output "sites\<slug>\assets\<name>.webp" -Coexist -NoSvgFallback -CompressionQuality 100
 
    В промпте: без `no text`, `no watermark`, `no lettering`; минималистичный плоский вектор, чистые геометрические формы, тёмный фон. Проверь файлы визуально.
 5. **JSON.** Открой 1–2 свежие статьи сайта и повтори их фактическую схему; сверься с `SITE_SPEC.md` §3. Поля не выдумывай. `datePublished`/`dateModified` — реальные; `dateModified` обновляй только при реальной правке. Если шаблон поддерживает `sources`, заполни массив; иначе добавь ссылки в текст/раздел «Источники».

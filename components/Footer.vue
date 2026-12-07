@@ -35,16 +35,28 @@ const props = defineProps({
 
 const { ui } = useUi()
 
+const PAGE_LINK_LABELS = {
+  about: 'О проекте',
+  author: 'Автор',
+  faq: 'Вопросы',
+  contacts: 'Контакты',
+  privacy: 'Конфиденциальность',
+}
+
 const footerLinks = computed(() => {
   const categories = props.site?.categories || []
-  const staticLinks = [
-    { id: 'about', label: ui.value.about, href: '/about' },
-    { id: 'author', label: ui.value.author, href: '/author' },
-    { id: 'faq', label: ui.value.faq, href: '/faq' },
-    { id: 'contacts', label: ui.value.contacts, href: '/contacts' },
-    { id: 'privacy', label: ui.value.privacy, href: '/privacy' },
-    { id: 'catalog', label: ui.value.catalog, href: '/catalog' },
-  ]
+  const pages = (props.site && props.site.pages) || {}
+  const staticLinks = []
+  for (const key of Object.keys(PAGE_LINK_LABELS)) {
+    if (!pages[key]) continue
+    staticLinks.push({ id: key, label: pages[key].navLabel || PAGE_LINK_LABELS[key], href: '/' + key })
+  }
+  for (const [key, data] of Object.entries(pages)) {
+    if (PAGE_LINK_LABELS[key] || !data || typeof data !== 'object') continue
+    if (data.showInFooter === false) continue
+    staticLinks.push({ id: key, label: data.navLabel || data.title || key, href: '/p/' + encodeURIComponent(key) })
+  }
+  staticLinks.push({ id: 'catalog', label: 'Каталог статей', href: '/catalog' })
 
   return [
     ...categories.map((g) => ({

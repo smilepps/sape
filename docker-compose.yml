@@ -13,7 +13,6 @@ services:
       - ./plugins:/app/plugins:ro
       - ./middleware:/app/middleware:ro
       - ./assets:/app/assets:ro
-      - ./styles:/app/styles:ro
       - ./nuxt.config.ts:/app/nuxt.config.ts:ro
       - ./app.vue:/app/app.vue:ro
     env_file:
@@ -44,6 +43,7 @@ services:
     image: caddy:2-alpine
     ports:
       - "80:80"
+      - "127.0.0.1:8080:80"
       - "443:443"
       - "443:443/udp"
     env_file:
@@ -81,7 +81,7 @@ services:
     image: php:8.3-fpm-alpine
     volumes:
       - ./sape-bridge.php:/app/sape-bridge.php
-      - ./sites:/app/sites:ro
+      - ./components:/app/components:ro
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "php -v >/dev/null 2>&1 || exit 1"]

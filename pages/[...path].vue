@@ -16,62 +16,30 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useNuxtApp, useCookie, useRoute } from '#app'
-import { useLang } from '@/composables/useLang'
+import { useNuxtApp, useRoute } from '#app'
 
 const nuxtApp = useNuxtApp()
 const route = useRoute()
 const site = computed(() => nuxtApp.$site || null)
 
-const { currentLang } = useLang()
-const langCookie = useCookie('lang', { default: () => null })
-
-// ---------- UI labels (ru / en) ----------
-const UI = {
-  ru: {
-    home: 'На главную',
-    catalog: 'Каталог статей',
-    notFound: 'Страница не найдена',
-    serverError: 'Ошибка сервера',
-    error: 'Ошибка',
-    notFoundHint: 'Запрашиваемая страница не существует или была перемещена.',
-    serverErrorHint: 'Возникла внутренняя ошибка сервера. Попробуйте обновить страницу позже.',
-    genericHint: 'Не удалось загрузить страницу.',
-    note: 'Вернитесь на главную или выберите статью из каталога.',
-  },
-  en: {
-    home: 'Home',
-    catalog: 'Catalog',
-    notFound: 'Page not found',
-    serverError: 'Server error',
-    error: 'Error',
-    notFoundHint: 'The requested page does not exist or has been moved.',
-    serverErrorHint: 'An internal server error occurred. Please try refreshing the page later.',
-    genericHint: 'Unable to load the page.',
-    note: 'Return to the homepage or browse articles in the catalog.',
-  },
+// ---------- Подписи интерфейса (только русский) ----------
+const ui = {
+  home: 'На главную',
+  catalog: 'Каталог статей',
+  notFound: 'Страница не найдена',
+  serverError: 'Ошибка сервера',
+  error: 'Ошибка',
+  notFoundHint: 'Запрашиваемая страница не существует или была перемещена.',
+  serverErrorHint: 'Возникла внутренняя ошибка сервера. Попробуйте обновить страницу позже.',
+  genericHint: 'Не удалось загрузить страницу.',
+  note: 'Вернитесь на главную или выберите статью из каталога.',
 }
-
-const lang = computed(() => {
-  const c = langCookie.value
-  if (c && (c === 'ru' || c === 'en')) return c
-  // Та же логика, что в layouts/default.vue (langCode): .ru-домены — по умолчанию ru
-  const domain = site.value?.domain || ''
-  if (domain === 'bio.localhost' || domain === 'dwsads.localhost') return 'ru'
-  const zone = site.value?.zone
-  if (zone === 'ru') return 'ru'
-  return 'en'
-})
-const ui = computed(() => UI[lang.value] || UI.en)
 
 const errorCode = computed(() => '404')
 const isNotFound = computed(() => true)
-const statusLabel = computed(() => ui.value.notFound)
-const errorMessage = computed(() => {
-  const d = route.path
-  return lang.value === 'ru' ? `Страница «${d}» не найдена` : `Page not found: ${d}`
-})
-const errorHint = computed(() => ui.value.notFoundHint)
+const statusLabel = computed(() => ui.notFound)
+const errorMessage = computed(() => `Страница «${route.path}» не найдена`)
+const errorHint = computed(() => ui.notFoundHint)
 
 // ---------- Site theming (mirrors layouts/default.vue) ----------
 const siteUrl = computed(() => {
@@ -98,9 +66,7 @@ const designVars = computed(() => {
 
 const siteNote = computed(() => {
   const brand = site.value?.brand || site.value?.title || 'Сайт'
-  return lang.value === 'ru'
-    ? `Материалы ${brand} проверяются редакцией перед публикацией.`
-    : `${brand} materials are reviewed by the editorial team before publication.`
+  return `Материалы ${brand} проверяются редакцией перед публикацией.`
 })
 </script>
 

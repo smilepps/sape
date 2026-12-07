@@ -1,8 +1,6 @@
 declare global {
-  const DEFAULT_LANG: typeof import('../../server/utils/site-loader').DEFAULT_LANG
   const H3Error: typeof import('../../node_modules/h3/dist/index').H3Error
   const H3Event: typeof import('../../node_modules/h3/dist/index').H3Event
-  const SUPPORTED_LANGS: typeof import('../../server/utils/site-loader').SUPPORTED_LANGS
   const __buildAssetsURL: typeof import('../../node_modules/@nuxt/nitro-server/dist/runtime/utils/paths').buildAssetsURL
   const __publicAssetsURL: typeof import('../../node_modules/@nuxt/nitro-server/dist/runtime/utils/paths').publicAssetsURL
   const appendCorsHeaders: typeof import('../../node_modules/h3/dist/index').appendCorsHeaders
@@ -26,7 +24,6 @@ declare global {
   const dbQuery: typeof import('../../server/utils/db').dbQuery
   const dbQueryOne: typeof import('../../server/utils/db').dbQueryOne
   const defaultContentType: typeof import('../../node_modules/h3/dist/index').defaultContentType
-  const defaultLangForHost: typeof import('../../server/utils/site-loader').defaultLangForHost
   const defineAppConfig: typeof import('../../node_modules/@nuxt/nitro-server/dist/runtime/utils/config').defineAppConfig
   const defineCachedEventHandler: typeof import('../../node_modules/nitropack/dist/runtime/internal/cache').defineCachedEventHandler
   const defineCachedFunction: typeof import('../../node_modules/nitropack/dist/runtime/internal/cache').defineCachedFunction
@@ -83,19 +80,17 @@ declare global {
   const isEventHandler: typeof import('../../node_modules/h3/dist/index').isEventHandler
   const isMethod: typeof import('../../node_modules/h3/dist/index').isMethod
   const isPreflightRequest: typeof import('../../node_modules/h3/dist/index').isPreflightRequest
-  const isRussianDefaultHost: typeof import('../../server/utils/site-loader').isRussianDefaultHost
-  const isRussianOnlyHost: typeof import('../../server/utils/site-loader').isRussianOnlyHost
   const isStream: typeof import('../../node_modules/h3/dist/index').isStream
   const isWebResponse: typeof import('../../node_modules/h3/dist/index').isWebResponse
-  const langFromCookie: typeof import('../../server/utils/site-loader').langFromCookie
   const lazyEventHandler: typeof import('../../node_modules/h3/dist/index').lazyEventHandler
   const loadArticleForHost: typeof import('../../server/utils/site-db').loadArticleForHost
-  const loadSiteForHost: typeof import('../../server/utils/site-loader').loadSiteForHost
   const loadSiteForHostDb: typeof import('../../server/utils/site-db').loadSiteForHostDb
-  const mergeLocalizedSite: typeof import('../../server/utils/site-loader').mergeLocalizedSite
+  const loadSiteRegistry: typeof import('../../server/utils/site-registry').loadSiteRegistry
+  const makeSiteRegistryEntry: typeof import('../../server/utils/site-registry').makeSiteRegistryEntry
   const nitroPlugin: typeof import('../../node_modules/nitropack/dist/runtime/internal/plugin').nitroPlugin
-  const normalizeHost: typeof import('../../server/utils/site-loader').normalizeHost
-  const normalizeLang: typeof import('../../server/utils/site-loader').normalizeLang
+  const normalizeHost: typeof import('../../server/utils/site-db').normalizeHost
+  const normalizeSiteDomain: typeof import('../../server/utils/site-registry').normalizeSiteDomain
+  const normalizeSiteTopic: typeof import('../../server/utils/site-registry').normalizeSiteTopic
   const parseCookies: typeof import('../../node_modules/h3/dist/index').parseCookies
   const promisifyNodeListener: typeof import('../../node_modules/h3/dist/index').promisifyNodeListener
   const proxyRequest: typeof import('../../node_modules/h3/dist/index').proxyRequest
@@ -124,6 +119,7 @@ declare global {
   const setResponseHeader: typeof import('../../node_modules/h3/dist/index').setResponseHeader
   const setResponseHeaders: typeof import('../../node_modules/h3/dist/index').setResponseHeaders
   const setResponseStatus: typeof import('../../node_modules/h3/dist/index').setResponseStatus
+  const siteIdForHost: typeof import('../../server/utils/site-db').siteIdForHost
   const splitCookiesString: typeof import('../../node_modules/h3/dist/index').splitCookiesString
   const toEventHandler: typeof import('../../node_modules/h3/dist/index').toEventHandler
   const toNodeListener: typeof import('../../node_modules/h3/dist/index').toNodeListener
@@ -146,6 +142,9 @@ declare global {
   // @ts-ignore
   export type { EventHandler, EventHandlerRequest, EventHandlerResponse, EventHandlerObject, H3EventContext } from '../../node_modules/h3/dist/index'
   import('../../node_modules/h3/dist/index')
+  // @ts-ignore
+  export type { SiteRegistryEntry, SiteRegistryRow } from '../../server/utils/site-registry'
+  import('../../server/utils/site-registry')
 }
 export { H3Event, H3Error, appendCorsHeaders, appendCorsPreflightHeaders, appendHeader, appendHeaders, appendResponseHeader, appendResponseHeaders, assertMethod, callNodeListener, clearResponseHeaders, clearSession, createApp, createAppEventHandler, createError, createEvent, createEventStream, createRouter, defaultContentType, defineEventHandler, defineLazyEventHandler, defineNodeListener, defineNodeMiddleware, defineRequestMiddleware, defineResponseMiddleware, defineWebSocket, defineWebSocketHandler, deleteCookie, dynamicEventHandler, eventHandler, fetchWithEvent, fromNodeMiddleware, fromPlainHandler, fromWebHandler, getCookie, getHeader, getHeaders, getMethod, getProxyRequestHeaders, getQuery, getRequestFingerprint, getRequestHeader, getRequestHeaders, getRequestHost, getRequestIP, getRequestPath, getRequestProtocol, getRequestURL, getRequestWebStream, getResponseHeader, getResponseHeaders, getResponseStatus, getResponseStatusText, getRouterParam, getRouterParams, getSession, getValidatedQuery, getValidatedRouterParams, handleCacheHeaders, handleCors, isCorsOriginAllowed, isError, isEvent, isEventHandler, isMethod, isPreflightRequest, isStream, isWebResponse, lazyEventHandler, parseCookies, promisifyNodeListener, proxyRequest, readBody, readFormData, readMultipartFormData, readRawBody, readValidatedBody, removeResponseHeader, sanitizeStatusCode, sanitizeStatusMessage, sealSession, send, sendError, sendIterable, sendNoContent, sendProxy, sendRedirect, sendStream, sendWebResponse, serveStatic, setCookie, setHeader, setHeaders, setResponseHeader, setResponseHeaders, setResponseStatus, splitCookiesString, toEventHandler, toNodeListener, toPlainHandler, toWebHandler, toWebRequest, unsealSession, updateSession, useBase, useSession, writeEarlyHints } from 'h3';
 export { useNitroApp } from 'nitropack/runtime/internal/app';
@@ -162,5 +161,5 @@ export { defineNitroErrorHandler } from 'nitropack/runtime/internal/error/utils'
 export { buildAssetsURL as __buildAssetsURL, publicAssetsURL as __publicAssetsURL } from 'C:/ml/sape/node_modules/@nuxt/nitro-server/dist/runtime/utils/paths';
 export { defineAppConfig } from 'C:/ml/sape/node_modules/@nuxt/nitro-server/dist/runtime/utils/config';
 export { dbQuery, dbQueryOne } from 'C:/ml/sape/server/utils/db';
-export { loadSiteForHostDb, loadArticleForHost } from 'C:/ml/sape/server/utils/site-db';
-export { SUPPORTED_LANGS, DEFAULT_LANG, normalizeHost, isRussianOnlyHost, isRussianDefaultHost, defaultLangForHost, normalizeLang, langFromCookie, mergeLocalizedSite, loadSiteForHost } from 'C:/ml/sape/server/utils/site-loader';
+export { normalizeHost, siteIdForHost, loadSiteForHostDb, loadArticleForHost } from 'C:/ml/sape/server/utils/site-db';
+export { normalizeSiteDomain, normalizeSiteTopic, makeSiteRegistryEntry, loadSiteRegistry } from 'C:/ml/sape/server/utils/site-registry';

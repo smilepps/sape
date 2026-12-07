@@ -1,14 +1,19 @@
 <template>
-  <div class="page-container">
-    <h1 class="page-title">{{ ui.faqTitle }}</h1>
-    <div class="page-content">
-      <p>{{ ui.faqText }}</p>
-    </div>
-  </div>
+  <SitePage :page="page" />
 </template>
 
 <script setup>
-import { useUi } from '@/composables/useUi'
+import { createError, computed } from '#imports'
+import SitePage from '@/components/SitePage.vue'
 
-const { ui } = useUi()
+const nuxtApp = useNuxtApp()
+const site = computed(() => nuxtApp.$site || null)
+
+const page = computed(() => {
+  const data = site.value?.pages?.faq
+  if (!data || typeof data !== 'object') {
+    throw createError({ statusCode: 404, statusMessage: 'Страница не найдена' })
+  }
+  return data
+})
 </script>

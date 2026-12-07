@@ -4,6 +4,11 @@
 	auto_https disable_redirects
 }
 
+# Все неизвестные хосты — явный 404 вместо пустой страницы
+http:// {
+	respond 404
+}
+
 web-smile.ru {
 	encode zstd gzip
 	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
@@ -123,20 +128,38 @@ bio.localhost:80 {
 	}
 }
 
-avto-blog.ru {
+xn---24-5cdkt0dfvpe9b.xn--p1ai {
 	encode zstd gzip
 	handle {
 		reverse_proxy nuxt:3000 {
-			header_up Host avto-blog.ru
+			header_up Host xn---24-5cdkt0dfvpe9b.xn--p1ai
 		}
 	}
 }
 
-avto-blog.ru:80 {
+xn---24-5cdkt0dfvpe9b.xn--p1ai:80 {
 	encode zstd gzip
 	handle {
 		reverse_proxy nuxt:3000 {
-			header_up Host avto-blog.ru
+			header_up Host xn---24-5cdkt0dfvpe9b.xn--p1ai
+		}
+	}
+}
+
+stroyio.ru {
+	encode zstd gzip
+	handle {
+		reverse_proxy nuxt:3000 {
+			header_up Host stroyio.ru
+		}
+	}
+}
+
+stroyio.ru:80 {
+	encode zstd gzip
+	handle {
+		reverse_proxy nuxt:3000 {
+			header_up Host stroyio.ru
 		}
 	}
 }

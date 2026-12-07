@@ -1,79 +1,57 @@
 import { defineEventHandler, getQuery } from 'h3'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { normalizeHost } from '../utils/site-loader'
-import { loadSiteForHostDb } from '../utils/site-db'
-
-const DATA_DIR = '/app/data'
-
-function readJson(fp: string): any {
-  try {
-    return JSON.parse(readFileSync(fp, 'utf8'))
-  } catch {
-    return null
-  }
-}
-
-async function loadArticleSlugs(host: string): Promise<Array<{ slug: string; title: string; category: string; categoryLabel: string; tags: string[] }>> {
-  // Статьи читаются из PostgreSQL, хрома — из файлов (legacy-сводка).
-  const { site } = await loadSiteForHostDb(host)
-  const translations = site?.articleTranslations || {}
-
-  return Object.entries(translations).map(([slug, a]: [string, any]) => ({
-    slug,
-    title: a?.title || slug,
-    category: a?.category || '',
-    categoryLabel: a?.categoryLabel || '',
-    tags: Array.isArray(a?.tags) ? a.tags : [],
-  }))
-}
-
-function loadLikes(host: string): Record<string, number> {
-  const fp = join(DATA_DIR, 'likes', `${host.replace(/[^a-z0-9.-]/gi, '_')}.json`)
-  return readJson(fp) || {}
-}
-
-function loadViews(host: string): Record<string, number> {
-  const fp = join(DATA_DIR, 'views', `${host.replace(/[^a-z0-9.-]/gi, '_')}.json`)
-  return readJson(fp) || {}
-}
+import { dbQuery } from '../utils/db'
+import { normalizeHost, siteIdForHost } from '../utils/site-db'
 
 export default defineEventHandler(async (event) => {
   const host = normalizeHost(String(event.node.req.headers.host || ''))
   const query = getQuery(event)
   const sort = String(query.sort || 'likes') // 'likes' or 'views'
-  const limit = Math.min(50, Math.max(1, parseInt(String(query.limit || '10'))))
+  const limit = Math.min(50, Math.max(1, parseInt(String(query.limit || '10'), 10) || 10))
 
-  const articles = await loadArticleSlugs(host)
-  const likes = loadLikes(host)
-  const views = loadViews(host)
+  const siteId = await siteIdForHost(host)
+  if (!siteId) return { articles: [], tags: [], sort }
 
-  // Merge and sort
-  const merged = articles.map(a => ({
-    ...a,
-    likes: likes[a.slug] || 0,
-    views: views[a.slug] || 0,
+  // Один запрос: статьи + перевод + статистика через LEFT JOIN.
+  const rows = await dbQuery(
+    `SELECT p.slug,
+            tr.title,
+            a.category,
+            a.category_label,
+            COALESCE(st.views, 0)::int AS views,
+            COALESCE(st.likes, 0)::int AS likes,
+            COALESCE((SELECT json_agg(tg.tag ORDER BY tg.position)
+                        FROM article_tags tg WHERE tg.article_id = a.id), '[]'::json) AS tags
+       FROM article_publications p
+       JOIN articles a ON a.id = p.article_id
+       LEFT JOIN article_translations tr ON tr.article_id = a.id
+       LEFT JOIN article_stats st ON st.site_id = p.site_id AND st.slug = p.slug
+      WHERE p.site_id = $1
+      ORDER BY p.slug`,
+    [siteId],
+  )
+
+  const articles = rows.map((r: any) => ({
+    slug: String(r.slug || ''),
+    title: r.title || r.slug,
+    category: r.category || '',
+    categoryLabel: r.category_label || '',
+    tags: Array.isArray(r.tags) ? r.tags : [],
+    likes: Number(r.likes) || 0,
+    views: Number(r.views) || 0,
   }))
 
-  if (sort === 'views') {
-    merged.sort((a, b) => b.views - a.views || b.likes - a.likes)
-  } else {
-    merged.sort((a, b) => b.likes - a.likes || b.views - a.views)
-  }
+  articles.sort(sort === 'views'
+    ? (a, b) => b.views - a.views || b.likes - a.likes
+    : (a, b) => b.likes - a.likes || b.views - a.views)
 
-  const top = merged.slice(0, limit)
-
-  // Popular tags
   const tagCount: Record<string, number> = {}
   for (const a of articles) {
-    for (const t of a.tags) {
-      tagCount[t] = (tagCount[t] || 0) + 1
-    }
+    for (const t of a.tags) tagCount[t] = (tagCount[t] || 0) + 1
   }
   const popularTags = Object.entries(tagCount)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12)
     .map(([tag, count]) => ({ tag, count }))
 
-  return { articles: top, tags: popularTags, sort }
+  return { articles: articles.slice(0, limit), tags: popularTags, sort }
 })

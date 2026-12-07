@@ -1,0 +1,11 @@
+{
+  "slug": "default",
+  "title": "default",
+  "brand": "DEFAULT",
+  "domain": "default.localhost",
+  "canonicalUrl": "http://default.localhost",
+  "topic": "default",
+  "description": "Настройки и дизайн topic default.",
+  "theme": "default",
+  "designTokens": {}
+}

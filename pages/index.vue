@@ -1,5 +1,10 @@
 <template>
-  <BioHome v-if="isBio" />
+  <div>
+    <Suspense>
+    <template #default>
+      <component :is="homeComponent" v-if="homeComponent" />
+    </template>
+  </Suspense>
   <div v-else class="home-page" :class="`variant-${site?.layoutVariant || 'default'}`">
     <!-- ============ HERO ============ -->
     <section v-if="blockOn('hero')" class="home-hero">
@@ -141,6 +146,7 @@
 
     <SapeBlock :site="site" position="home-after-feature" />
   </div>
+  </div>
 </template>
 
 <script setup>
@@ -148,48 +154,32 @@ import { computed, defineAsyncComponent } from 'vue'
 import { useNuxtApp } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
 
-const BioHome = defineAsyncComponent(() => import('@/components/bio/BioHome.vue'))
-
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
-const lang = computed(() => site.value?.lang || 'en')
 
-const isBio = computed(() => {
-  const host = String(site.value?.domain || nuxtApp.$siteHost || '').toLowerCase()
-  return host === 'bio.com' || host === 'bio.localhost'
+// Per-topic homepage resolution (mirrors app.vue Layout resolution).
+// Each site owns its own Home component: one design file = one site.
+const topicHomes = import.meta.glob('./components/topic/*/*Home.vue')
+const topic = computed(() => String(nuxtApp.$siteTopic || site.value?.topic || '').toLowerCase())
+const homeComponent = computed(() => {
+  const prefix = `./components/topic/${topic.value}/`
+  const key = Object.keys(topicHomes).find((k) => k.startsWith(prefix))
+  return key ? defineAsyncComponent(topicHomes[key]) : null
 })
 
 const UI = {
-  en: {
-    topicsTitle: 'Topics', featureTitle: 'Editorial approach', articlesTitle: 'Latest articles',
-    allArticles: 'All articles', readMore: 'Read article', noteTitle: 'A note on accuracy',
-    articlesWord: 'articles', howTitle: 'How we work', checklistKicker: 'Quick start',
-    checklistTitle: 'Checklist', checklistText: 'Key points to remember for this topic.',
-    faqTitle: 'Frequently asked questions', trustExperience: 'Experience', trustExperienceText: 'Based on real-world practice and concrete examples.',
-    trustExpertise: 'Expertise', trustExpertiseText: 'Correct terminology and deep topic coverage.',
-    trustAuthority: 'Authority', trustAuthorityText: 'Authoritative sources: standards, primary references.',
-    trustTrust: 'Trust', trustTrustText: 'Verifiable facts, named author, no conflicts.',
-    ctaTitle: 'Ready to dive deeper?', ctaText: 'Browse the full catalog of articles and practical guides.',
-  },
-  ru: {
-    topicsTitle: 'Темы', featureTitle: 'Редакционный подход', articlesTitle: 'Свежие статьи',
-    allArticles: 'Все статьи', readMore: 'Читать статью', noteTitle: 'Важно знать',
-    articlesWord: 'статей', howTitle: 'Как мы работаем', checklistKicker: 'Быстрый старт',
-    checklistTitle: 'Чек-лист', checklistText: 'Ключевые пункты, которые стоит запомнить по теме.',
-    faqTitle: 'Частые вопросы', trustExperience: 'Опыт', trustExperienceText: 'Основано на реальной практике и конкретных примерах.',
-    trustExpertise: 'Экспертность', trustExpertiseText: 'Корректная терминология и глубокое раскрытие темы.',
-    trustAuthority: 'Авторитетность', trustAuthorityText: 'Авторитетные источники: стандарты, первичные справочники.',
-    trustTrust: 'Доверие', trustTrustText: 'Проверяемые факты, указанный автор, без противоречий.',
-    ctaTitle: 'Готовы узнать больше?', ctaText: 'Посмотрите полный каталог статей и практических гайдов.',
-  },
-  es: { topicsTitle: 'Temas', featureTitle: 'Enfoque editorial', articlesTitle: 'Últimos artículos', allArticles: 'Todos los artículos', readMore: 'Leer artículo', noteTitle: 'Nota sobre la precisión', articlesWord: 'artículos', howTitle: 'Cómo trabajamos', checklistKicker: 'Inicio rápido', checklistTitle: 'Lista', checklistText: 'Puntos clave.', faqTitle: 'Preguntas frecuentes', trustExperience: 'Experiencia', trustExperienceText: 'Basado en la práctica real.', trustExpertise: 'Experiencia', trustExpertiseText: 'Terminología correcta.', trustAuthority: 'Autoridad', trustAuthorityText: 'Fuentes autorizadas.', trustTrust: 'Confianza', trustTrustText: 'Hechos verificables.', ctaTitle: '¿Listo para profundizar?', ctaText: 'Explore el catálogo completo.' },
-  de: { topicsTitle: 'Themen', featureTitle: 'Redaktioneller Ansatz', articlesTitle: 'Neueste Artikel', allArticles: 'Alle Artikel', readMore: 'Artikel lesen', noteTitle: 'Hinweis zur Genauigkeit', articlesWord: 'Artikel', howTitle: 'Wie wir arbeiten', checklistKicker: 'Schnellstart', checklistTitle: 'Checkliste', checklistText: 'Wichtige Punkte.', faqTitle: 'Häufige Fragen', trustExperience: 'Erfahrung', trustExperienceText: 'Basierend auf Praxis.', trustExpertise: 'Expertise', trustExpertiseText: 'Korrekte Terminologie.', trustAuthority: 'Autorität', trustAuthorityText: 'Autorisierte Quellen.', trustTrust: 'Vertrauen', trustTrustText: 'Überprüfbare Fakten.', ctaTitle: 'Bereit für mehr?', ctaText: 'Durchsuchen Sie den Katalog.' },
-  fr: { topicsTitle: 'Sujets', featureTitle: 'Approche éditoriale', articlesTitle: 'Derniers articles', allArticles: 'Tous les articles', readMore: 'Lire l’article', noteTitle: 'Note sur la précision', articlesWord: 'articles', howTitle: 'Comment nous travaillons', checklistKicker: 'Démarrage rapide', checklistTitle: 'Check-list', checklistText: 'Points clés.', faqTitle: 'Questions fréquentes', trustExperience: 'Expérience', trustExperienceText: 'Basé sur la pratique.', trustExpertise: 'Expertise', trustExpertiseText: 'Terminologie correcte.', trustAuthority: 'Autorité', trustAuthorityText: 'Sources autorisées.', trustTrust: 'Confiance', trustTrustText: 'Faits vérifiables.', ctaTitle: 'Prêt à approfondir ?', ctaText: 'Parcourez le catalogue.' },
-  zh: { topicsTitle: '主题', featureTitle: '编辑原则', articlesTitle: '最新文章', allArticles: '全部文章', readMore: '阅读文章', noteTitle: '准确性说明', articlesWord: '篇文章', howTitle: '我们的工作方式', checklistKicker: '快速开始', checklistTitle: '清单', checklistText: '要点。', faqTitle: '常见问题', trustExperience: '经验', trustExperienceText: '基于实践。', trustExpertise: '专业', trustExpertiseText: '术语正确。', trustAuthority: '权威', trustAuthorityText: '权威来源。', trustTrust: '信任', trustTrustText: '可验证事实。', ctaTitle: '准备深入了解？', ctaText: '浏览完整目录。' },
-  ja: { topicsTitle: 'トピック', featureTitle: '編集方針', articlesTitle: '最新記事', allArticles: 'すべての記事', readMore: '記事を読む', noteTitle: '正確性について', articlesWord: '記事', howTitle: '私たちの取り組み', checklistKicker: 'クイックスタート', checklistTitle: 'チェックリスト', checklistText: '要点。', faqTitle: 'よくある質問', trustExperience: '経験', trustExperienceText: '実践に基づく。', trustExpertise: '専門性', trustExpertiseText: '正しい用語。', trustAuthority: '権威', trustAuthorityText: '信頼できる情報源。', trustTrust: '信頼', trustTrustText: '検証可能な事実。', ctaTitle: 'さらに詳しく？', ctaText: 'カタログを見る。' },
+topicsTitle: 'Темы', featureTitle: 'Редакционный подход', articlesTitle: 'Свежие статьи',
+  allArticles: 'Все статьи', readMore: 'Читать статью', noteTitle: 'Важно знать',
+  articlesWord: 'статей', howTitle: 'Как мы работаем', checklistKicker: 'Быстрый старт',
+  checklistTitle: 'Чек-лист', checklistText: 'Ключевые пункты, которые стоит запомнить по теме.',
+  faqTitle: 'Частые вопросы', trustExperience: 'Опыт', trustExperienceText: 'Основано на реальной практике и конкретных примерах.',
+  trustExpertise: 'Экспертность', trustExpertiseText: 'Корректная терминология и глубокое раскрытие темы.',
+  trustAuthority: 'Авторитетность', trustAuthorityText: 'Авторитетные источники: стандарты, первичные справочники.',
+  trustTrust: 'Доверие', trustTrustText: 'Проверяемые факты, указанный автор, без противоречий.',
+  ctaTitle: 'Готовы узнать больше?', ctaText: 'Посмотрите полный каталог статей и практических гайдов.',
 }
 
-const ui = computed(() => UI[lang.value] || UI.en)
+const ui = computed(() => UI)
 
 // Which homepage blocks to render — driven by site.homeBlocks, with safe defaults
 const DEFAULT_BLOCKS = ['hero', 'topics', 'feature', 'articles', 'note']
@@ -251,12 +241,11 @@ const heroStats = computed(() => {
 
 const howSteps = computed(() => {
   if (Array.isArray(site.value?.howSteps) && site.value.howSteps.length) return site.value.howSteps
-  const ru = lang.value === 'ru'
   return [
-    { title: ru ? 'Исследование' : 'Research', text: ru ? 'Сначала собираем факты из авторитетных источников и проверяем их по двум и более источникам.' : 'First we gather facts from authoritative sources and verify them against two or more sources.' },
-    { title: ru ? 'Структура' : 'Structure', text: ru ? 'Формируем план статьи, разделы, чек-листы и вопросы FAQ для полного раскрытия темы.' : 'We form an outline, sections, checklists and FAQ questions for full coverage.' },
-    { title: ru ? 'Написание' : 'Writing', text: ru ? 'Пишем содержательный текст с конкретикой, примерами и пользой, без воды и заполнителей.' : 'We write substantive text with specifics, examples and value — no filler.' },
-    { title: ru ? 'Проверка' : 'Review', text: ru ? 'Редакторская проверка, источники, тематичность и качество изображений перед публикацией.' : 'Editorial review, sources, topicality and image quality before publishing.' },
+    { title: 'Исследование', text: 'Сначала собираем факты из авторитетных источников и проверяем их по двум и более источникам.' },
+    { title: 'Структура', text: 'Формируем план статьи, разделы, чек-листы и вопросы FAQ для полного раскрытия темы.' },
+    { title: 'Написание', text: 'Пишем содержательный текст с конкретикой, примерами и пользой, без воды и заполнителей.' },
+    { title: 'Проверка', text: 'Редакторская проверка, источники, тематичность и качество изображений перед публикацией.' },
   ]
 })
 

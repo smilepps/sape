@@ -1,0 +1,194 @@
+{
+  "domain": "building-supplies.com",
+  "canonicalUrl": "https://building-supplies.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Steve Wilson",
+    "role": "construction technologist",
+    "photo": ""
+  },
+  "slug": "building-supplies",
+  "theme": "home",
+  "title": "Building Supplies: cement, lumber, roofing, insulation",
+  "brand": "BUILDING SUPPLIES",
+  "tagline": "Choosing cement, brick, insulation and roofing for construction",
+  "description": "A journal about building materials: cement, brick, insulation, roofing — prices, characteristics and applications.",
+  "seoTitle": "Building supplies: prices and characteristics",
+  "seoDescription": "Building materials comparison: cement, brick, insulation and roofing — prices, properties and applications.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "Обложка журнала Building Supplies: cement, lumber, roofing, insulation",
+  "heroKicker": "Choosing cement, brick, insulation and roofing for construction",
+  "heroTitle": "Building Supplies: cement, lumber, roofing, insulation",
+  "heroText": "A journal about building materials: cement, brick, insulation, roofing — prices, characteristics and applications.",
+  "heroButton": "Читать материалы",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Choosing cement, brick, insulation and roofing for construction"
+    }
+  ],
+  "topics": [
+    "Cement",
+    "Lumber",
+    "Roofing",
+    "Insulation"
+  ],
+  "featureTitle": "Редакционный принцип",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "noteTitle": "Правило редакции",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после редакционного блока",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место перед статьёй",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место между разделами",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Рекламное место после статьи",
+        "size": "responsive"
+      }
+    }
+  },
+  "layoutVariant": "v22",
+  "designTokens": {
+    "bg": "#f1f5f9",
+    "paper": "#ffffff",
+    "ink": "#0f172a",
+    "muted": "#64748b",
+    "line": "#e2e8f0",
+    "accent": "#0ea5e9",
+    "accentSoft": "#cffafe",
+    "display": "\"Manrope\",Arial,sans-serif",
+    "body": "\"DM Sans\",Arial,sans-serif",
+    "mono": "\"DM Mono\",monospace",
+    "radius": "10px",
+    "radiusLg": "20px",
+    "shadow": "0 8px 24px rgba(0,0,0,.07)",
+    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
+  },
+  "groups": [
+    {
+      "id": "cement",
+      "slug": "cement",
+      "label": "Cement",
+      "title": "Cement",
+      "icon": "sun"
+    },
+    {
+      "id": "lumber",
+      "slug": "lumber",
+      "label": "Lumber",
+      "title": "Lumber",
+      "icon": "shield"
+    },
+    {
+      "id": "roofing",
+      "slug": "roofing",
+      "label": "Roofing",
+      "title": "Roofing",
+      "icon": "signal"
+    },
+    {
+      "id": "insulation",
+      "slug": "insulation",
+      "label": "Insulation",
+      "title": "Insulation",
+      "icon": "arrow"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "note",
+    "changes",
+    "sape"
+  ],
+  "categories": [
+    {
+      "id": "svet",
+      "label": "Свет и атмосфера",
+      "topics": [
+        "Cement"
+      ]
+    },
+    {
+      "id": "planirovka",
+      "label": "Планировка",
+      "topics": [
+        "Lumber"
+      ]
+    },
+    {
+      "id": "materialy",
+      "label": "Материалы",
+      "topics": [
+        "Roofing"
+      ]
+    },
+    {
+      "id": "hranenie",
+      "label": "Хранение",
+      "topics": [
+        "Insulation"
+      ]
+    }
+  ],
+  "topic": "stroy"
+}

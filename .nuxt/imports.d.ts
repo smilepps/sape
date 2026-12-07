@@ -30,8 +30,6 @@ export { requestIdleCallback, cancelIdleCallback } from '#app/compat/idle-callba
 export { setInterval } from '#app/compat/interval';
 export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composables';
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
-export { useI18n } from '../composables/useI18n';
-export { SUPPORTED_LANGS, DEFAULT_LANG, isRussianOnlyHost, isRussianDefaultHost, defaultLangForHost, extractLangFromPath, useLang, getLangFromRequest } from '../composables/useLang';
 export { useSite, SiteConfig } from '../composables/useSite';
 export { useTheme } from '../composables/useTheme';
 export { UI_LABELS, useUi } from '../composables/useUi';

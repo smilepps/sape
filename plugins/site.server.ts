@@ -1,22 +1,23 @@
 import { defineNuxtPlugin, useRequestHeaders, useState } from '#app'
-import { langFromCookie } from '../server/utils/site-loader'
 import { loadSiteForHostDb } from '../server/utils/site-db'
 
 export default defineNuxtPlugin(async (nuxtApp) => {
   const siteState = useState<any>('site-config', () => null)
   const hostState = useState<string>('site-host', () => '')
+  const topicState = useState<string>('site-topic', () => '')
 
-  // On the server (SSR) the site config comes from PostgreSQL (articles + chrome).
-  // On the client we keep the hydrated value.
+  // На сервере (SSR) конфиг сайта приходит из PostgreSQL (статьи + хрома).
+  // На клиенте используется гидратированное значение.
   if (import.meta.server) {
-    const headers = useRequestHeaders(['host', 'cookie'])
+    const headers = useRequestHeaders(['host'])
     const host = (headers.host || '').split(':')[0].toLowerCase()
-    const lang = langFromCookie(headers.cookie || '', host)
-    const result = await loadSiteForHostDb(host, lang)
+    const result = await loadSiteForHostDb(host)
     siteState.value = result.site
     hostState.value = result.host
+    topicState.value = result.topic || ''
   }
 
   nuxtApp.provide('site', siteState.value)
   nuxtApp.provide('siteHost', hostState.value)
+  nuxtApp.provide('siteTopic', topicState.value)
 })

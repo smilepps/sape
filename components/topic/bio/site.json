@@ -1,0 +1,251 @@
+{
+  "domain": "bio.com",
+  "canonicalUrl": "https://bio.com",
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
+  },
+  "contentSettings": {
+    "minimumSections": 7,
+    "minimumWords": 550,
+    "requireHumanReview": true,
+    "refreshAfterDays": 120
+  },
+  "author": {
+    "name": "Dr. Elena Vasiliev",
+    "role": "biotechnologist",
+    "photo": ""
+  },
+  "slug": "bio",
+  "theme": "home",
+  "title": "BIO: Biology, Biotech & Longevity",
+  "brand": "BIO",
+  "tagline": "Biology, biotechnology, life extension and regeneration",
+  "description": "A modern journal about biology, biotechnology, life extension, rejuvenation and regeneration — evidence-based, honest and multilingual.",
+  "seoTitle": "BIO: biology, biotech and longevity science",
+  "seoDescription": "Biology and biotech: life extension, rejuvenation, regeneration and longevity science explained for everyone.",
+  "logo": "/assets/logo.svg",
+  "heroImage": "/assets/hero.svg",
+  "heroImageAlt": "BIO biotechnology and longevity journal",
+  "heroKicker": "BIOLOGY · BIOTECH · LONGEVITY",
+  "heroTitle": "Life science for a longer, healthier life.",
+  "heroText": "Evidence-based guides to biology, biotechnology, life extension, rejuvenation and regeneration. Honest limits, no sensationalism.",
+  "heroButton": "Start exploring",
+  "stats": [
+    {
+      "value": "01",
+      "label": "Evidence-based biology and longevity guides"
+    }
+  ],
+  "topics": [
+    "Biology",
+    "Biotechnology",
+    "Life extension",
+    "Rejuvenation",
+    "Regeneration",
+    "Longevity science"
+  ],
+  "featureTitle": "Editorial principle",
+  "featureText": "We base every article on peer-reviewed science, show limits and avoid sensational shortcuts.",
+  "noteTitle": "Accuracy first",
+  "noteText": "Longevity and rejuvenation are fast-moving fields. Consult a specialist before making health decisions.",
+  "layoutVariant": "v25",
+  "designTokens": {
+    "bg": "#faf5ff",
+    "paper": "#ffffff",
+    "ink": "#4c1d95",
+    "muted": "#7c3aed",
+    "line": "#e9d5ff",
+    "accent": "#8b5cf6",
+    "accentSoft": "#f3e8ff",
+    "display": "\"Fraunces\",Georgia,serif",
+    "body": "\"Inter\",Arial,sans-serif",
+    "mono": "\"JetBrains Mono\",monospace",
+    "radius": "20px",
+    "radiusLg": "32px",
+    "shadow": "0 12px 30px rgba(139,92,246,.10)",
+    "shadowLg": "0 24px 60px rgba(139,92,246,.14)"
+  },
+  "groups": [
+    {
+      "id": "molecular-biology",
+      "label": "Molecular biology",
+      "description": "Molecular biology",
+      "icon": "leaf"
+    },
+    {
+      "id": "biotechnology",
+      "label": "Biotechnology",
+      "description": "Biotechnology",
+      "icon": "leaf"
+    },
+    {
+      "id": "longevity",
+      "label": "Longevity",
+      "description": "Longevity",
+      "icon": "leaf"
+    },
+    {
+      "id": "rejuvenation",
+      "label": "Rejuvenation",
+      "description": "Rejuvenation",
+      "icon": "leaf"
+    },
+    {
+      "id": "regeneration",
+      "label": "Regeneration",
+      "description": "Regeneration",
+      "icon": "leaf"
+    },
+    {
+      "id": "bioethics",
+      "label": "Bioethics",
+      "description": "Bioethics",
+      "icon": "leaf"
+    }
+  ],
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "articles",
+    "how",
+    "faq",
+    "note"
+  ],
+  "categories": [
+    {
+      "id": "molecular-biology",
+      "label": "Molecular biology",
+      "topics": [
+        "Biology",
+        "Biotechnology"
+      ]
+    },
+    {
+      "id": "longevity",
+      "label": "Longevity",
+      "topics": [
+        "Life extension",
+        "Longevity science"
+      ]
+    },
+    {
+      "id": "rejuvenation",
+      "label": "Rejuvenation",
+      "topics": [
+        "Rejuvenation"
+      ]
+    },
+    {
+      "id": "regeneration",
+      "label": "Regeneration",
+      "topics": [
+        "Regeneration"
+      ]
+    },
+    {
+      "id": "bioethics",
+      "label": "Bioethics",
+      "topics": [
+        "Bioethics"
+      ]
+    }
+  ],
+  "navSections": [
+    {
+      "id": "molecular-biology",
+      "label": "Molecular biology",
+      "description": "Molecular biology",
+      "icon": "leaf"
+    },
+    {
+      "id": "biotechnology",
+      "label": "Biotechnology",
+      "description": "Biotechnology",
+      "icon": "leaf"
+    },
+    {
+      "id": "longevity",
+      "label": "Longevity",
+      "description": "Longevity",
+      "icon": "leaf"
+    },
+    {
+      "id": "rejuvenation",
+      "label": "Rejuvenation",
+      "description": "Rejuvenation",
+      "icon": "leaf"
+    },
+    {
+      "id": "regeneration",
+      "label": "Regeneration",
+      "description": "Regeneration",
+      "icon": "leaf"
+    },
+    {
+      "id": "bioethics",
+      "label": "Bioethics",
+      "description": "Bioethics",
+      "icon": "leaf"
+    }
+  ],
+  "advertising": {
+    "enabled": false,
+    "publisherApproved": false,
+    "cmpConfigured": false,
+    "privacyReviewed": false,
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "rsya": {
+      "enabled": false,
+      "siteId": ""
+    },
+    "direct": {
+      "enabled": false
+    },
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "adsTxtEntries": [],
+    "slots": {
+      "home-after-feature": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Ad slot after editorial block",
+        "size": "responsive"
+      },
+      "article-top": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Ad slot before article",
+        "size": "responsive"
+      },
+      "article-middle": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Ad slot between sections",
+        "size": "responsive"
+      },
+      "article-bottom": {
+        "enabled": false,
+        "provider": "",
+        "id": "",
+        "label": "Ad slot after article",
+        "size": "responsive"
+      }
+    }
+  },
+  "topic": "bio"
+}

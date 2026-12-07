@@ -3,7 +3,6 @@ import { useFetch, useAsyncData } from '#app'
 export interface SiteConfig {
   domain: string
   canonicalUrl: string
-  zone?: string
   slug: string
   theme: string
   title: string

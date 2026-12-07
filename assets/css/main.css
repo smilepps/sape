@@ -1,3 +1,13 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 :root {
   --ds-bg: #faf5ff;
   --ds-paper: #ffffff;

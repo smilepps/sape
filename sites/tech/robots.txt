@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /_sape/
-Disallow: /868f5a0e9fb6547
-
-Sitemap: https://web-smile.ru/sitemap.xml

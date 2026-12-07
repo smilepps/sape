@@ -28,6 +28,21 @@ COMMENT ON COLUMN sites.default_lang IS 'Язык по умолчанию: ru д
 COMMENT ON COLUMN sites.created_at IS 'Время создания записи';
 
 -- ----------------------------------------------------------------------------
+-- Реестр сайтов/тематик: единственный источник domain -> topic
+-- ----------------------------------------------------------------------------
+CREATE TABLE site_registry (
+  id         SERIAL PRIMARY KEY,                         -- Идентификатор записи
+  domain     VARCHAR(255) NULL UNIQUE,                   -- Домен; NULL — сайт без домена
+  topic      VARCHAR(100) NOT NULL,                      -- Тематика components/topic/<topic> (одна тема — несколько доменов)
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),         -- Время создания записи
+  CHECK (domain IS NULL OR domain <> '')                  -- Пустой домен хранить как NULL
+);
+COMMENT ON TABLE site_registry IS 'Реестр сайтов: domain -> topic; domain=NULL — сайт без домена на <topic>.localhost';
+COMMENT ON COLUMN site_registry.domain IS 'Домен сайта без протокола/порта; NULL — сайт без домена';
+COMMENT ON COLUMN site_registry.topic IS 'Тематика components/topic/<topic>; одна тема может иметь несколько доменов';
+COMMENT ON COLUMN site_registry.created_at IS 'Время создания записи';
+
+-- ----------------------------------------------------------------------------
 -- Темы (slug-реестр; ярлыки тем хранятся на уровне переводов статей)
 -- ----------------------------------------------------------------------------
 CREATE TABLE topics (

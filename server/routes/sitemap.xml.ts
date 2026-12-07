@@ -1,5 +1,5 @@
 import { defineEventHandler } from 'h3'
-import { normalizeHost } from '../utils/site-loader'
+import { normalizeHost, siteIdForHost } from '../utils/site-db'
 import { dbQuery, dbQueryOne } from '../utils/db'
 
 function escapeXml(str: string) {

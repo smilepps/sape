@@ -23,7 +23,7 @@
 
       <div class="article-content" v-html="renderedBody"></div>
 
-      <LikeButton :slug="slug" :tags="article?.tags || []" @tag-click="onTagClick" />
+      <LikeButton v-if="showLikes" :slug="slug" :tags="article?.tags || []" @tag-click="onTagClick" />
 
       <section class="faq-section" v-if="article.faq && article.faq.length">
         <h2>FAQ</h2>
@@ -60,9 +60,6 @@ import { useRoute, useNuxtApp, useAsyncData, useHead, navigateTo } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
 import LikeButton from '@/components/LikeButton.vue'
 import Breadcrumbs from '@/components/Breadcrumbs.vue'
-import { useLang } from '@/composables/useLang'
-
-const SUPPORTED_LANGS = ['en', 'ru', 'es', 'de', 'fr', 'zh', 'ja', 'uk', 'ko', 'pt', 'bn', 'it', 'fa', 'cs', 'zh-hk', 'pl']
 
 const route = useRoute()
 const slug = route.params.slug
@@ -71,19 +68,10 @@ const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
 const siteHost = computed(() => site.value?.domain || nuxtApp.$siteHost || 'web-smile.ru')
 
-const { currentLang } = useLang()
+// Лайки убраны на био-сайтах (bio и bio-localhost).
+const showLikes = computed(() => !['bio', 'bio-localhost'].includes(String(nuxtApp.$siteTopic || '')))
 
-const loadingLabel = computed(() => {
-  const labels = {
-    ru: 'Загрузка статьи…',
-    es: 'Cargando artículo…',
-    de: 'Artikel wird geladen…',
-    fr: 'Chargement de l’article…',
-    zh: '正在加载文章…',
-    ja: '記事を読み込み中…',
-  }
-  return labels[currentLang.value] || 'Loading article…'
-})
+const loadingLabel = 'Загрузка статьи…'
 
 function normalizeFaq(faq) {
   if (!Array.isArray(faq)) return []
@@ -108,16 +96,15 @@ function mergeArticle(base, translation) {
   return merged
 }
 
-// Load article from PostgreSQL on the server; on the client through /api/article.
+// Загрузка статьи из PostgreSQL на сервере; на клиенте — через /api/article.
 const { data: articleData } = useAsyncData(
-  `article-${slug}-${currentLang.value}`,
+  `article-${slug}`,
   async () => {
     if (process.server) {
       const { loadArticleForHost } = await import('../../server/utils/site-db')
       const { base, translation } = await loadArticleForHost(
         siteHost.value,
         slug,
-        currentLang.value
       )
       return mergeArticle(base, translation)
     }
@@ -125,7 +112,7 @@ const { data: articleData } = useAsyncData(
     const { $fetch } = await import('#app')
     const { base, translation } = await $fetch(
       `/api/article/${encodeURIComponent(slug)}`,
-      { query: { lang: currentLang.value, host: siteHost.value } }
+      { query: { host: siteHost.value } }
     ).catch(() => ({ base: null, translation: null }))
 
     return mergeArticle(base, translation)
@@ -236,13 +223,10 @@ useHead(() => {
   const art = article.value
   if (!art) return {}
   const schemas = [articleSchema.value, breadcrumbSchema.value, faqSchema.value].filter(Boolean)
-  const hreflangs = SUPPORTED_LANGS.map(l => ({ rel: 'alternate', hreflang: l, href: articleUrl.value }))
-  hreflangs.push({ rel: 'alternate', hreflang: 'x-default', href: articleUrl.value })
   return {
     title: art.seoTitle || art.title,
     link: [
       { rel: 'canonical', href: articleUrl.value },
-      ...hreflangs,
     ],
     meta: [
       {
