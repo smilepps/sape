@@ -8,3 +8,6 @@ node_modules/
 /models
 /db
 /tools
+# Local database backups
+/backups
+

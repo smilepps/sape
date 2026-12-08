@@ -25,15 +25,17 @@ const host = String(requestUrl.host || '').toLowerCase()
 // Блок нужен только в SSR-HTML страницы (его видит робот SAPE),
 // данные берутся серверным путём: Nuxt -> Caddy(:8090) -> php-fpm -> backlinks.php
 const { data } = useAsyncData(
-  `sape-${props.position}`,
+  `sape-${props.position}-${host}${requestUrl.pathname}`,
   async () => {
     if (!import.meta.server) return { html: '' }
     if (!SAPE_HOSTS.has(host)) return { html: '' }
     try {
-      const res = await $fetch('/api/sape-block', {
-        query: { host, uri: requestUrl.pathname + requestUrl.search },
+      const html = await $fetch('http://caddy:8090/sape-page.php', {
+        query: { site: 'avto', host, uri: requestUrl.pathname + requestUrl.search },
+        responseType: 'text',
+        timeout: 10_000,
       })
-      return { html: res?.html || '' }
+      return { html: String(html || '') }
     } catch {
       return { html: '' }
     }

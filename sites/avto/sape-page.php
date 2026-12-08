@@ -7,8 +7,8 @@
 //   site  — папка сайта (пока только avto)
 //   host  — домен страницы (используется для запроса к dispenser.globalbacklinks.com)
 //   uri   — путь страницы (REQUEST_URI)
-//   force=1 — принудительно показать check-code (для ручной проверки установки)
 //   debug=1 — добавить отладочный вывод
+// Check-code выводится на любую страницу, где ещё нет назначенных ссылок.
 
 header('Content-Type: text/html; charset=utf-8');
 
@@ -33,6 +33,37 @@ if (!defined('_BACKLINKS_USER')) {
 
 require_once $file;
 
+/**
+ * Мост совместимости: сервер SAPE (dispenser.globalbacklinks.com) отдаёт ключи
+ * вида __sape_*, а клиент backlinks.php 1.5.6 ожидает __backlinks_*.
+ * Подкласс нормализует ключи, не изменяя сам backlinks.php.
+ */
+class BACKLINKS_client_sape extends BACKLINKS_client
+{
+    protected function _set_data($data)
+    {
+        if (is_array($data)) {
+            $map = array(
+                '__sape_delimiter__'               => '__backlinks_delimiter__',
+                '__sape_teasers__'                 => '__backlinks_teasers__',
+                '__sape_page_obligatory_output__'  => '__backlinks_page_obligatory_output__',
+                '__sape_new_url__'                 => '__backlinks_new_url__',
+                '__sape_new_teasers_block__'       => '__backlinks_new_teasers_block__',
+                '__sape_show_only_block__'         => '__backlinks_show_only_block__',
+                '__sape_block_tpl__'               => '__backlinks_block_tpl__',
+                '__sape_block_tpl_options__'       => '__backlinks_block_tpl_options__',
+                '__sape_block_uri_idna__'          => '__backlinks_block_uri_idna__',
+            );
+            foreach ($map as $old => $new) {
+                if (array_key_exists($old, $data) && !array_key_exists($new, $data)) {
+                    $data[$new] = $data[$old];
+                }
+            }
+        }
+        return parent::_set_data($data);
+    }
+}
+
 $host = isset($_GET['host']) ? trim((string)$_GET['host']) : '';
 $uri  = isset($_GET['uri']) ? (string)$_GET['uri'] : '/';
 if ($host === '' || $uri === '') {
@@ -46,18 +77,20 @@ $options = array(
     'charset'           => 'UTF-8',
     'fetch_remote_type' => 'file_get_contents',
     'socket_timeout'    => 5,
+    // Всегда показываем check-code, если на страницу ещё не назначены ссылки.
+    // Когда SAPE назначит бэклинки конкретному URI — они имеют приоритет
+    // (см. BACKLINKS_client::_set_data: ссылки URI проверяются раньше).
+    'force_show_code'   => true,
 );
-if (!empty($_GET['force'])) {
-    $options['force_show_code'] = true;
-}
 if (!empty($_GET['debug'])) {
     $options['debug'] = true;
 }
 
 ob_start();
 try {
-    $client = new BACKLINKS_client($options);
+    $client = new BACKLINKS_client_sape($options);
     $html   = $client->return_block_links(2);
+    echo $html;
 } catch (Throwable $e) {
     ob_end_clean();
     http_response_code(500);

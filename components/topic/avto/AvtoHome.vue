@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
 import { formatArticleDate } from '@/composables/article-date'
+import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
@@ -171,6 +172,9 @@ const fmtDate = formatArticleDate
         </div>
       </div>
     </section>
+
+    <!-- ===== SAPE: блок бэклинков (только для сайтов из реестра SAPE_HOSTS) ===== -->
+    <SapeBlock :site="site" position="avto-home-bottom" />
   </div>
 </template>
 
