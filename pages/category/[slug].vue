@@ -1,5 +1,6 @@
 <template>
-  <div class="category-page">
+  <component :is="categoryComponent" v-if="categoryComponent" />
+  <div v-else class="category-page">
     <div class="shell category-shell">
       <div class="category-head">
         <a class="category-back" href="/">← {{ ui.backHome }}</a>
@@ -53,7 +54,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRoute, useNuxtApp } from '#app'
 import PopularArticles from '@/components/PopularArticles.vue'
 
@@ -62,6 +63,16 @@ const slug = String(route.params.slug || '')
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
+
+// Per-topic category page resolution (mirrors pages/index.vue Home dispatch):
+// each site owns its own category design file: one design file = one site.
+const topicCategoryPages = import.meta.glob('../../components/topic/*/*Category.vue')
+const topic = computed(() => String(nuxtApp.$siteTopic || site.value?.topic || '').toLowerCase())
+const categoryComponent = computed(() => {
+  const prefix = `../../components/topic/${topic.value}/`
+  const key = Object.keys(topicCategoryPages).find((k) => k.startsWith(prefix))
+  return key ? defineAsyncComponent(topicCategoryPages[key]) : null
+})
 
 const UI = {
 backHome: 'На главную', readMore: 'Читать статью', empty: 'В этом разделе пока нет статей.'
