@@ -13,7 +13,11 @@
 header('Content-Type: text/html; charset=utf-8');
 
 $site  = isset($_GET['site']) ? preg_replace('/[^a-z0-9_-]/i', '', (string)$_GET['site']) : 'avto';
-$roots = ['avto' => __DIR__];
+// Корни сайтов: папка sites/<site>, внутри — папка с кодом пользователя (hash) и backlinks.php.
+$roots = [
+    'avto'  => __DIR__,
+    'stroy' => dirname(__DIR__) . DIRECTORY_SEPARATOR . 'stroy',
+];
 if (!isset($roots[$site])) {
     http_response_code(400);
     exit;

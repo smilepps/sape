@@ -13,11 +13,13 @@ const props = defineProps({
   position: { type: String, default: 'article-bottom' },
 })
 
-// Хосты сайтов, добавленных в SAPE (бэклинки).
+// Хосты сайтов, добавленных в SAPE (бэклинки): host -> папка сайта в sites/.
 // Блок выводится только на них, остальные сайты не затронуты.
-const SAPE_HOSTS = new Set([
-  'xn---24-5cdkt0dfvpe9b.xn--p1ai', // авто-центр24.рф
-])
+const SAPE_SITES = {
+  'xn---24-5cdkt0dfvpe9b.xn--p1ai': 'avto', // авто-центр24.рф
+  'stroyio.ru': 'stroy', // СтройБаза
+}
+const SAPE_HOSTS = new Set(Object.keys(SAPE_SITES))
 
 const requestUrl = useRequestURL()
 const host = String(requestUrl.host || '').toLowerCase()
@@ -31,7 +33,7 @@ const { data } = useAsyncData(
     if (!SAPE_HOSTS.has(host)) return { html: '' }
     try {
       const html = await $fetch('http://caddy:8090/sape-page.php', {
-        query: { site: 'avto', host, uri: requestUrl.pathname + requestUrl.search },
+        query: { site: SAPE_SITES[host], host, uri: requestUrl.pathname + requestUrl.search },
         responseType: 'text',
         timeout: 10_000,
       })
