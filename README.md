@@ -3,6 +3,12 @@
 
 
 Проект — сеть тематических сайтов на Node.js с автоматизированной генерацией контента, «белым» SEO и монетизацией через рекламные блоки и биржу ссылок Sape. Сервис определяет сайт по HTTP Host и обслуживает каждый домен своим дизайном, контентом и позициями рекламы.
+dwsads.com	Изменить	
+stroyio.ru	Изменить	
+web-smile.ru	Изменить	
+тихийуют-дом.рф	Изменить	
+авто-центр24.рф	Изменить	
+
 
 | Сайт | Домен | Тема |
 |---|---|---|
@@ -10,9 +16,8 @@
 | «Понятный сигнал» | [web-smile.ru](https://web-smile.ru) | цифровая безопасность, приватность, устройства, сеть |
 | «Авто-центр24» | [авто-центр24.рф](https://авто-центр24.рф) | автоцентр, запчасти, сервис |
 | avto-blog.ru | [avto-blog.ru](https://avto-blog.ru) | авто |
-| bio.com | [bio.com](https://bio.com) | биология |
-| building-supplies.com | [building-supplies.com](https://building-supplies.com) | строительство, материалы |
-| cloud-hosting.com | [cloud-hosting.com](https://cloud-hosting.com) | хостинг |
+| bio | [bio](https://) | биология |
+| stroyio.ru | [stroyio.ru](https://stroyio.ru) | строительство, материалы |
 | dwsads.com | [dwsads.com](http://dwsads.com/) | DIY / fatto yourself |
 | nedvizhimost-gid | [nedvizhimost-gid](https://) | недвижимость |
 | travel-guide | [travel-guide](https://) | путешествия |
