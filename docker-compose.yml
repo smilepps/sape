@@ -15,6 +15,8 @@ services:
       - ./assets:/app/assets:ro
       - ./nuxt.config.ts:/app/nuxt.config.ts:ro
       - ./app.vue:/app/app.vue:ro
+      # Каталог сайтов (тематические конфиги/статьи файлового режима) — синхронно с репозиторием
+      - ./sites:/app/sites:ro
     env_file:
       - path: .env
         required: false

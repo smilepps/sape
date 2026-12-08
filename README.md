@@ -14,10 +14,8 @@
 | building-supplies.com | [building-supplies.com](https://building-supplies.com) | строительство, материалы |
 | cloud-hosting.com | [cloud-hosting.com](https://cloud-hosting.com) | хостинг |
 | dwsads.com | [dwsads.com](http://dwsads.com/) | DIY / fatto yourself |
-| home-repair.com | [home-repair.com](https://home-repair.com) | ремонт дома |
-| nedvizhimost-gid.ru | [nedvizhimost-gid.ru](https://nedvizhimost-gid.ru) | недвижимость |
-| stroyio.ru | [stroyio.ru](https://stroyio.ru) | строительство, материалы |
-| travel-guide.com | [travel-guide.com](https://travel-guide.com) | путешествия |
+| nedvizhimost-gid | [nedvizhimost-gid](https://) | недвижимость |
+| travel-guide | [travel-guide](https://) | путешествия |
 
 Веб-сервер выбирает сайт по HTTP Host. Неизвестный домен получает default-сайт «Понятный сигнал». Главная `web-smile.ru` включает карточки «Последние публикации» с иллюстрациями и update log из `sites/technology/site-update-log.json`; реальные даты статей выводятся только из `datePublished`/`dateModified`.
 
