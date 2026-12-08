@@ -282,20 +282,20 @@ building-supplies.com:80 {
 	}
 }
 
-dwsads.localhost {
+dwsads.com {
 	encode zstd gzip
 	handle {
 		reverse_proxy nuxt:3000 {
-			header_up Host dwsads.localhost
+			header_up Host dwsads.com
 		}
 	}
 }
 
-dwsads.localhost:80 {
+dwsads.com:80 {
 	encode zstd gzip
 	handle {
 		reverse_proxy nuxt:3000 {
-			header_up Host dwsads.localhost
+			header_up Host dwsads.com
 		}
 	}
 }

@@ -82,7 +82,7 @@ Invoke-WebRequest -Uri http://localhost:3000/ -Headers @{ Host = 'bio.localhost'
 | bio.localhost | bio-localhost |
 | building-supplies.com | stroy |
 | cloud-hosting.com | hosting |
-| dwsads.localhost | diy |
+| dwsads.com | diy |
 | home-repair.com | remont |
 | nedvizhimost-gid.ru | real-estate |
 | travel-guide.com | travel |
