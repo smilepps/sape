@@ -13,19 +13,32 @@ const props = defineProps({
   position: { type: String, default: 'article-bottom' },
 })
 
-const sapeConfig = props.site?.sape || {}
-const userCode = sapeConfig.user_code || ''
-const siteId = sapeConfig.site_id || ''
-const maxLinks = sapeConfig.max_links_per_block || 2
+// Хосты сайтов, добавленных в SAPE (бэклинки).
+// Блок выводится только на них, остальные сайты не затронуты.
+const SAPE_HOSTS = new Set([
+  'xn---24-5cdkt0dfvpe9b.xn--p1ai', // авто-центр24.рф
+])
 
-const { data, pending, error } = useAsyncData(
-  `sape-${props.position}-${userCode}`,
-  () => {
-    if (!userCode) return { html: '' }
-    return fetch(`/api/ads?user_code=${encodeURIComponent(userCode)}&site_id=${encodeURIComponent(siteId)}&max_links=${encodeURIComponent(maxLinks)}`)
-      .then((r) => r.json())
+const requestUrl = useRequestURL()
+const host = String(requestUrl.host || '').toLowerCase()
+
+// Блок нужен только в SSR-HTML страницы (его видит робот SAPE),
+// данные берутся серверным путём: Nuxt -> Caddy(:8090) -> php-fpm -> backlinks.php
+const { data } = useAsyncData(
+  `sape-${props.position}`,
+  async () => {
+    if (!import.meta.server) return { html: '' }
+    if (!SAPE_HOSTS.has(host)) return { html: '' }
+    try {
+      const res = await $fetch('/api/sape-block', {
+        query: { host, uri: requestUrl.pathname + requestUrl.search },
+      })
+      return { html: res?.html || '' }
+    } catch {
+      return { html: '' }
+    }
   },
-  { server: true, immediate: !!userCode }
+  { default: () => ({ html: '' }) },
 )
 
 const html = computed(() => data.value?.html || '')

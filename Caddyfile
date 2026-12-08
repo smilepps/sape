@@ -4,6 +4,22 @@
 
 }
 
+# Внутренний эндпоинт SAPE-бэклинков (только docker-сеть, наружу не публикуется).
+# Вызывается из Nuxt: http://caddy:8090/sape-page.php
+:8090 {
+	handle /sape-page.php {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/avto/sape-page.php
+				env DOCUMENT_ROOT /app/sites/avto
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
+	respond 404
+}
+
 # Все неизвестные хосты — явный 404 вместо пустой страницы
 http:// {
 	respond 404
