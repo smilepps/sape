@@ -25,6 +25,8 @@
 
       <TableOfContents :sections="article?.sections || []" />
 
+      <component :is="topicArticleLinks" v-if="topicArticleLinks" :article="article" :slug="slug" />
+
       <LikeButton v-if="showLikes" :slug="slug" :tags="article?.tags || []" @tag-click="onTagClick" />
 
       <section class="faq-section" v-if="article.faq && article.faq.length">
@@ -35,7 +37,7 @@
         </div>
       </section>
 
-      <RelatedArticles :article="article" />
+      <RelatedArticles v-if="!isTech" :article="article" />
 
       <PopularArticles :limit="3" sort="likes" :title="''" />
 
@@ -46,7 +48,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useRoute, useNuxtApp, useAsyncData, useHead, navigateTo } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
 import LikeButton from '@/components/LikeButton.vue'
@@ -64,6 +66,15 @@ const site = computed(() => nuxtApp.$site || null)
 
 // Лайки убраны на био-сайтах (bio и bio-localhost).
 const showLikes = computed(() => !['bio', 'bio-localhost'].includes(String(nuxtApp.$siteTopic || '')))
+
+// Диспетчер блоков перелинковки по topic сайта (тот же паттерн, что у pages/category).
+const topicArticleLinkPages = import.meta.glob('../../components/topic/*/*ArticleLinks.vue')
+const topic = computed(() => String(nuxtApp.$siteTopic || site.value?.topic || '').toLowerCase())
+const isTech = computed(() => topic.value === 'tech')
+const topicArticleLinks = computed(() => {
+  const key = Object.keys(topicArticleLinkPages).find((k) => k.startsWith(`../../components/topic/${topic.value}/`))
+  return key ? defineAsyncComponent(topicArticleLinkPages[key]) : null
+})
 
 const loadingLabel = 'Загрузка статьи…'
 
@@ -86,6 +97,10 @@ function mergeArticle(base, translation) {
   merged.faq = translatedFaq.length ? translatedFaq : normalizeFaq(base?.faq)
   merged.datePublished = translation?.datePublished || base?.datePublished || ''
   merged.dateModified = translation?.dateModified || base?.dateModified || merged.datePublished || ''
+  // Пустой массив тегов в переводе не должен затирать теги базовой статьи.
+  if (!Array.isArray(translation?.tags) || !translation.tags.length) {
+    merged.tags = base?.tags || []
+  }
   return merged
 }
 
