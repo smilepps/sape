@@ -1,4 +1,3 @@
-import { domainToASCII } from 'node:url'
 import { dbQuery } from './db'
 
 export interface SiteRegistryEntry {
@@ -26,7 +25,7 @@ export function normalizeSiteDomain(value = '') {
   if (!host) return ''
   host = host.replace(/^https?:\/\//i, '').split('/')[0].trim().toLowerCase()
   host = host.split(',')[0].trim().replace(/:\d+$/, '').replace(/\.$/, '')
-  return domainToASCII(host) || host
+  return host
 }
 
 export function normalizeSiteTopic(value = '') {

@@ -30,7 +30,8 @@ export default defineEventHandler(async (event) => {
     const body = await readBody(event)
     const slug = String(body.slug || '')
     if (!slug) throw createError({ statusCode: 400, statusMessage: 'slug required' })
-    if (!siteId) throw createError({ statusCode: 404, statusMessage: 'site not found' })
+    // Сайт без записи в БД (локальный файловый fallback) — просто не считаем просмотры.
+    if (!siteId) return { views: 0, total: 0 }
 
     // Один запрос: upsert + новое значение + итог по сайту.
     const row = await dbQueryOne<{ views: number; total: number }>(

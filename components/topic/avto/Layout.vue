@@ -3,6 +3,7 @@
     <AvtoHeader :site="site" />
     <main id="main" class="avto-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <AvtoFooter :site="site" />
   </div>

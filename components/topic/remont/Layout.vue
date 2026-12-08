@@ -3,6 +3,7 @@
     <RemontHeader :site="site" />
     <main id="main" class="remont-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <RemontFooter :site="site" />
   </div>

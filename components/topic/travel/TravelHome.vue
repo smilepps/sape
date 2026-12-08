@@ -8,7 +8,7 @@
           <h1 class="showcase__title">{{ leadTitle }}</h1>
           <p class="showcase__excerpt" v-if="lead.excerpt">{{ lead.excerpt }}</p>
           <div class="showcase__meta">
-            <span class="meta-num">{{ lead.datePublished || '' }}</span>
+            <span class="meta-num">{{ formatArticleDate(lead.datePublished) }}</span>
             <NuxtLink v-if="lead" class="btn-cta" :to="articleLink(lead.slug)">
               Смотреть маршрут
             </NuxtLink>
@@ -55,7 +55,7 @@
               <p class="feed-item__cat" v-if="a.categoryLabel">{{ a.categoryLabel }}</p>
               <h3 class="feed-item__title">{{ a.title }}</h3>
               <p class="feed-item__excerpt" v-if="a.excerpt">{{ a.excerpt }}</p>
-              <time class="feed-item__date" :datetime="a.datePublished">{{ a.datePublished }}</time>
+              <time class="feed-item__date" :datetime="a.datePublished">{{ formatArticleDate(a.datePublished) }}</time>
             </div>
           </NuxtLink>
           <SapeBlock v-if="i === 1" :site="site" position="travel-home-after-second-card" />
@@ -99,6 +99,7 @@
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
+import { formatArticleDate } from '@/composables/article-date'
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -129,7 +130,7 @@ const heroText = computed(
             <h2 class="rm-lead-title">{{ lead.title }}</h2>
           </NuxtLink>
           <p v-if="lead.excerpt" class="rm-lead-excerpt">{{ lead.excerpt }}</p>
-          <p v-if="lead.datePublished" class="rm-mono rm-lead-date">{{ lead.datePublished }}</p>
+          <p v-if="lead.datePublished" class="rm-mono rm-lead-date">{{ formatArticleDate(lead.datePublished) }}</p>
         </aside>
       </div>
     </header>
@@ -208,7 +209,7 @@ const heroText = computed(
                 <span v-if="a.excerpt" class="rm-row-excerpt">{{ a.excerpt }}</span>
               </NuxtLink>
             </td>
-            <td class="rm-row-date rm-mono">{{ a.datePublished || a.dateModified || '—' }}</td>
+            <td class="rm-row-date rm-mono">{{ formatArticleDate(a.datePublished || a.dateModified) || '—' }}</td>
           </tr>
         </tbody>
       </table>

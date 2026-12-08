@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -38,12 +39,7 @@ const steps = computed(() => {
   return Array.isArray(list) ? list.filter(Boolean) : []
 })
 
-function formatDate(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' })
-}
+const formatDate = formatArticleDate
 
 const materials = [
   { name: 'Дуб, брашированный', tone: 'oklch(0.78 0.05 75)', pattern: 'wood' },

@@ -147,6 +147,8 @@
     </section>
 
     <SapeBlock :site="site" position="home-after-feature" />
+
+    <PopularArticles :limit="5" sort="likes" title="Популярные статьи" />
   </div>
   </div>
 </template>
@@ -155,16 +157,17 @@
 import { computed, defineAsyncComponent } from 'vue'
 import { useNuxtApp } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
+import PopularArticles from '@/components/PopularArticles.vue'
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
 
 // Per-topic homepage resolution (mirrors app.vue Layout resolution).
 // Each site owns its own Home component: one design file = one site.
-const topicHomes = import.meta.glob('./components/topic/*/*Home.vue')
+const topicHomes = import.meta.glob('../components/topic/*/*Home.vue')
 const topic = computed(() => String(nuxtApp.$siteTopic || site.value?.topic || '').toLowerCase())
 const homeComponent = computed(() => {
-  const prefix = `./components/topic/${topic.value}/`
+  const prefix = `../components/topic/${topic.value}/`
   const key = Object.keys(topicHomes).find((k) => k.startsWith(prefix))
   return key ? defineAsyncComponent(topicHomes[key]) : null
 })

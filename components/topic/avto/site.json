@@ -1,206 +1,369 @@
-﻿{
-  "domain": "xn---24-5cdkt0dfvpe9b.xn--p1ai",
-  "canonicalUrl": "https://xn---24-5cdkt0dfvpe9b.xn--p1ai",
-  "seo": {
-    "previewRobots": "noindex,nofollow",
-    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
-    "structuredData": true
+{
+  "logo": "/assets/logo.svg",
+  "sape": {
+    "enabled": false,
+    "site_id": "",
+    "user_code": "",
+    "max_links_per_block": 2
   },
+  "slug": "avto-blog",
+  "brand": "АвтоБлог",
+  "theme": "home",
+  "title": "Автоблог: выбор машины, обслуживание, страхование",
+  "topic": "avto",
+  "author": {
+    "name": "Дмитрий Кузнецов, автоэксперт",
+    "role": "автоэксперт",
+    "photo": ""
+  },
+  "domain": "xn---24-5cdkt0dfvpe9b.xn--p1ai",
+  "groups": [
+    {
+      "id": "reviews",
+      "label": "Обзоры",
+      "topics": [
+        "Седаны",
+        "Кроссоверы",
+        "Электро"
+      ],
+      "description": "Тест-драйвы и честные обзоры моделей: что показывает практика владения, а не рекламный проспект."
+    },
+    {
+      "id": "repair",
+      "label": "Ремонт",
+      "topics": [
+        "Двигатель",
+        "Подвеска",
+        "Электрика"
+      ],
+      "description": "Ремонт своими руками и в сервисе: диагностика, типовые болячки, цены и очередность работ."
+    },
+    {
+      "id": "tech",
+      "label": "Технологии",
+      "topics": [
+        "Электромобили",
+        "Автопилот",
+        "Безопасность"
+      ],
+      "description": "Автомобильные технологии: электро, гибриды, автопилот, подключённые сервисы и подписки."
+    },
+    {
+      "id": "maintenance",
+      "label": "Обслуживание",
+      "topics": [
+        "ТО",
+        "Шины",
+        "Масла"
+      ],
+      "description": "Обслуживание и эксплуатация: ТО, сезоны, шины, жидкости и профилактика до поездки к мастеру."
+    },
+    {
+      "id": "pereoborudovanie",
+      "label": "Переоборудование",
+      "topics": [
+        "ГБО",
+        "Электро",
+        "Подвеска",
+        "Двигатель",
+        "Крепление"
+      ],
+      "description": "Переоборудование: ГБО, фаркопы, экспедиционные и специальные доработки — законно и безопасно."
+    },
+    {
+      "id": "aksessuary",
+      "label": "Аксессуары и ништяки",
+      "topics": [
+        "Видеорегистраторы",
+        "Навигаторы",
+        "Детские кресла",
+        "Отопители",
+        "Компрессоры",
+        "Подогрев",
+        "TPMS",
+        "Комбо",
+        "Животные",
+        "Багажник",
+        "Зарядки",
+        "Автохимия"
+      ],
+      "description": "Аксессуары и ништяки: что реально нужно в дороге, а что пустая трата денег — после тестов на практике."
+    },
+    {
+      "id": "tuning",
+      "label": "Тюнинг и стиль",
+      "topics": [
+        "Внешний тюнинг",
+        "Салон",
+        "Звук",
+        "Свет",
+        "Подвеска",
+        "Тормоза"
+      ],
+      "description": "Тюнинг и стиль: внешний вид, салон, звук, свет и подвеска — с точки зрения вкуса и закона."
+    },
+    {
+      "id": "news",
+      "label": "Новости",
+      "topics": [
+        "Автопром",
+        "Рынок",
+        "Технологии"
+      ],
+      "description": "Короткие новости автомира: рынок, технологии, правила и тренды — по делу, без воды."
+    }
+  ],
+  "tagline": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
+  "heroText": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
+  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
+  "seoTitle": "Автоблог: выбор авто, обслуживание и страхование",
+  "heroImage": "/assets/hero.svg",
+  "heroTitle": "Автоблог: выбор машины, обслуживание, страхование",
+  "noteTitle": "Правило редакции",
+  "categories": [
+    {
+      "id": "reviews",
+      "label": "Обзоры",
+      "topics": [
+        "Седаны",
+        "Кроссоверы",
+        "Электро"
+      ],
+      "description": "Тест-драйвы и честные обзоры моделей: что показывает практика владения, а не рекламный проспект."
+    },
+    {
+      "id": "repair",
+      "label": "Ремонт",
+      "topics": [
+        "Двигатель",
+        "Подвеска",
+        "Электрика"
+      ],
+      "description": "Ремонт своими руками и в сервисе: диагностика, типовые болячки, цены и очередность работ."
+    },
+    {
+      "id": "tech",
+      "label": "Технологии",
+      "topics": [
+        "Электромобили",
+        "Автопилот",
+        "Безопасность"
+      ],
+      "description": "Автомобильные технологии: электро, гибриды, автопилот, подключённые сервисы и подписки."
+    },
+    {
+      "id": "maintenance",
+      "label": "Обслуживание",
+      "topics": [
+        "ТО",
+        "Шины",
+        "Масла"
+      ],
+      "description": "Обслуживание и эксплуатация: ТО, сезоны, шины, жидкости и профилактика до поездки к мастеру."
+    },
+    {
+      "id": "pereoborudovanie",
+      "label": "Переоборудование",
+      "topics": [
+        "ГБО",
+        "Электро",
+        "Подвеска",
+        "Двигатель",
+        "Крепление"
+      ],
+      "description": "Переоборудование: ГБО, фаркопы, экспедиционные и специальные доработки — законно и безопасно."
+    },
+    {
+      "id": "aksessuary",
+      "label": "Аксессуары и ништяки",
+      "topics": [
+        "Видеорегистраторы",
+        "Навигаторы",
+        "Детские кресла",
+        "Отопители",
+        "Компрессоры",
+        "Подогрев",
+        "TPMS",
+        "Комбо",
+        "Животные",
+        "Багажник",
+        "Зарядки",
+        "Автохимия"
+      ],
+      "description": "Аксессуары и ништяки: что реально нужно в дороге, а что пустая трата денег — после тестов на практике."
+    },
+    {
+      "id": "tuning",
+      "label": "Тюнинг и стиль",
+      "topics": [
+        "Внешний тюнинг",
+        "Салон",
+        "Звук",
+        "Свет",
+        "Подвеска",
+        "Тормоза"
+      ],
+      "description": "Тюнинг и стиль: внешний вид, салон, звук, свет и подвеска — с точки зрения вкуса и закона."
+    },
+    {
+      "id": "news",
+      "label": "Новости",
+      "topics": [
+        "Автопром",
+        "Рынок",
+        "Технологии"
+      ],
+      "description": "Короткие новости автомира: рынок, технологии, правила и тренды — по делу, без воды."
+    }
+  ],
+  "heroButton": "Читать материалы",
+  "heroKicker": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
+  "homeBlocks": [
+    "hero",
+    "topics",
+    "feature",
+    "how",
+    "articles",
+    "faq",
+    "sources",
+    "note"
+  ],
+  "advertising": {
+    "vk": {
+      "enabled": false,
+      "pixelId": ""
+    },
+    "rsya": {
+      "siteId": "",
+      "enabled": false
+    },
+    "slots": {
+      "article-top": {
+        "id": "",
+        "size": "responsive",
+        "label": "??????? ????? ???????",
+        "enabled": true,
+        "provider": "adsense"
+      },
+      "article-bottom": {
+        "id": "",
+        "size": "responsive",
+        "label": "?????? ??????? ????? ??????",
+        "enabled": true,
+        "provider": "direct"
+      },
+      "article-middle": {
+        "id": "",
+        "size": "responsive",
+        "label": "????????? ????? ????? ?????????",
+        "enabled": false,
+        "provider": ""
+      },
+      "home-after-feature": {
+        "id": "",
+        "size": "responsive",
+        "label": "????????? ????? ????? ????????????? ?????",
+        "enabled": false,
+        "provider": ""
+      }
+    },
+    "direct": {
+      "enabled": false
+    },
+    "adsense": {
+      "enabled": false,
+      "publisherId": ""
+    },
+    "enabled": true,
+    "adsTxtEntries": [],
+    "cmpConfigured": true,
+    "googleAdManager": {
+      "enabled": false,
+      "networkCode": ""
+    },
+    "privacyReviewed": false,
+    "publisherApproved": true,
+    "yandexAutoplacement": {
+      "pageId": "",
+      "enabled": false
+    }
+  },
+  "description": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
+  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
+  "navSections": [
+    {
+      "id": "reviews",
+      "label": "Обзоры",
+      "topics": [
+        "Седаны",
+        "Кроссоверы",
+        "Электро"
+      ]
+    },
+    {
+      "id": "repair",
+      "label": "Ремонт",
+      "topics": [
+        "Двигатель",
+        "Подвеска",
+        "Электрика"
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "Технологии",
+      "topics": [
+        "Электромобили",
+        "Автопилот",
+        "Безопасность"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "label": "Обслуживание",
+      "topics": [
+        "ТО",
+        "Шины",
+        "Масла"
+      ]
+    }
+  ],
+  "canonicalUrl": "https://xn---24-5cdkt0dfvpe9b.xn--p1ai",
+  "designTokens": {
+    "bg": "#f5f8ff",
+    "ink": "#0f2557",
+    "body": "\"Inter\",Arial,sans-serif",
+    "line": "#dbe7ff",
+    "mono": "\"JetBrains Mono\",monospace",
+    "muted": "#4b6392",
+    "paper": "#fff",
+    "accent": "#2563eb",
+    "radius": "12px",
+    "shadow": "0 4px 6px rgba(0,0,0,.05)",
+    "display": "\"Inter\",Arial,sans-serif",
+    "radiusLg": "20px",
+    "shadowLg": "0 10px 15px rgba(0,0,0,.08)",
+    "accentSoft": "#e8f0ff"
+  },
+  "featureTitle": "Редакционный принцип",
+  "heroImageAlt": "Обложка журнала Автоблог: выбор машины, обслуживание, страхование",
+  "seoDescription": "Обзоры машин, расходы на обслуживание, выбор автостраховки и советы покупателям б/у и новых авто.",
   "contentSettings": {
     "minimumSections": 7,
     "minimumWords": 550,
     "requireHumanReview": true,
     "refreshAfterDays": 120
   },
-  "author": {
-    "name": "Дмитрий Кузнецов, автоэксперт",
-    "role": "автоэксперт",
-    "photo": ""
+  "seo": {
+    "previewRobots": "noindex,nofollow",
+    "productionRobots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+    "structuredData": true
   },
-  "slug": "avto-blog",
-  "theme": "home",
-  "title": "Автоблог: выбор машины, обслуживание, страхование",
-  "brand": "АВТО БЛОГ",
-  "tagline": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
-  "description": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
-  "seoTitle": "Автоблог: выбор авто, обслуживание и страхование",
-  "seoDescription": "Обзоры машин, расходы на обслуживание, выбор автостраховки и советы покупателям б/у и новых авто.",
-  "logo": "/assets/logo.svg",
-  "heroImage": "/assets/hero.svg",
-  "heroImageAlt": "Обложка журнала Автоблог: выбор машины, обслуживание, страхование",
-  "heroKicker": "Честные обзоры авто, расходы на обслуживание и выбор страховки",
-  "heroTitle": "Автоблог: выбор машины, обслуживание, страхование",
-  "heroText": "Авто журнал: как выбрать машину, сколько стоит обслуживание, как оформить страховку и не переплатить при покупке.",
-  "heroButton": "Читать материалы",
+  "layoutVariant": "v6",
   "stats": [
     {
       "value": "01",
       "label": "Честные обзоры авто, расходы на обслуживание и выбор страховки"
     }
-  ],
-  "topics": [
-    "Выбор авто",
-    "Обслуживание",
-    "Страхование",
-    "Запчасти"
-  ],
-  "featureTitle": "Редакционный принцип",
-  "featureText": "Мы пишем практически, показываем реальные ограничения и не обещаем чудес.",
-  "noteTitle": "Правило редакции",
-  "noteText": "Советы носят ознакомительный характер. Перед важными решениями проконсультируйтесь со специалистом.",
-  "advertising": {
-    "enabled": false,
-    "publisherApproved": false,
-    "cmpConfigured": false,
-    "privacyReviewed": false,
-    "adsense": {
-      "enabled": false,
-      "publisherId": ""
-    },
-    "rsya": {
-      "enabled": false,
-      "siteId": ""
-    },
-    "direct": {
-      "enabled": false
-    },
-    "googleAdManager": {
-      "enabled": false,
-      "networkCode": ""
-    },
-    "vk": {
-      "enabled": false,
-      "pixelId": ""
-    },
-    "adsTxtEntries": [],
-    "slots": {
-      "home-after-feature": {
-        "enabled": false,
-        "provider": "",
-        "id": "",
-        "label": "Рекламное место после редакционного блока",
-        "size": "responsive"
-      },
-      "article-top": {
-        "enabled": false,
-        "provider": "",
-        "id": "",
-        "label": "Рекламное место перед статьёй",
-        "size": "responsive"
-      },
-      "article-middle": {
-        "enabled": false,
-        "provider": "",
-        "id": "",
-        "label": "Рекламное место между разделами",
-        "size": "responsive"
-      },
-      "article-bottom": {
-        "enabled": false,
-        "provider": "",
-        "id": "",
-        "label": "Рекламное место после статьи",
-        "size": "responsive"
-      }
-    }
-  },
-  "layoutVariant": "v6",
-  "designTokens": {
-    "bg": "#fbfbfb",
-    "paper": "#ffffff",
-    "ink": "#111827",
-    "muted": "#6b7280",
-    "line": "#e5e7eb",
-    "accent": "#dc2626",
-    "accentSoft": "#fee2e2",
-    "display": "\"Manrope\",Arial,sans-serif",
-    "body": "\"DM Sans\",Arial,sans-serif",
-    "mono": "\"DM Mono\",monospace",
-    "radius": "12px",
-    "radiusLg": "24px",
-    "shadow": "0 8px 24px rgba(0,0,0,.07)",
-    "shadowLg": "0 24px 60px rgba(0,0,0,.10)"
-  },
-  "groups": [
-    {
-      "id": "svet",
-      "slug": "svet",
-      "label": "Свет и атмосфера",
-      "title": "Свет и атмосфера",
-      "icon": "leaf",
-      "topics": [
-        "Выбор авто"
-      ]
-    },
-    {
-      "id": "planirovka",
-      "slug": "planirovka",
-      "label": "Планировка",
-      "title": "Планировка",
-      "icon": "sun",
-      "topics": [
-        "Обслуживание"
-      ]
-    },
-    {
-      "id": "materialy",
-      "slug": "materialy",
-      "label": "Материалы",
-      "title": "Материалы",
-      "icon": "shield",
-      "topics": [
-        "Страхование"
-      ]
-    },
-    {
-      "id": "hranenie",
-      "slug": "hranenie",
-      "label": "Хранение",
-      "title": "Хранение",
-      "icon": "signal",
-      "topics": [
-        "Запчасти"
-      ]
-    }
-  ],
-  "homeBlocks": [
-    "hero",
-    "topics",
-    "feature",
-    "articles",
-    "sape",
-    "stats",
-    "how"
-  ],
-  "categories": [
-    {
-      "id": "svet",
-      "label": "Свет и атмосфера",
-      "topics": [
-        "Выбор авто"
-      ]
-    },
-    {
-      "id": "planirovka",
-      "label": "Планировка",
-      "topics": [
-        "Обслуживание"
-      ]
-    },
-    {
-      "id": "materialy",
-      "label": "Материалы",
-      "topics": [
-        "Страхование"
-      ]
-    },
-    {
-      "id": "hranenie",
-      "label": "Хранение",
-      "topics": [
-        "Запчасти"
-      ]
-    }
-  ],
-  "topic": "avto"
+  ]
 }

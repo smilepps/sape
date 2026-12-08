@@ -1,9 +1,9 @@
-﻿<template>
+<template>
   <footer class="stroy-footer">
     <div class="stroy-footer__top">
       <div class="stroy-footer__brand">
-        <a class="stroy-footer__logo" href="/" :aria-label="`BUILDING SUPPLIES — ${ui.home}`">
-          BUILDING SUPPLIES<span aria-hidden="true">.</span>
+        <a class="stroy-footer__logo" href="/" :aria-label="`СтройБаза — ${ui.home}`">
+          {{ site?.brand || 'СтройБаза' }}
         </a>
         <p class="stroy-footer__tagline">{{ site?.tagline }}</p>
         <p class="stroy-footer__note">
@@ -39,7 +39,7 @@
     </div>
 
     <div class="stroy-footer__bottom">
-      <span>BUILDING SUPPLIES &copy; {{ year }}</span>
+      <span>{{ site?.brand || 'СтройБаза' }} &copy; {{ year }}</span>
       <span class="stroy-footer__colophon">{{ site?.category }}</span>
       <a class="stroy-footer__toplink" href="#main">↑</a>
     </div>

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -44,12 +45,7 @@ const steps = computed(() => (Array.isArray(site.value?.howSteps) ? site.value.h
 
 const feedInsertAt = 2
 
-function fmtDate(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return String(value)
-  return d.toISOString().slice(0, 10)
-}
+const fmtDate = formatArticleDate
 
 const summaryStats = computed(() => [
   { label: 'статей в базе', value: String(articles.value.length).padStart(2, '0') },

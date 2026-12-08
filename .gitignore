@@ -5,3 +5,6 @@
 # Node dependencies and local data
 node_modules/
 /package-lock.json
+/models
+/db
+/tools

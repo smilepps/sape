@@ -3,6 +3,7 @@
     <BioHeader :site="site" />
     <main id="main" class="bio-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <BioFooter :site="site" />
   </div>

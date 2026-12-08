@@ -3,6 +3,7 @@
     <TravelHeader :site="site" />
     <main id="main" class="travel-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <TravelFooter :site="site" />
   </div>

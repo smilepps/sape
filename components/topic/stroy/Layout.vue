@@ -1,8 +1,9 @@
-﻿<template>
+<template>
   <div class="stroy-layout site-wrapper site-building-supplies-com">
     <StroyHeader :site="site" />
     <main id="main" class="stroy-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <StroyFooter :site="site" />
   </div>
@@ -37,7 +38,7 @@ const pageUrl = computed(() => {
   return `${siteUrl.value}${path}`
 })
 
-const pageTitle = computed(() => site.value?.seoTitle || site.value?.title || 'BUILDING SUPPLIES')
+const pageTitle = computed(() => site.value?.seoTitle || site.value?.title || 'СтройБаза')
 const pageDescription = computed(() => site.value?.seoDescription || site.value?.description || '')
 const pageImage = computed(() => {
   const image = site.value?.heroImage || '/assets/hero.svg'
@@ -48,7 +49,7 @@ const pageImage = computed(() => {
 const organizationSchema = computed(() => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'BUILDING SUPPLIES',
+  name: site.value?.brand || 'СтройБаза',
   url: siteUrl.value,
   logo: pageImage.value,
 }))
@@ -68,7 +69,7 @@ useHead(() => ({
     { property: 'og:description', content: pageDescription.value },
     { property: 'og:url', content: pageUrl.value },
     { property: 'og:image', content: pageImage.value },
-    { property: 'og:site_name', content: 'BUILDING SUPPLIES' },
+    { property: 'og:site_name', content: site.value?.brand || 'СтройБаза' },
     { property: 'og:locale', content: 'ru_RU' },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: pageTitle.value },

@@ -11,6 +11,13 @@ function escapeXml(str: string) {
     .replace(/'/g, '&apos;')
 }
 
+function formatLastmod(value: unknown) {
+  if (!value) return ''
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  const match = String(value).match(/^\d{4}-\d{2}-\d{2}/)
+  return match ? match[0] : ''
+}
+
 export default defineEventHandler(async (event) => {
   const host = event.node.req.headers.host
   const hostname = normalizeHost(String(host || ''))
@@ -56,7 +63,8 @@ export default defineEventHandler(async (event) => {
     )
     for (const article of articles) {
       const lastmod = article.modified_at || article.published_at
-      const lastmodXml = lastmod ? `<lastmod>${escapeXml(String(lastmod).slice(0, 10))}</lastmod>` : ''
+      const lastmodValue = formatLastmod(lastmod)
+      const lastmodXml = lastmodValue ? `<lastmod>${lastmodValue}</lastmod>` : ''
       urls.push(`  <url><loc>${escapeXml(baseUrl + '/article/' + article.slug)}</loc>${lastmodXml}<changefreq>monthly</changefreq><priority>0.9</priority></url>`)
     }
   }

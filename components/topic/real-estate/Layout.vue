@@ -3,6 +3,7 @@
     <RealEstateHeader :site="site" />
     <main id="main" class="real-estate-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <RealEstateFooter :site="site" />
   </div>

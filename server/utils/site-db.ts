@@ -106,8 +106,9 @@ function applyLocalIdentity(site: any, hostname: string, topic: string) {
 
 function isoDate(value: unknown): string | undefined {
   if (!value) return undefined
-  const date = value instanceof Date ? value : new Date(String(value))
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  const match = String(value).match(/^(\d{4}-\d{2}-\d{2})/)
+  return match?.[1]
 }
 
 /** Кэш готовой карточки сайта на хост: гасим 2-3 DB-запроса на каждый SSR-запрос. */
@@ -142,7 +143,7 @@ export async function loadSiteForHostDb(host: string): Promise<{ site: any; host
   if (!resolvedTopicSite) {
     for (const c of candidates) {
       const dirName = c.replace('.localhost', '')
-      if (fs.existsSync(path.join('/app/sites', dirName, 'site.json'))) { resolvedTopicSite = dirName; break }
+      if (existsSync(join('/app/sites', dirName, 'articles'))) { resolvedTopicSite = dirName; break }
     }
   }
 
@@ -190,7 +191,13 @@ export async function loadSiteForHostDb(host: string): Promise<{ site: any; host
   }
 
   if (!site && resolvedTopicSite) {
-    const base = readPerTopicSite(resolvedTopicSite)
+    let base = readPerTopicSite(resolvedTopicSite)
+    if (!base) {
+      const siteJson = join('/app/sites', resolvedTopicSite, 'site.json')
+      if (existsSync(siteJson)) {
+        try { base = JSON.parse(readFileSync(siteJson, 'utf8')) } catch { base = null }
+      }
+    }
     if (base) {
       site = { ...base }
       site.pages = {}
@@ -253,7 +260,7 @@ export async function loadSiteForHostDb(host: string): Promise<{ site: any; host
   // Topic всегда из реестра: без него клиент (app.vue) не найдёт Layout топика.
   if (site && !site.topic && topic) site.topic = topic
 
-  if (site) applyLocalIdentity(site, hostname, topic)
+  if (site) applyLocalIdentity(site, hostname, resolvedTopicSite || topic)
 
   const result = { site, host: siteHost, topic }
   siteCache.set(hostname, { at: Date.now(), result })
@@ -273,11 +280,11 @@ export async function loadArticleForHost(
   if (!resolvedTopic) {
     for (const c of candidates) {
       const dirName = c.replace('.localhost', '')
-      if (fs.existsSync(path.join('/app/sites', dirName, 'site.json'))) { resolvedTopic = dirName; break }
+      if (existsSync(join('/app/sites', dirName, 'articles'))) { resolvedTopic = dirName; break }
     }
   }
 
-  if (!slug) return { base: null, translation: null, host: hostname, topic: resolvedTopic: resolvedTopic }
+  if (!slug) return { base: null, translation: null, host: hostname, topic: resolvedTopic }
 
   // Файловый fallback для локальных тем без записи в БД (sites/<topic>/articles/<slug>.json).
   const diskArticle = readArticleFromDisk(resolvedTopic, slug)
@@ -348,10 +355,10 @@ export async function loadArticleForHost(
 /** Читает статью с диска (файловый режим тем без БД): sites/<topic>/articles/<slug>.json. */
 function readArticleFromDisk(topic: string | null, slug: string): { base: any; translation: null; host: string; topic: string } | null {
   if (!topic) return null
-  const filePath = path.join('/app/sites', topic, 'articles', slug + '.json')
+  const filePath = join('/app/sites', topic, 'articles', slug + '.json')
   try {
-    if (!fs.existsSync(filePath)) return null
-    const a = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+    if (!existsSync(filePath)) return null
+    const a = JSON.parse(readFileSync(filePath, 'utf8'))
     const base = {
       slug,
       type: a.type || '',
@@ -367,6 +374,9 @@ function readArticleFromDisk(topic: string | null, slug: string): { base: any; t
       excerpt: a.excerpt || '',
       image: a.image || '',
       imageAlt: a.imageAlt || '',
+      images: Array.isArray(a.images) ? a.images : [],
+      sources: Array.isArray(a.sources) ? a.sources : [],
+      tags: Array.isArray(a.tags) ? a.tags : [],
       datePublished: a.datePublished || '',
       dateModified: a.dateModified || '',
       sections: Array.isArray(a.sections) ? a.sections : [],

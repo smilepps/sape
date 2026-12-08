@@ -55,7 +55,7 @@ const { isDark, toggleTheme } = useTheme()
 
 const navItems = computed(() => {
   const categories = props.site?.categories || []
-  return categories.slice(0, 6).map((group) => ({
+  return categories.map((group) => ({
     id: group.id || group.label,
     label: group.label,
     href: '/category/' + encodeURIComponent(group.id || group.label || ''),

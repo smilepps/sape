@@ -30,6 +30,7 @@ export { requestIdleCallback, cancelIdleCallback } from '#app/compat/idle-callba
 export { setInterval } from '#app/compat/interval';
 export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composables';
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
+export { formatArticleDate } from '../composables/article-date';
 export { useSite, SiteConfig } from '../composables/useSite';
 export { useTheme } from '../composables/useTheme';
 export { UI_LABELS, useUi } from '../composables/useUi';

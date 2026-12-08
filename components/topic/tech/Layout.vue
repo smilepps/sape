@@ -3,6 +3,7 @@
     <TechHeader :site="site" />
     <main id="main" class="tech-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <TechFooter :site="site" />
   </div>

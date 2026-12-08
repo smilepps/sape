@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -30,13 +31,7 @@ const faqItem = (item) => ({
   a: item?.a || item?.answer || ''
 })
 
-function formatDate(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return ''
-  const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`
-}
+const formatDate = formatArticleDate
 </script>
 
 <template>

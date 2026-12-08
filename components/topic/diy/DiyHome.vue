@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -34,14 +35,7 @@ function categoryHref(id) {
   return `/category/${id}`
 }
 
-const monthNames = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-
-function formatDate(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return String(value)
-  return `${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`
-}
+const formatDate = formatArticleDate
 
 // Псевдо-данные для мастерской: число шагов и сложность вычисляются из контента
 function stepCount(article, index) {

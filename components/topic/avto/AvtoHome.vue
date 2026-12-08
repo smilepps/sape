@@ -1,481 +1,671 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
-import SapeBlock from '@/components/SapeBlock.vue'
+import { formatArticleDate } from '@/composables/article-date'
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
 
-const heroTitle = computed(() =>
-  site.value?.heroTitle || site.value?.title || 'Автоблог: выбор, обслуживание, страхование'
-)
-const heroText = computed(() =>
-  site.value?.heroText ||
-  site.value?.description ||
-  'Разбираем автомобили по-настоящему: тесты на дороге, стоимость владения, обслуживание своими руками и защита от рисков на КАМАЗ-трассе и в городе.'
-)
-
-const categories = computed(() => {
-  const list = site.value?.categories
-  return Array.isArray(list) ? list.filter((c) => c && c.label) : []
-})
-
-const articles = computed(() => {
+const allArticles = computed(() => {
   const tr = site.value?.articleTranslations
   if (!tr || typeof tr !== 'object') return []
-  const slugs = Array.isArray(site.value?.featuredArticles) && site.value.featuredArticles.length
-    ? site.value.featuredArticles
-    : Object.keys(tr)
-  return slugs
-    .map((slug) => {
-      const t = tr[slug]
-      if (!t || !t.title) return null
-      return { slug, ...t }
-    })
-    .filter(Boolean)
+  return Object.entries(tr)
+    .filter(([, a]) => a && !a.hidden && a.title)
+    .map(([slug, a]) => ({ slug, ...a }))
 })
 
-const leadArticle = computed(() => articles.value[0] || null)
-const boardArticles = computed(() => articles.value.slice(1))
+const byDateDesc = (a, b) => String(b.datePublished || '').localeCompare(String(a.datePublished || ''))
 
-const issueNumber = computed(() => {
-  const start = Date.UTC(2024, 0, 1)
-  const days = Math.floor((Date.now() - start) / 86400000)
-  return String(((days % 52) + 1)).padStart(2, '0')
+const newsArticles = computed(() =>
+  allArticles.value
+    .filter((a) => a.category === 'news' || a.categoryLabel === 'Новости')
+    .sort(byDateDesc),
+)
+
+const freshArticles = computed(() => [...allArticles.value].sort(byDateDesc).slice(0, 9))
+
+const leadArticle = computed(() =>
+  [...allArticles.value].filter((a) => a.category !== 'news' && a.categoryLabel !== 'Новости').sort(byDateDesc)[0] || null,
+)
+
+const sectionCards = computed(() => {
+  const cats = Array.isArray(site.value?.categories) ? site.value.categories : []
+  return cats
+    .filter((c) => c && c.id && c.label && c.id !== 'news')
+    .map((c) => ({
+      id: c.id,
+      label: c.label,
+      description: c.description || '',
+      count: allArticles.value.filter(
+        (a) => a.category === c.id || String(a.categoryLabel || '').toLowerCase() === String(c.label).toLowerCase(),
+      ).length,
+    }))
+    .filter((c) => c.count > 0)
 })
+
+const newsCount = computed(() => newsArticles.value.length)
+const totalLabel = computed(() => {
+  const n = allArticles.value.length
+  return String(n).padStart(2, '0')
+})
+
+const heroTitle = computed(() => site.value?.heroTitle || 'Автоблог: выбор машины, обслуживание, страхование')
+const heroKicker = computed(() => site.value?.heroKicker || site.value?.tagline || '')
+const heroText = computed(() => site.value?.heroText || site.value?.description || '')
+
+const fmtDate = formatArticleDate
 </script>
 
 <template>
   <div class="avto-home">
-    <!-- Masthead -->
-    <header class="masthead">
-      <div class="masthead__inner">
-        <span class="masthead__brand">{{ site?.brand || 'Автоблог' }}</span>
-        <span class="masthead__meta">
-          <ClientOnly>
-            <span class="masthead__issue">Выпуск № {{ issueNumber }}</span>
-            <span class="masthead__date">{{ new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) }}</span>
-          </ClientOnly>
-        </span>
-      </div>
-    </header>
+    <!-- ===== COCKPIT: интро + спидометр ===== -->
+    <section class="cockpit" aria-label="Обзор журнала">
+      <div class="cockpit__inner">
+        <div class="cockpit__copy">
+          <p v-if="heroKicker" class="cockpit__kicker">{{ heroKicker }}</p>
+          <h1 class="cockpit__title">{{ heroTitle }}</h1>
+          <p v-if="heroText" class="cockpit__text">{{ heroText }}</p>
+          <div class="cockpit__actions">
+            <NuxtLink class="btn btn--solid" to="/catalog">Все материалы</NuxtLink>
+            <NuxtLink v-if="newsCount" class="btn btn--ghost" :to="'/news'">
+              Новости <span class="btn__count">{{ String(newsCount).padStart(2, '0') }}</span>
+            </NuxtLink>
+          </div>
+        </div>
 
-    <!-- Category strip -->
-    <nav v-if="categories.length" class="catstrip" aria-label="Разделы">
-      <ul class="catstrip__list">
-        <li v-for="cat in categories" :key="cat.id">
-          <NuxtLink class="catstrip__link" :to="`/category/${cat.id}`">{{ cat.label }}</NuxtLink>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- Lead spread + numbered board -->
-    <section class="spread" aria-label="Главный материал выпуска">
-      <div class="spread__inner">
-        <article v-if="leadArticle" class="lead">
-          <NuxtLink :to="`/article/${leadArticle.slug}`" class="lead__link">
-            <div class="lead__media">
-              <img
-                v-if="leadArticle.image"
-                :src="leadArticle.image"
-                :alt="leadArticle.imageAlt || leadArticle.title"
-                loading="eager"
-                class="lead__img"
-              />
-              <span class="lead__tag mono">{{ leadArticle.categoryLabel || leadArticle.topicLabel || 'Материал' }}</span>
+        <div class="gauge" role="img" :aria-label="`Материалов на сайте: ${allArticles.length}`">
+          <div class="gauge__ring" aria-hidden="true">
+            <div class="gauge__ticks"></div>
+            <div class="gauge__face">
+              <span class="gauge__value">{{ totalLabel }}</span>
+              <span class="gauge__unit">материалов</span>
             </div>
-            <div class="lead__body">
-              <h1 class="lead__title">{{ leadArticle.title }}</h1>
-              <p v-if="leadArticle.excerpt" class="lead__excerpt">{{ leadArticle.excerpt }}</p>
-              <p class="lead__meta mono">
-                <span v-if="leadArticle.datePublished">{{ leadArticle.datePublished }}</span>
-                <span v-if="leadArticle.dateModified" class="lead__meta-sep">· обновлено {{ leadArticle.dateModified }}</span>
-              </p>
-            </div>
-          </NuxtLink>
-        </article>
-        <div v-else class="empty-line">Материалы выпуска готовятся. Загляните через день.</div>
-
-        <aside class="board" aria-label="Мнение редакции">
-          <h2 class="board__heading">Мнение редакции</h2>
-          <ol v-if="boardArticles.length" class="board__list">
-            <li v-for="(art, i) in boardArticles" :key="art.slug" class="board__item">
-              <NuxtLink :to="`/article/${art.slug}`" class="board__link">
-                <span class="board__num mono" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-                <span class="board__text">
-                  <span class="board__title">{{ art.title }}</span>
-                  <span v-if="art.datePublished" class="board__date mono">{{ art.datePublished }}</span>
-                </span>
-              </NuxtLink>
-            </li>
-          </ol>
-          <p v-else class="board__empty">В выпуске пока один большой материал.</p>
-        </aside>
+          </div>
+          <div class="gauge__sections" aria-hidden="true">
+            <span v-for="c in sectionCards" :key="c.id" class="gauge__pip" :style="{ background: 'var(--ds-accent)' }"></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Horizontal ad banner after lead spread -->
-    <div class="adband">
-      <SapeBlock :site="site" position="avto-home-after-lead" />
-    </div>
+    <!-- ===== ГЛАВНЫЙ МАТЕРИАЛ ===== -->
+    <section v-if="leadArticle" class="leadbar">
+      <div class="wrap">
+        <NuxtLink :to="`/article/${leadArticle.slug}`" class="leadbar__link">
+          <span class="leadbar__tag">{{ leadArticle.categoryLabel || 'Материал' }}</span>
+          <span class="leadbar__title">{{ leadArticle.title }}</span>
+          <span class="leadbar__arrow" aria-hidden="true">→</span>
+        </NuxtLink>
+      </div>
+    </section>
 
-    <!-- Secondary compact table -->
-    <section v-if="articles.length" class="brief" aria-label="Коротко о главном">
-      <div class="brief__inner">
-        <h2 class="brief__heading">Коротко о главном</h2>
-        <table class="brief__table">
-          <tbody>
-            <tr v-for="art in articles" :key="art.slug" class="brief__row">
-              <td class="brief__cell">
-                <NuxtLink :to="`/article/${art.slug}`" class="brief__link">{{ art.title }}</NuxtLink>
-              </td>
-              <td class="brief__cell brief__cell--label mono">{{ art.categoryLabel || art.topicLabel || 'Авто' }}</td>
-              <td class="brief__cell brief__cell--date mono">{{ art.datePublished || '—' }}</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- ===== НОВОСТИ ===== -->
+    <section v-if="newsCount" class="block" aria-label="Новости">
+      <div class="wrap">
+        <div class="block__head">
+          <h2 class="block__title">Лента новостей</h2>
+          <NuxtLink class="block__more" to="/news">Все новости →</NuxtLink>
+        </div>
+        <ol class="newslist">
+          <li v-for="item in newsArticles.slice(0, 5)" :key="item.slug" class="newslist__item">
+            <NuxtLink :to="`/article/${item.slug}`" class="newslist__link">
+              <span class="newslist__date mono">{{ fmtDate(item.datePublished) }}</span>
+              <span class="newslist__title">{{ item.title }}</span>
+              <span v-if="item.excerpt" class="newslist__excerpt">{{ item.excerpt }}</span>
+            </NuxtLink>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== РАЗДЕЛЫ ===== -->
+    <section v-if="sectionCards.length" class="block" aria-label="Разделы">
+      <div class="wrap">
+        <div class="block__head">
+          <h2 class="block__title">Разделы журнала</h2>
+          <NuxtLink class="block__more" to="/catalog">Каталог статей →</NuxtLink>
+        </div>
+        <div class="secgrid">
+          <NuxtLink
+            v-for="c in sectionCards"
+            :key="c.id"
+            :to="`/category/${c.id}`"
+            class="seccard"
+          >
+            <span class="seccard__count mono">{{ String(c.count).padStart(2, '0') }}</span>
+            <span class="seccard__label">{{ c.label }}</span>
+            <span v-if="c.description" class="seccard__desc">{{ c.description }}</span>
+            <span class="seccard__go" aria-hidden="true">→</span>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== СВЕЖИЕ МАТЕРИАЛЫ ===== -->
+    <section v-if="freshArticles.length" class="block" aria-label="Свежие материалы">
+      <div class="wrap">
+        <div class="block__head">
+          <h2 class="block__title">Свежие материалы</h2>
+          <NuxtLink class="block__more" to="/catalog">Все статьи →</NuxtLink>
+        </div>
+        <div class="feed">
+          <NuxtLink v-for="a in freshArticles" :key="a.slug" :to="`/article/${a.slug}`" class="feed__item">
+            <span class="feed__cat">{{ a.categoryLabel || 'Материал' }}</span>
+            <span class="feed__title">{{ a.title }}</span>
+            <span class="feed__meta mono">{{ fmtDate(a.datePublished) }}</span>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== РЕДАКЦИОННЫЙ БЛОК ===== -->
+    <section v-if="site?.featureText || site?.featureTitle || site?.noteText" class="block" aria-label="О редакции">
+      <div class="wrap editorial">
+        <div v-if="site?.featureTitle || site?.featureText" class="editorial__panel">
+          <h2 class="editorial__title">{{ site?.featureTitle || 'Редакционный принцип' }}</h2>
+          <p class="editorial__text">{{ site?.featureText }}</p>
+        </div>
+        <div v-if="site?.noteText" class="editorial__note">
+          <span class="editorial__note-label mono">Правило редакции</span>
+          <p>{{ site?.noteText }}</p>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
 .avto-home {
-  --paper: oklch(0.972 0.009 85);
-  --paper-deep: oklch(0.945 0.012 82);
-  --ink: oklch(0.24 0.018 255);
-  --ink-soft: oklch(0.42 0.015 255);
-  --hairline: oklch(0.83 0.012 85);
-  --accent: oklch(0.45 0.075 187);
-  --accent-ink: oklch(0.36 0.06 187);
+  --panel: #ffffff;
+  --ink-soft: var(--ds-muted);
+}
+body.dark .avto-home,
+.avto-site.dark .avto-home {
+  --panel: #191c23;
+}
 
-  font-family: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-  font-size: 16px;
-  line-height: 1.6;
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .mono {
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Masthead */
-.masthead {
-  border-bottom: 1px solid var(--ink);
-  background: var(--paper);
-}
-.masthead__inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 16px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-}
-.masthead__brand {
-  font-family: 'PT Serif', Georgia, serif;
-  font-weight: 700;
-  font-size: clamp(20px, 3vw, 26px);
-  letter-spacing: -0.02em;
-}
-.masthead__meta {
-  display: flex;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--ink-soft);
-  text-transform: uppercase;
+  font-family: "DM Mono", monospace;
   letter-spacing: 0.06em;
 }
 
-/* Category strip */
-.catstrip {
-  background: var(--paper-deep);
-  border-bottom: 1px solid var(--hairline);
-}
-.catstrip__list {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-wrap: wrap;
-  list-style: none;
-}
-.catstrip__link {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: color 180ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    background-color 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-.catstrip__link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-
-/* Lead spread with diagonal speed-line motif */
-.spread {
+/* ===== Cockpit ===== */
+.cockpit {
+  border-bottom: 1px solid var(--ds-line);
   background:
-    repeating-linear-gradient(
-      -24deg,
-      oklch(0.9 0.02 187 / 0.16) 0px,
-      oklch(0.9 0.02 187 / 0.16) 1px,
-      transparent 1px,
-      transparent 26px
-    ),
-    var(--paper);
-  border-bottom: 1px solid var(--hairline);
+    radial-gradient(1200px 420px at 85% -10%, var(--ds-accent-soft), transparent 60%),
+    var(--ds-bg);
 }
-.spread__inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 48px 24px 56px;
+.cockpit__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr);
+  align-items: center;
   gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 64px 24px 56px;
 }
-
-.lead__link {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  text-decoration: none;
-  color: inherit;
-}
-.lead__media {
-  position: relative;
-  overflow: hidden;
-  background: var(--paper-deep);
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--hairline);
-}
-.lead__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
-}
-.lead__link:hover .lead__img {
-  transform: scale(1.02);
-}
-.lead__tag {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 4px 12px;
+.cockpit__kicker {
+  margin: 0 0 18px;
+  color: var(--ds-accent);
+  font-family: "DM Mono", monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--paper);
-  background: var(--accent-ink);
 }
-.lead__title {
-  font-family: 'PT Serif', Georgia, serif;
+.cockpit__title {
+  margin: 0 0 18px;
+  max-width: 18ch;
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(34px, 5vw, 58px);
   font-weight: 700;
-  font-size: clamp(28px, 4.5vw, 44px);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-  margin: 0 0 16px;
-  transition: color 180ms cubic-bezier(0.2, 0, 0, 1);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
 }
-.lead__link:hover .lead__title {
-  color: var(--accent-ink);
-}
-.lead__excerpt {
-  margin: 0 0 16px;
+.cockpit__text {
+  margin: 0 0 30px;
+  max-width: 56ch;
   color: var(--ink-soft);
-  font-size: clamp(15px, 1.6vw, 17px);
+  font-size: 16px;
+  line-height: 1.65;
 }
-.lead__excerpt::first-letter {
-  float: left;
-  font-family: 'PT Serif', Georgia, serif;
-  font-weight: 700;
-  font-size: 3.2em;
-  line-height: 0.85;
-  padding-right: 8px;
-  color: var(--accent-ink);
-}
-.lead__meta {
-  font-size: 12px;
-  color: var(--ink-soft);
+.cockpit__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
-.lead__meta-sep {
-  color: var(--accent);
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid var(--ds-accent);
+  border-radius: 6px;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn--solid {
+  background: var(--ds-accent);
+  color: #fff;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ds-accent);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.18);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+.btn__count {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
 }
 
-.empty-line {
-  grid-column: 1 / -1;
+/* Спидометр */
+.gauge {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.gauge__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(260px, 62vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 220deg,
+      var(--ds-accent) 0deg 140deg,
+      color-mix(in srgb, var(--ds-accent) 25%, transparent) 140deg 320deg,
+      transparent 320deg 360deg
+    );
+  box-shadow: var(--ds-shadow-lg, 0 24px 60px rgba(15, 23, 42, 0.12));
+}
+.gauge__ticks {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 220deg,
+    rgba(15, 23, 42, 0.35) 0deg 1.4deg,
+    transparent 1.4deg 12deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%);
+}
+body.dark .gauge__ticks {
+  background: repeating-conic-gradient(
+    from 220deg,
+    rgba(232, 234, 240, 0.4) 0deg 1.4deg,
+    transparent 1.4deg 12deg
+  );
+}
+.gauge__face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--ds-line);
+}
+.gauge__value {
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(40px, 6vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.gauge__unit {
   color: var(--ink-soft);
-  font-size: 15px;
-  border-left: 2px solid var(--accent);
-  padding-left: 16px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gauge__sections {
+  display: flex;
+  gap: 7px;
+}
+.gauge__pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0.85;
 }
 
-/* Editorial board */
-.board {
-  border-top: 2px solid var(--ink);
-  padding-top: 16px;
-  align-self: start;
+/* ===== Лента-лид ===== */
+.leadbar {
+  border-bottom: 1px solid var(--ds-line);
+  background: var(--ds-paper);
 }
-.board__heading {
-  font-family: 'PT Serif', Georgia, serif;
-  font-size: 15px;
-  letter-spacing: 0.02em;
+.leadbar__link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  text-decoration: none;
+}
+.leadbar__tag {
+  padding: 5px 10px;
+  border: 1px solid var(--ds-accent);
+  border-radius: 4px;
+  color: var(--ds-accent);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin: 0 0 8px;
+  white-space: nowrap;
 }
-.board__list {
-  list-style: none;
+.leadbar__title {
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.leadbar__link:hover .leadbar__title {
+  color: var(--ds-accent);
+}
+.leadbar__arrow {
+  color: var(--ds-accent);
+  font-size: 20px;
+}
+
+/* ===== Блоки ===== */
+.block {
+  padding: 52px 0;
+  border-bottom: 1px solid var(--ds-line);
+}
+.block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+.block__title {
+  margin: 0;
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.block__more {
+  color: var(--ds-accent);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.block__more:hover {
+  text-decoration: underline;
+}
+
+/* Новости */
+.newslist {
+  display: grid;
+  gap: 0;
   margin: 0;
   padding: 0;
+  list-style: none;
+  border: 1px solid var(--ds-line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
 }
-.board__item + .board__item {
-  border-top: 1px solid var(--hairline);
+.newslist__item + .newslist__item {
+  border-top: 1px solid var(--ds-line);
 }
-.board__link {
-  display: flex;
-  gap: 16px;
-  align-items: baseline;
-  padding: 12px 0;
-  min-height: 44px;
+.newslist__link {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-areas: "date title" "date excerpt";
+  gap: 4px 22px;
+  padding: 16px 20px;
   text-decoration: none;
-  color: inherit;
-  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
 }
-.board__link:hover {
-  background-color: var(--paper-deep);
+.newslist__link:hover {
+  background: var(--ds-accent-soft);
 }
-.board__num {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-.board__text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.board__title {
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 1.35;
-  transition: color 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-.board__link:hover .board__title {
-  color: var(--accent-ink);
-}
-.board__date {
+.newslist__date {
+  grid-area: date;
+  align-self: start;
+  padding-top: 3px;
+  color: var(--ink-soft);
   font-size: 11px;
-  color: var(--ink-soft);
 }
-.board__empty {
-  font-size: 14px;
+.newslist__title {
+  grid-area: title;
+  color: var(--ds-ink);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.newslist__link:hover .newslist__title {
+  color: var(--ds-accent);
+}
+.newslist__excerpt {
+  grid-area: excerpt;
   color: var(--ink-soft);
-  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* Ad band */
-.adband {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 32px 24px;
-  border-bottom: 1px solid var(--hairline);
+/* Разделы */
+.secgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
 }
-
-/* Compact table */
-.brief {
-  background: var(--paper-deep);
-}
-.brief__inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 48px 24px 64px;
-}
-.brief__heading {
-  font-family: 'PT Serif', Georgia, serif;
-  font-size: clamp(20px, 2.6vw, 26px);
-  letter-spacing: -0.02em;
-  margin: 0 0 16px;
-}
-.brief__table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.brief__row {
-  border-top: 1px solid var(--hairline);
-}
-.brief__row:last-child {
-  border-bottom: 1px solid var(--hairline);
-}
-.brief__cell {
-  padding: 12px 8px;
-  vertical-align: baseline;
-}
-.brief__cell--label,
-.brief__cell--date {
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-.brief__link {
-  font-weight: 500;
-  color: inherit;
+.seccard {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 22px 20px 26px;
+  border: 1px solid var(--ds-line);
+  border-radius: 8px;
+  background: var(--panel);
   text-decoration: none;
-  display: inline-block;
-  padding: 8px 0;
-  min-height: 44px;
-  transition: color 180ms cubic-bezier(0.2, 0, 0, 1);
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.brief__link:hover {
-  color: var(--accent);
+.seccard:hover {
+  border-color: var(--ds-accent);
+  transform: translateY(-2px);
 }
-.brief__link:focus-visible,
-.board__link:focus-visible,
-.catstrip__link:focus-visible {
-  outline: 2px solid var(--accent);
+.seccard:focus-visible {
+  outline: 2px solid var(--ds-accent);
   outline-offset: 2px;
 }
+.seccard__count {
+  color: var(--ds-accent);
+  font-size: 12px;
+}
+.seccard__label {
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.seccard__desc {
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.seccard__go {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: var(--ds-accent);
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform: translateX(-6px);
+}
+.seccard:hover .seccard__go {
+  opacity: 1;
+  transform: translateX(0);
+}
 
-/* Mobile */
-@media (max-width: 860px) {
-  .spread__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 32px 16px 40px;
+/* Лента материалов */
+.feed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.feed__item {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px;
+  border: 1px solid var(--ds-line);
+  border-radius: 8px;
+  background: var(--panel);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.feed__item:hover {
+  border-color: var(--ds-accent);
+}
+.feed__cat {
+  color: var(--ds-accent);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.feed__title {
+  color: var(--ds-ink);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.42;
+}
+.feed__item:hover .feed__title {
+  color: var(--ds-accent);
+}
+.feed__meta {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+}
+
+/* Редакционный блок */
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.editorial__panel {
+  padding: 30px 32px;
+  border: 1px solid var(--ds-line);
+  border-left: 4px solid var(--ds-accent);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.editorial__title {
+  margin: 0 0 10px;
+  color: var(--ds-ink);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+.editorial__text {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.editorial__note {
+  padding: 30px 32px;
+  border: 1px dashed var(--ds-line);
+  border-radius: 8px;
+  background: transparent;
+}
+.editorial__note-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ds-accent);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.editorial__note p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 980px) {
+  .cockpit__inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 44px 20px 40px;
   }
-  .masthead__inner,
-  .catstrip__list,
-  .adband,
-  .brief__inner {
-    padding-left: 16px;
-    padding-right: 16px;
+  .gauge {
+    justify-items: start;
   }
-  .brief__cell--label {
-    display: none;
+  .feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editorial {
+    grid-template-columns: 1fr;
   }
 }
-@media (max-width: 480px) {
-  .brief__cell--date {
-    display: none;
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .block {
+    padding: 38px 0;
+  }
+  .feed {
+    grid-template-columns: 1fr;
+  }
+  .newslist__link {
+    grid-template-columns: 1fr;
+    grid-template-areas: "date" "title" "excerpt";
+    gap: 6px;
+  }
+  .leadbar__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .leadbar__tag {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 </style>

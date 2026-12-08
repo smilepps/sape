@@ -125,6 +125,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -153,14 +154,7 @@ const faq = computed(() => {
     .filter((item) => item.q && item.a)
 })
 
-function formatDate(value) {
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return String(value)
-  const mm = String(d.getMonth() + 1).padStart(2, '0')
-  const yy = String(d.getFullYear())
-  const dd = String(d.getDate()).padStart(2, '0')
-  return `${yy}.${mm}.${dd}`
-}
+const formatDate = formatArticleDate
 </script>
 
 <style scoped>

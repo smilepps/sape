@@ -82,6 +82,8 @@ services:
     volumes:
       - ./sape-bridge.php:/app/sape-bridge.php
       - ./components:/app/components:ro
+      # Папки сайтов для кода SAPE (бэклинки): sites/avto/<hash>/backlinks.php и links.db
+      - ./sites:/app/sites
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "php -v >/dev/null 2>&1 || exit 1"]

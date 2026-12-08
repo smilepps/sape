@@ -3,6 +3,7 @@
     <HostingHeader :site="site" />
     <main id="main" class="hosting-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <HostingFooter :site="site" />
   </div>

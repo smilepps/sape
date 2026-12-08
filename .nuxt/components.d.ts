@@ -25,9 +25,11 @@ export const LikeButton: typeof import("../components/LikeButton.vue")['default'
 export const NativeBlock: typeof import("../components/NativeBlock.vue")['default']
 export const PopularArticles: typeof import("../components/PopularArticles.vue")['default']
 export const PopularTags: typeof import("../components/PopularTags.vue")['default']
+export const RelatedArticles: typeof import("../components/RelatedArticles.vue")['default']
 export const RsyaBlock: typeof import("../components/RsyaBlock.vue")['default']
 export const SapeBlock: typeof import("../components/SapeBlock.vue")['default']
 export const SitePage: typeof import("../components/SitePage.vue")['default']
+export const TableOfContents: typeof import("../components/TableOfContents.vue")['default']
 export const VkBlock: typeof import("../components/VkBlock.vue")['default']
 export const TopicAvtoFooter: typeof import("../components/topic/avto/AvtoFooter.vue")['default']
 export const TopicAvtoHeader: typeof import("../components/topic/avto/AvtoHeader.vue")['default']
@@ -110,9 +112,11 @@ export const LazyLikeButton: LazyComponent<typeof import("../components/LikeButt
 export const LazyNativeBlock: LazyComponent<typeof import("../components/NativeBlock.vue")['default']>
 export const LazyPopularArticles: LazyComponent<typeof import("../components/PopularArticles.vue")['default']>
 export const LazyPopularTags: LazyComponent<typeof import("../components/PopularTags.vue")['default']>
+export const LazyRelatedArticles: LazyComponent<typeof import("../components/RelatedArticles.vue")['default']>
 export const LazyRsyaBlock: LazyComponent<typeof import("../components/RsyaBlock.vue")['default']>
 export const LazySapeBlock: LazyComponent<typeof import("../components/SapeBlock.vue")['default']>
 export const LazySitePage: LazyComponent<typeof import("../components/SitePage.vue")['default']>
+export const LazyTableOfContents: LazyComponent<typeof import("../components/TableOfContents.vue")['default']>
 export const LazyVkBlock: LazyComponent<typeof import("../components/VkBlock.vue")['default']>
 export const LazyTopicAvtoFooter: LazyComponent<typeof import("../components/topic/avto/AvtoFooter.vue")['default']>
 export const LazyTopicAvtoHeader: LazyComponent<typeof import("../components/topic/avto/AvtoHeader.vue")['default']>

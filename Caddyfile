@@ -1,7 +1,7 @@
 {
 	http_port 80
 	https_port 443
-	auto_https disable_redirects
+
 }
 
 # Все неизвестные хосты — явный 404 вместо пустой страницы
@@ -130,6 +130,17 @@ bio.localhost:80 {
 
 xn---24-5cdkt0dfvpe9b.xn--p1ai {
 	encode zstd gzip
+	# Папка кода SAPE (бэклинки): запросы к /<hash>/ идут в php-fpm
+	handle /44021b5e7e3fe0f5dcab2f99110b12bacb6f633c6f1d4fcb464ceb50d28d27af/* {
+		reverse_proxy php-fpm:9000 {
+			transport fastcgi {
+				split .php
+				env SCRIPT_FILENAME /app/sites/avto{uri}
+				env DOCUMENT_ROOT /app/sites/avto
+				env SAPE_USER_CODE {$SAPE_USER_CODE}
+			}
+		}
+	}
 	handle {
 		reverse_proxy nuxt:3000 {
 			header_up Host xn---24-5cdkt0dfvpe9b.xn--p1ai
@@ -138,15 +149,10 @@ xn---24-5cdkt0dfvpe9b.xn--p1ai {
 }
 
 xn---24-5cdkt0dfvpe9b.xn--p1ai:80 {
-	encode zstd gzip
-	handle {
-		reverse_proxy nuxt:3000 {
-			header_up Host xn---24-5cdkt0dfvpe9b.xn--p1ai
-		}
-	}
+	redir https://xn---24-5cdkt0dfvpe9b.xn--p1ai{uri} permanent
 }
 
-stroyio.ru {
+stroyio.ru www.stroyio.ru {
 	encode zstd gzip
 	handle {
 		reverse_proxy nuxt:3000 {
@@ -155,13 +161,8 @@ stroyio.ru {
 	}
 }
 
-stroyio.ru:80 {
-	encode zstd gzip
-	handle {
-		reverse_proxy nuxt:3000 {
-			header_up Host stroyio.ru
-		}
-	}
+stroyio.ru:80 www.stroyio.ru:80 {
+	redir https://stroyio.ru{uri} permanent
 }
 
 nedvizhimost-gid.ru {
@@ -269,5 +270,14 @@ dwsads.localhost:80 {
 		reverse_proxy nuxt:3000 {
 			header_up Host dwsads.localhost
 		}
+	}
+}
+
+# Локальный режим тематики без домена: http://<topic>.localhost/<slug>
+http://*.localhost {
+	encode zstd gzip
+	header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+	reverse_proxy nuxt:3000 {
+		header_up Host {host}
 	}
 }

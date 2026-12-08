@@ -25,9 +25,11 @@ interface _GlobalComponents {
   NativeBlock: typeof import("../../components/NativeBlock.vue")['default']
   PopularArticles: typeof import("../../components/PopularArticles.vue")['default']
   PopularTags: typeof import("../../components/PopularTags.vue")['default']
+  RelatedArticles: typeof import("../../components/RelatedArticles.vue")['default']
   RsyaBlock: typeof import("../../components/RsyaBlock.vue")['default']
   SapeBlock: typeof import("../../components/SapeBlock.vue")['default']
   SitePage: typeof import("../../components/SitePage.vue")['default']
+  TableOfContents: typeof import("../../components/TableOfContents.vue")['default']
   VkBlock: typeof import("../../components/VkBlock.vue")['default']
   TopicAvtoFooter: typeof import("../../components/topic/avto/AvtoFooter.vue")['default']
   TopicAvtoHeader: typeof import("../../components/topic/avto/AvtoHeader.vue")['default']
@@ -110,9 +112,11 @@ interface _GlobalComponents {
   LazyNativeBlock: LazyComponent<typeof import("../../components/NativeBlock.vue")['default']>
   LazyPopularArticles: LazyComponent<typeof import("../../components/PopularArticles.vue")['default']>
   LazyPopularTags: LazyComponent<typeof import("../../components/PopularTags.vue")['default']>
+  LazyRelatedArticles: LazyComponent<typeof import("../../components/RelatedArticles.vue")['default']>
   LazyRsyaBlock: LazyComponent<typeof import("../../components/RsyaBlock.vue")['default']>
   LazySapeBlock: LazyComponent<typeof import("../../components/SapeBlock.vue")['default']>
   LazySitePage: LazyComponent<typeof import("../../components/SitePage.vue")['default']>
+  LazyTableOfContents: LazyComponent<typeof import("../../components/TableOfContents.vue")['default']>
   LazyVkBlock: LazyComponent<typeof import("../../components/VkBlock.vue")['default']>
   LazyTopicAvtoFooter: LazyComponent<typeof import("../../components/topic/avto/AvtoFooter.vue")['default']>
   LazyTopicAvtoHeader: LazyComponent<typeof import("../../components/topic/avto/AvtoHeader.vue")['default']>

@@ -3,6 +3,7 @@
     <DiyHeader :site="site" />
     <main id="main" class="diy-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <DiyFooter :site="site" />
   </div>

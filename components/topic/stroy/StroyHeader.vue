@@ -1,9 +1,8 @@
 <template>
   <header class="stroy-header">
     <div class="stroy-header__inner">
-      <a class="stroy-logo" href="/" :aria-label="`BUILDING SUPPLIES — ${ui.home}`">
-        <span>BUILDING SUPPLIES</span>
-        <span class="stroy-logo__dot" aria-hidden="true"></span>
+      <a class="stroy-logo" href="/" :aria-label="`СтройБаза — ${ui.home}`">
+        <span>{{ site?.brand || 'СтройБаза' }}</span>
       </a>
 
       <nav class="stroy-nav" :aria-label="ui.navAria">
@@ -55,7 +54,7 @@ const { isDark, toggleTheme } = useTheme()
 
 const navItems = computed(() => {
   const categories = props.site?.categories || []
-  return categories.slice(0, 6).map((group) => ({
+  return categories.map((group) => ({
     id: group.id || group.label,
     label: group.label,
     href: '/category/' + encodeURIComponent(group.id || group.label || ''),

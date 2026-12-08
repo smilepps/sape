@@ -3,6 +3,7 @@
     <DefaultHeader :site="site" />
     <main id="main" class="default-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <DefaultFooter :site="site" />
   </div>

@@ -51,6 +51,7 @@ declare global {
   const getHeader: typeof import('../../node_modules/h3/dist/index').getHeader
   const getHeaders: typeof import('../../node_modules/h3/dist/index').getHeaders
   const getMethod: typeof import('../../node_modules/h3/dist/index').getMethod
+  const getPopular: typeof import('../../server/utils/popular').getPopular
   const getProxyRequestHeaders: typeof import('../../node_modules/h3/dist/index').getProxyRequestHeaders
   const getQuery: typeof import('../../node_modules/h3/dist/index').getQuery
   const getRequestFingerprint: typeof import('../../node_modules/h3/dist/index').getRequestFingerprint
@@ -161,5 +162,6 @@ export { defineNitroErrorHandler } from 'nitropack/runtime/internal/error/utils'
 export { buildAssetsURL as __buildAssetsURL, publicAssetsURL as __publicAssetsURL } from 'C:/ml/sape/node_modules/@nuxt/nitro-server/dist/runtime/utils/paths';
 export { defineAppConfig } from 'C:/ml/sape/node_modules/@nuxt/nitro-server/dist/runtime/utils/config';
 export { dbQuery, dbQueryOne } from 'C:/ml/sape/server/utils/db';
+export { getPopular } from 'C:/ml/sape/server/utils/popular';
 export { normalizeHost, siteIdForHost, loadSiteForHostDb, loadArticleForHost } from 'C:/ml/sape/server/utils/site-db';
 export { normalizeSiteDomain, normalizeSiteTopic, makeSiteRegistryEntry, loadSiteRegistry } from 'C:/ml/sape/server/utils/site-registry';

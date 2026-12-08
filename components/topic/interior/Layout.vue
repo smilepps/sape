@@ -3,6 +3,7 @@
     <InteriorHeader :site="site" />
     <main id="main" class="interior-main">
       <slot />
+    <PopularTags class="topic-popular-tags" />
     </main>
     <InteriorFooter :site="site" />
   </div>

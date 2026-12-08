@@ -1,7 +1,9 @@
 <script setup>
 import { computed } from 'vue'
-import { useNuxtApp } from '#app'
+import { useNuxtApp, useAsyncData } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
+import PopularArticles from '@/components/PopularArticles.vue'
+import { formatArticleDate } from '@/composables/article-date'
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
@@ -39,7 +41,22 @@ const featured = computed(() => {
       return { slug, ...t }
     })
     .filter(Boolean)
+    .slice(0, 10)
 })
+
+const { data: newsData } = useAsyncData(
+  `stroy-news-${site.value?.domain || 'default'}`,
+  async () => {
+    const host = site.value?.domain || ''
+    if (import.meta.server) {
+      const { getPopular } = await import('../../../server/utils/popular')
+      return getPopular(host, { type: 'news', limit: 4 })
+    }
+    return $fetch('/api/popular?type=news&limit=4', { query: { host } })
+  },
+  { server: true },
+)
+const newsItems = computed(() => newsData.value?.articles || [])
 
 const faqItems = computed(() => {
   const faq = site.value?.homeFaq
@@ -126,7 +143,7 @@ const checkText = (s) => (typeof s === 'string' ? s : s?.label || s?.text || '')
                 <span v-if="art.excerpt" class="spec-excerpt">{{ art.excerpt }}</span>
               </span>
               <span class="spec-col spec-col-cat spec-hide-sm">{{ art.categoryLabel || art.topicLabel || '—' }}</span>
-              <span class="spec-col spec-col-date spec-hide-sm">{{ art.datePublished || art.dateModified || '' }}</span>
+              <span class="spec-col spec-col-date spec-hide-sm">{{ formatArticleDate(art.datePublished || art.dateModified) }}</span>
             </NuxtLink>
           </div>
           <p v-else class="empty-line">Первые обзоры материалов появятся здесь в ближайших обновлениях.</p>
@@ -165,6 +182,22 @@ const checkText = (s) => (typeof s === 'string' ? s : s?.label || s?.text || '')
       </div>
     </section>
 
+    <section v-if="newsItems.length" class="section wrap" aria-labelledby="news-title">
+      <div class="section-head">
+        <h2 id="news-title" class="section-title">Свежие новости</h2>
+        <a class="section-more" href="/news">Все новости →</a>
+      </div>
+      <ol class="news-list">
+        <li v-for="(item, i) in newsItems" :key="item.slug" class="news-item">
+          <a class="news-link" :href="`/article/${item.slug}`">
+            <span class="news-idx">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="news-title">{{ item.title }}</span>
+            <span class="news-cat">{{ item.categoryLabel || 'Новости' }}</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
     <section v-if="faqItems.length" class="section wrap" aria-labelledby="faq-title">
       <div class="section-head">
         <h2 id="faq-title" class="section-title">Частые вопросы по выбору материалов</h2>
@@ -176,6 +209,8 @@ const checkText = (s) => (typeof s === 'string' ? s : s?.label || s?.text || '')
         </details>
       </div>
     </section>
+
+    <PopularArticles :limit="4" title="Рекомендуем прочитать" sort="likes" />
   </div>
 </template>
 
@@ -306,6 +341,21 @@ a.spec-row:hover { background-color: oklch(0.94 0.02 45); }
 details[open] .faq-q::before { content: '−'; }
 .faq-q:hover { background-color: oklch(0.94 0.01 250); }
 .faq-a { margin: 0; padding: 0 8px 16px 40px; color: var(--ink-soft); max-width: 72ch; }
+
+/* News list */
+.section-more { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-decoration: none; letter-spacing: 0.04em; }
+.section-more:hover { text-decoration: underline; }
+.news-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.news-item { border-bottom: 1px solid var(--line); }
+.news-link {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 14px 8px; text-decoration: none; color: var(--ink);
+  transition: background-color 160ms var(--ease);
+}
+.news-link:hover { background-color: oklch(0.94 0.02 45); }
+.news-idx { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.news-title { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+.news-cat { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
 
 .empty-line { margin: 0; padding: 24px 0; border-top: 1px dashed var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); }
 

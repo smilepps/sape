@@ -31,6 +31,23 @@
       </div>
 
       <p v-else class="category-empty">{{ ui.empty }}</p>
+
+      <nav v-if="otherCategories.length" class="related-cats" aria-label="Смежные разделы">
+        <h2 class="related-cats-title">Смежные разделы</h2>
+        <div class="related-cats-list">
+          <a
+            v-for="cat in otherCategories"
+            :key="cat.id"
+            class="related-cat-link"
+            :href="`/category/${cat.id}`"
+          >
+            {{ cat.label }}
+            <span v-if="cat.count" class="related-cat-count">{{ cat.count }}</span>
+          </a>
+        </div>
+      </nav>
+
+      <PopularArticles :limit="3" title="Читайте также" sort="likes" />
     </div>
   </div>
 </template>
@@ -38,6 +55,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute, useNuxtApp } from '#app'
+import PopularArticles from '@/components/PopularArticles.vue'
 
 const route = useRoute()
 const slug = String(route.params.slug || '')
@@ -80,6 +98,25 @@ const articles = computed(() => {
       categoryLabel: article.categoryLabel || category.value.label,
       image: article.image || '/assets/hero.svg',
     }))
+    .sort((a, b) => String(b.slug).localeCompare(String(a.slug)))
+})
+
+const otherCategories = computed(() => {
+  const categories = site.value?.categories || []
+  const currentId = String(category.value.id || '')
+  const translations = site.value?.articleTranslations || {}
+  return categories
+    .filter((cat) => String(cat.id || cat.label) !== currentId)
+    .map((cat) => {
+      const id = String(cat.id || cat.label).toLowerCase()
+      const label = String(cat.label || '').toLowerCase()
+      const count = Object.values(translations).filter((a) => {
+        if (a?.hidden === true) return false
+        return String(a?.category || '').toLowerCase() === id
+          || String(a?.categoryLabel || '').toLowerCase() === label
+      }).length
+      return { id: cat.id || cat.label, label: cat.label, count }
+    })
 })
 </script>
 
@@ -139,5 +176,41 @@ const articles = computed(() => {
 .category-empty {
   color: var(--ds-muted);
   padding: 24px 0;
+}
+.related-cats {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ds-line);
+}
+.related-cats-title {
+  font-family: var(--ds-display);
+  font-size: 20px;
+  margin: 0 0 14px;
+  color: var(--ds-ink);
+}
+.related-cats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.related-cat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ds-ink);
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.related-cat-link:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+.related-cat-count {
+  font-size: 12px;
+  color: var(--ds-muted);
 }
 </style>

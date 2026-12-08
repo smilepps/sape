@@ -11,8 +11,8 @@
         <h1 class="article-title">{{ article.title }}</h1>
         <p class="article-excerpt">{{ article.excerpt }}</p>
         <div class="article-meta">
-          <span v-if="article.datePublished">Опубликовано: {{ article.datePublished }}</span>
-          <span v-if="article.dateModified && article.dateModified !== article.datePublished">Обновлено: {{ article.dateModified }}</span>
+          <span v-if="article.datePublished">Опубликовано: {{ formatArticleDate(article.datePublished) }}</span>
+          <span v-if="article.dateModified && article.dateModified !== article.datePublished">Обновлено: {{ formatArticleDate(article.dateModified) }}</span>
         </div>
         <img
           class="article-image"
@@ -22,6 +22,8 @@
       </header>
 
       <div class="article-content" v-html="renderedBody"></div>
+
+      <TableOfContents :sections="article?.sections || []" />
 
       <LikeButton v-if="showLikes" :slug="slug" :tags="article?.tags || []" @tag-click="onTagClick" />
 
@@ -33,20 +35,9 @@
         </div>
       </section>
 
-      <section class="related-section" v-if="relatedArticles.length">
-        <h2>Читайте также</h2>
-        <div class="related-grid">
-          <a
-            v-for="rel in relatedArticles"
-            :key="rel.slug"
-            :href="`/article/${rel.slug}`"
-            class="related-card"
-          >
-            <span class="related-category">{{ rel.categoryLabel }}</span>
-            <h3>{{ rel.title }}</h3>
-          </a>
-        </div>
-      </section>
+      <RelatedArticles :article="article" />
+
+      <PopularArticles :limit="3" sort="likes" :title="''" />
 
       <SapeBlock :site="site" position="article-bottom" />
     </article>
@@ -60,13 +51,16 @@ import { useRoute, useNuxtApp, useAsyncData, useHead, navigateTo } from '#app'
 import SapeBlock from '@/components/SapeBlock.vue'
 import LikeButton from '@/components/LikeButton.vue'
 import Breadcrumbs from '@/components/Breadcrumbs.vue'
+import RelatedArticles from '@/components/RelatedArticles.vue'
+import TableOfContents from '@/components/TableOfContents.vue'
+import PopularArticles from '@/components/PopularArticles.vue'
+import { formatArticleDate } from '@/composables/article-date'
 
 const route = useRoute()
 const slug = route.params.slug
 
 const nuxtApp = useNuxtApp()
 const site = computed(() => nuxtApp.$site || null)
-const siteHost = computed(() => site.value?.domain || nuxtApp.$siteHost || 'web-smile.ru')
 
 // Лайки убраны на био-сайтах (bio и bio-localhost).
 const showLikes = computed(() => !['bio', 'bio-localhost'].includes(String(nuxtApp.$siteTopic || '')))
@@ -90,32 +84,37 @@ function mergeArticle(base, translation) {
   merged.sections = translation?.sections?.length ? translation.sections : base?.sections || []
   const translatedFaq = normalizeFaq(translation?.faq)
   merged.faq = translatedFaq.length ? translatedFaq : normalizeFaq(base?.faq)
-  // Never let an empty translation erase canonical article dates.
   merged.datePublished = translation?.datePublished || base?.datePublished || ''
   merged.dateModified = translation?.dateModified || base?.dateModified || merged.datePublished || ''
   return merged
 }
 
-// Загрузка статьи из PostgreSQL на сервере; на клиенте — через /api/article.
+// Загрузка статьи: на сервере — из БД, на клиенте — через API /api/article.
+// useAsyncData кладёт результат в payload.data, поэтому при гидрации
+// повторный запрос не выполняется. Хост берём из плагина сайта.
 const { data: articleData } = useAsyncData(
   `article-${slug}`,
   async () => {
-    if (process.server) {
+    if (import.meta.server) {
       const { loadArticleForHost } = await import('../../server/utils/site-db')
       const { base, translation } = await loadArticleForHost(
-        siteHost.value,
+        nuxtApp.$siteHost || '',
         slug,
       )
       return mergeArticle(base, translation)
     }
 
-    const { $fetch } = await import('#app')
     const { base, translation } = await $fetch(
       `/api/article/${encodeURIComponent(slug)}`,
-      { query: { host: siteHost.value } }
+      { query: { host: nuxtApp.$siteHost || undefined } },
     ).catch(() => ({ base: null, translation: null }))
-
     return mergeArticle(base, translation)
+  },
+  {
+    server: true,
+    // Гидрация: берём статью из payload SSR. SPA-переход: ключа нет — идёт запрос.
+    getCachedData: (key) =>
+      nuxtApp.payload.data[key] ?? nuxtApp.static?.data?.[key],
   }
 )
 
@@ -269,7 +268,7 @@ const relatedArticles = computed(() => {
 })
 
 function onTagClick(tag) {
-  navigateTo(`/category/${encodeURIComponent(tag)}`)
+  navigateTo(`/tag/${encodeURIComponent(tag)}`)
 }
 
 const renderedBody = computed(() => {
@@ -281,7 +280,8 @@ const renderedBody = computed(() => {
   let secIdx = 0
   for (const section of sections) {
     if (section.heading) {
-      html += `<h2>${escapeHtml(section.heading)}</h2>`
+      const headingId = `h-${secIdx}`
+      html += `<h2 id="${headingId}">${escapeHtml(section.heading)}</h2>`
     }
     for (const p of section.paragraphs || []) {
       // Allow HTML in paragraphs that contain links (e.g. "Смежные темы:")

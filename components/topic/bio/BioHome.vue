@@ -252,6 +252,7 @@
 import { computed } from 'vue'
 import { useNuxtApp } from '#app'
 import { useUi } from '@/composables/useUi'
+import { formatArticleDate } from '@/composables/article-date'
 import SapeBlock from '@/components/SapeBlock.vue'
 
 const nuxtApp = useNuxtApp()
@@ -352,9 +353,7 @@ function latestFor(topic) {
   return featured.value.find((article) => articleMatchesTopic(article, topic)) || null
 }
 
-function displayDate(value) {
-  return String(value || '').replace(/-/g, '.')
-}
+const displayDate = formatArticleDate
 
 const faq = computed(() => {
   const first = leadArticles.value[0]

@@ -5,7 +5,7 @@
       <a
         v-for="t in tags"
         :key="t.tag"
-        :href="`/category/${encodeURIComponent(t.tag)}`"
+        :href="`/tag/${encodeURIComponent(t.tag)}`"
         class="tag-pill"
         :style="{ fontSize: tagSize(t.count) + 'px' }"
       >{{ t.tag }} <span class="tag-count">{{ t.count }}</span></a>

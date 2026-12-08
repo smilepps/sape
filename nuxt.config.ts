@@ -18,7 +18,14 @@ export default defineNuxtConfig({
         changeOrigin: true,
       },
     },
-    allowedHosts: true,
+    allowedHosts: [
+      'xn---24-5cdkt0dfvpe9b.xn--p1ai',
+      'авто-центр24.рф',
+      'localhost',
+      '127.0.0.1',
+      '0.0.0.0',
+    ],
+    host: false,
   },
 
   compatibilityDate: '2026-12-02',
